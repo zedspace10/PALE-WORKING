@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
+  Dimensions,
   Platform,
   ScrollView,
   StyleSheet,
@@ -9,12 +10,13 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Circle, Path } from "react-native-svg";
 
+import { BirthOrrery } from "@/components/BirthOrrery";
 import { MagicalAction } from "@/components/MagicalSurface";
 import { PictureCredits } from "@/components/PictureCredits";
 import { ShareYourNumbers } from "@/components/ShareYourNumbers";
 import { StarField } from "@/components/StarField";
+import { BirthMoon, CosmicAddress, MovingNow } from "@/components/YouSections";
 import {
   formatApproximateDistance,
   getPersonalTravelMetrics,
@@ -23,15 +25,14 @@ import {
 import { requestGuide } from "@/constants/tabGuide";
 import {
   bigKmWords,
-  currentLap,
   EXOPLANETS_NOW_WORDS,
   galaxyDistanceKm,
   knownWhenBorn,
-  ordinal,
   withoutAbout,
 } from "@/constants/youFacts";
 import { useBirthday } from "@/hooks/useBirthday";
 import { useColors } from "@/hooks/useColors";
+import { useFirstName } from "@/hooks/useFirstName";
 import { useResetScrollOnFocus } from "@/hooks/useResetScrollOnFocus";
 
 // Adds the slashes as someone types a date, so "14061995" becomes "14/06/1995".
@@ -40,46 +41,6 @@ function formatBirthdayTyping(text: string): string {
   if (digits.length <= 2) return digits;
   if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
   return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-}
-
-const ORBIT = 92;
-
-/**
- * This lap, drawn: the Sun in the middle, the whole orbit faint, the part already travelled
- * brighter, and Earth where it is now. The lap starts at the top, on the birthday.
- */
-function LapDrawing({ fraction }: { fraction: number }) {
-  const colors = useColors();
-  const c = ORBIT / 2;
-  const r = c - 8;
-  const angle = fraction * Math.PI * 2;
-  const x = c + r * Math.sin(angle);
-  const y = c - r * Math.cos(angle);
-  const large = fraction > 0.5 ? 1 : 0;
-  return (
-    <Svg width={ORBIT} height={ORBIT}>
-      <Circle
-        cx={c}
-        cy={c}
-        r={r}
-        stroke={colors.mutedForeground}
-        strokeOpacity={0.45}
-        strokeWidth={1}
-        strokeDasharray="1.5 4"
-        fill="none"
-      />
-      {fraction > 0.003 ? (
-        <Path
-          d={`M${c} ${c - r}A${r} ${r} 0 ${large} 1 ${x} ${y}`}
-          stroke={colors.primary}
-          strokeWidth={2}
-          fill="none"
-        />
-      ) : null}
-      <Circle cx={c} cy={c} r={4} fill="#F5D58A" />
-      <Circle cx={x} cy={y} r={4.5} fill={colors.primary} />
-    </Svg>
-  );
 }
 
 export default function YouScreen() {
@@ -92,7 +53,11 @@ export default function YouScreen() {
     saveBirthday,
     clearBirthday,
   } = useBirthday();
+  const { name, saveName } = useFirstName();
+  const [nameInput, setNameInput] = useState("");
   const [dateInput, setDateInput] = useState("");
+  const [addressSeen, setAddressSeen] = useState(false);
+  const addressY = useRef<number | null>(null);
   const [error, setError] = useState("");
   const scrollRef = useRef<ScrollView>(null);
   useResetScrollOnFocus(scrollRef);
@@ -107,6 +72,10 @@ export default function YouScreen() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    if (name) setNameInput(name);
+  }, [name]);
+
   const handleSave = async () => {
     const result = parseBirthdayInput(dateInput, new Date());
     if (!result.ok) {
@@ -114,6 +83,7 @@ export default function YouScreen() {
       return;
     }
     setError("");
+    await saveName(nameInput).catch(() => undefined);
     await saveBirthday(result.date).catch(() => undefined);
   };
 
@@ -140,10 +110,32 @@ export default function YouScreen() {
         >
           <Text style={[styles.title, { color: colors.foreground }]}>You</Text>
           <Text style={[styles.onboardText, { color: colors.mutedForeground }]}>
-            Add your birthday to see how far you have travelled around the Sun
-            since you were born, and what we have discovered about the universe
-            in your lifetime. It stays on this phone.
+            Add your birthday to see the planets as they were on the day you
+            were born, how far you have travelled since, and where you are in
+            the universe. Your name is optional. Both stay on this phone.
           </Text>
+          <View
+            style={[
+              styles.inputWrap,
+              {
+                borderColor: colors.luminousBorder,
+                backgroundColor: colors.glassStrong,
+              },
+            ]}
+          >
+            <TextInput
+              value={nameInput}
+              onChangeText={setNameInput}
+              maxLength={30}
+              accessibilityLabel="Your first name, if you want to add it"
+              placeholder="First name (optional)"
+              placeholderTextColor={colors.mutedForeground + "80"}
+              style={[styles.input, { color: colors.foreground }]}
+              autoCapitalize="words"
+              autoComplete="given-name"
+              returnKeyType="next"
+            />
+          </View>
           <View
             style={[
               styles.inputWrap,
@@ -201,7 +193,6 @@ export default function YouScreen() {
   }
 
   const metrics = getPersonalTravelMetrics(birthday, now);
-  const lap = currentLap(birthday, now);
   const galaxyKm = galaxyDistanceKm(birthday, now);
   const thenLine = knownWhenBorn(birthday);
   const laps = metrics.completedSolarOrbits;
@@ -216,10 +207,12 @@ export default function YouScreen() {
   const milkyWayKm = withoutAbout(bigKmWords(galaxyKm));
   const strong = { color: colors.primary, fontFamily: "Inter_600SemiBold" };
   const then = thenLine ? thenLine.replace(" that year", "") : null;
+  const since = name ? `${name}, since ${bornOn}` : `Since ${bornOn}`;
+  const { height: screenHeight } = Dimensions.get("window");
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <StarField count={50} containerOpacity={0.25} />
+      <StarField count={70} containerOpacity={0.35} />
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={{
@@ -228,39 +221,68 @@ export default function YouScreen() {
           paddingHorizontal: 28,
         }}
         showsVerticalScrollIndicator={false}
+        scrollEventThrottle={100}
+        onScroll={(e) => {
+          const y = addressY.current;
+          if (
+            !addressSeen &&
+            y != null &&
+            e.nativeEvent.contentOffset.y + screenHeight * 0.85 > y
+          )
+            setAddressSeen(true);
+        }}
       >
         <Text style={[styles.title, { color: colors.foreground }]}>You</Text>
 
+        <BirthOrrery birthday={birthday} now={now} />
+
         <Text style={[styles.lead, { color: colors.foreground }]}>
           {laps === 0
-            ? `Since ${bornOn}, you have been on your first trip around the Sun.`
-            : `Since ${bornOn}, you have been around the Sun ${laps} ${laps === 1 ? "time" : "times"}.`}
+            ? `${since}, you have been on your first trip around the Sun.`
+            : `${since}, you have been around the Sun ${laps} ${laps === 1 ? "time" : "times"}.`}
         </Text>
 
         <Text style={[styles.para, { color: colors.mutedForeground }]}>
-          That is about{" "}
-          <Text style={strong}>{sunKm} km</Text> with Earth, and about{" "}
-          <Text style={strong}>{milkyWayKm} km</Text>{" "}
+          That is about <Text style={strong}>{sunKm} km</Text> with Earth, and
+          about <Text style={strong}>{milkyWayKm} km</Text>{" "}
           {"around the middle of the Milky Way"} with the Sun.
         </Text>
 
-        <View style={styles.lapRow}>
-          <LapDrawing fraction={lap.fraction} />
-          <Text style={[styles.body, styles.lapText, { color: colors.foreground }]}>
-            {lap.daysIn} {lap.daysIn === 1 ? "day" : "days"} into your{" "}
-            {ordinal(lap.number)} lap.
-          </Text>
+        <MovingNow />
+
+        <BirthMoon birthday={birthday} />
+
+        <View
+          onLayout={(e) => {
+            addressY.current = e.nativeEvent.layout.y;
+            if (e.nativeEvent.layout.y < screenHeight * 0.85)
+              setAddressSeen(true);
+          }}
+        >
+          <CosmicAddress name={name} show={addressSeen} />
         </View>
 
         {then ? (
-          <Text style={[styles.para, { color: colors.mutedForeground }]}>
+          <Text
+            style={[
+              styles.para,
+              styles.afterSection,
+              { color: colors.mutedForeground },
+            ]}
+          >
             The year you were born,{" "}
             {then.charAt(0).toLowerCase() + then.slice(1)} Today we know of{" "}
             {EXOPLANETS_NOW_WORDS}.
           </Text>
         ) : null}
 
-        <Text style={[styles.para, { color: colors.mutedForeground }]}>
+        <Text
+          style={[
+            styles.para,
+            then ? null : styles.afterSection,
+            { color: colors.mutedForeground },
+          ]}
+        >
           Most of the hydrogen in you was made in the first few minutes after
           the Big Bang. It is about 13.8 billion years old.
         </Text>
@@ -294,7 +316,7 @@ export default function YouScreen() {
             accessibilityRole="button"
           >
             <Text style={[styles.linkText, { color: colors.mutedForeground }]}>
-              Change birthday
+              Change your details
             </Text>
           </TouchableOpacity>
         </View>
@@ -304,8 +326,6 @@ export default function YouScreen() {
     </View>
   );
 }
-
-const YEAR_COL = 44;
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
@@ -356,67 +376,7 @@ const styles = StyleSheet.create({
     fontFamily: "Inter_600SemiBold",
     letterSpacing: 0.2,
   },
-  body: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontFamily: "Inter_400Regular",
-  },
-  aside: {
-    fontSize: 13,
-    lineHeight: 20,
-    fontFamily: "Inter_400Regular",
-    marginTop: 4,
-  },
-  small: {
-    fontSize: 13,
-    lineHeight: 20,
-    fontFamily: "Inter_400Regular",
-    marginTop: 4,
-    marginBottom: 10,
-  },
-  heading: {
-    fontSize: 18,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: -0.2,
-    marginTop: 40,
-    marginBottom: 14,
-  },
-  subhead: {
-    fontSize: 13,
-    fontFamily: "Inter_500Medium",
-    marginTop: 8,
-    marginBottom: 10,
-  },
-  lapRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 20,
-    marginTop: 8,
-    marginBottom: 22,
-  },
-  lapText: { flex: 1 },
-  event: {
-    flexDirection: "row",
-    paddingVertical: 9,
-  },
-  eventYear: {
-    width: YEAR_COL,
-    fontSize: 13,
-    lineHeight: 21,
-    fontFamily: "Inter_500Medium",
-  },
-  eventText: {
-    flex: 1,
-    fontSize: 14,
-    lineHeight: 21,
-    fontFamily: "Inter_400Regular",
-  },
-  closing: {
-    fontSize: 16,
-    lineHeight: 25,
-    fontFamily: "Inter_400Regular",
-    marginTop: 36,
-  },
+  afterSection: { marginTop: 18 },
   links: {
     flexDirection: "row",
     justifyContent: "center",
