@@ -1,7 +1,7 @@
 /**
  * Hold to travel back in time, from now to the beginning. Time runs faster the longer you hold,
- * so the whole 13.8 billion years takes a little over twenty seconds, passing the moments of the Time
- * Machine on the way. The point is the contrast: everything that has ever happened fits inside the
+ * so the whole 13.8 billion years takes a little over twenty seconds, passing great moments of
+ * history on the way. The point is the contrast: everything that has ever happened fits inside the
  * time it takes to hold your finger down.
  */
 
@@ -28,25 +28,25 @@ export function timeMarkers(now: Date, birthday: Date | null): TimeMarker[] {
     },
     { yearsAgo: 5_200, name: "the first writing" },
     { yearsAgo: 12_000, name: "the first farms and villages" },
-    { yearsAgo: 70_000, name: "our ancestors spreading out of Africa" },
+    { yearsAgo: 60_000, name: "our ancestors' main spread out of Africa" },
     { yearsAgo: 300_000, name: "the first of our species" },
-    { yearsAgo: 1_000_000, name: "early humans using fire" },
+    { yearsAgo: 800_000, name: "early humans controlling fire" },
     {
-      yearsAgo: 6_000_000,
+      yearsAgo: 7_000_000,
       name: "the last ancestor we share with chimpanzees",
     },
     { yearsAgo: 66_000_000, name: "the asteroid that ended the dinosaurs" },
     { yearsAgo: 230_000_000, name: "the first dinosaurs" },
     { yearsAgo: 470_000_000, name: "the first plants on land" },
-    { yearsAgo: 600_000_000, name: "the first animals" },
+    { yearsAgo: 600_000_000, name: "the first animal fossils" },
     { yearsAgo: 2_000_000_000, name: "the first complex cells" },
-    { yearsAgo: 2_400_000_000, name: "oxygen filling the air" },
-    { yearsAgo: 3_500_000_000, name: "the first life" },
+    { yearsAgo: 2_400_000_000, name: "oxygen first building up in the air" },
+    { yearsAgo: 3_500_000_000, name: "the oldest fossils of life" },
     { yearsAgo: 4_400_000_000, name: "the first oceans" },
     { yearsAgo: 4_540_000_000, name: "the Earth forming" },
     { yearsAgo: 4_600_000_000, name: "the Sun's first light" },
-    { yearsAgo: 13_400_000_000, name: "the first galaxies" },
-    { yearsAgo: 13_500_000_000, name: "the first stars" },
+    { yearsAgo: 13_500_000_000, name: "the earliest galaxies we have seen" },
+    { yearsAgo: 13_600_000_000, name: "the first stars" },
   ];
   if (birthday && birthday.getTime() < now.getTime()) {
     markers.push({
