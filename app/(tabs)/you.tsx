@@ -15,6 +15,8 @@ import { MagicalAction } from "@/components/MagicalSurface";
 import { PictureCredits } from "@/components/PictureCredits";
 import { ShareYourNumbers } from "@/components/ShareYourNumbers";
 import { StarField } from "@/components/StarField";
+import { TravelBack } from "@/components/TravelBack";
+import { calendarDayFor, lifeOnCalendar } from "@/constants/cosmicCalendar";
 import {
   formatApproximateDistance,
   getPersonalTravelMetrics,
@@ -93,6 +95,7 @@ export default function YouScreen() {
   } = useBirthday();
   const [dateInput, setDateInput] = useState("");
   const [error, setError] = useState("");
+  const [travelling, setTravelling] = useState(false);
   const scrollRef = useRef<ScrollView>(null);
   useResetScrollOnFocus(scrollRef);
 
@@ -255,6 +258,32 @@ export default function YouScreen() {
           the Big Bang. It is about 13.8 billion years old.
         </Text>
 
+        <View style={[styles.moment, { borderColor: colors.border }]}>
+          <Text style={[styles.momentLabel, { color: colors.mutedForeground }]}>
+            Your moment in time
+          </Text>
+          <Text style={[styles.body, { color: colors.foreground }]}>
+            If the universe&apos;s whole history were squeezed into one year,
+            you were born{" "}
+            <Text style={strong}>{lifeOnCalendar(birthday, now)}</Text> before
+            midnight on 31 December.
+          </Text>
+          <Text style={[styles.aside, { color: colors.mutedForeground }]}>
+            The Sun formed on {calendarDayFor("sun-born")}. The asteroid that
+            ended the age of the dinosaurs struck on{" "}
+            {calendarDayFor("asteroid")}.
+          </Text>
+          <TouchableOpacity
+            onPress={() => setTravelling(true)}
+            accessibilityRole="button"
+            style={[styles.momentBtn, { borderColor: colors.primary + "66" }]}
+          >
+            <Text style={[styles.momentBtnText, { color: colors.foreground }]}>
+              Go back in time
+            </Text>
+          </TouchableOpacity>
+        </View>
+
         <ShareYourNumbers
           sunKm={metrics.approximateOrbitDistanceKm}
           galaxyKm={galaxyKm}
@@ -282,6 +311,12 @@ export default function YouScreen() {
 
         <PictureCredits />
       </ScrollView>
+
+      <TravelBack
+        visible={travelling}
+        birthday={birthday}
+        onClose={() => setTravelling(false)}
+      />
     </View>
   );
 }
@@ -398,6 +433,29 @@ const styles = StyleSheet.create({
     fontFamily: "Inter_400Regular",
     marginTop: 36,
   },
+  moment: {
+    borderWidth: 1,
+    borderRadius: 20,
+    padding: 18,
+    gap: 6,
+    marginTop: 10,
+    marginBottom: 26,
+  },
+  momentLabel: {
+    fontSize: 13,
+    fontFamily: "Inter_500Medium",
+    marginBottom: 2,
+  },
+  momentBtn: {
+    alignSelf: "flex-start",
+    borderWidth: 1,
+    borderRadius: 22,
+    minHeight: 44,
+    justifyContent: "center",
+    paddingHorizontal: 18,
+    marginTop: 12,
+  },
+  momentBtnText: { fontSize: 15, fontFamily: "Inter_500Medium" },
   links: {
     flexDirection: "row",
     justifyContent: "center",
