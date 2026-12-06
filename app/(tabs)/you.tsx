@@ -20,7 +20,6 @@ import {
   getPersonalTravelMetrics,
   parseBirthdayInput,
 } from "@/constants/personalInsights";
-import { requestGuide } from "@/constants/tabGuide";
 import {
   bigKmWords,
   currentLap,
@@ -185,16 +184,6 @@ export default function YouScreen() {
               Show me
             </Text>
           </MagicalAction>
-
-          <TouchableOpacity
-            onPress={requestGuide}
-            style={styles.linkBtn}
-            accessibilityRole="button"
-          >
-            <Text style={[styles.linkText, { color: colors.mutedForeground }]}>
-              Show me around PALE
-            </Text>
-          </TouchableOpacity>
         </ScrollView>
       </View>
     );
@@ -238,15 +227,16 @@ export default function YouScreen() {
         </Text>
 
         <Text style={[styles.para, { color: colors.mutedForeground }]}>
-          That is about{" "}
-          <Text style={strong}>{sunKm} km</Text> with Earth, and about{" "}
-          <Text style={strong}>{milkyWayKm} km</Text>{" "}
+          That is about <Text style={strong}>{sunKm} km</Text> with Earth, and
+          about <Text style={strong}>{milkyWayKm} km</Text>{" "}
           {"around the middle of the Milky Way"} with the Sun.
         </Text>
 
         <View style={styles.lapRow}>
           <LapDrawing fraction={lap.fraction} />
-          <Text style={[styles.body, styles.lapText, { color: colors.foreground }]}>
+          <Text
+            style={[styles.body, styles.lapText, { color: colors.foreground }]}
+          >
             {lap.daysIn} {lap.daysIn === 1 ? "day" : "days"} into your{" "}
             {ordinal(lap.number)} lap.
           </Text>
@@ -272,15 +262,6 @@ export default function YouScreen() {
         />
 
         <View style={styles.links}>
-          <TouchableOpacity
-            onPress={requestGuide}
-            style={styles.linkBtn}
-            accessibilityRole="button"
-          >
-            <Text style={[styles.linkText, { color: colors.mutedForeground }]}>
-              Show me around PALE
-            </Text>
-          </TouchableOpacity>
           <TouchableOpacity
             onPress={async () => {
               try {

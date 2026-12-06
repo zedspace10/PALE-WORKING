@@ -14,8 +14,6 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Feather } from "@expo/vector-icons";
 
 import { FindIt } from "@/components/FindIt";
-import { LookBack } from "@/components/LookBack";
-import { TravelThere } from "@/components/TravelThere";
 import { StarField } from "@/components/StarField";
 import { LOCATIONS } from "@/constants/cosmicData";
 import { EXPLORE_ARTWORK } from "@/constants/exploreArtworkAssets";
@@ -35,7 +33,7 @@ const WARM = "#F3DDB0";
 
 /**
  * One place, kept short: its name, how far away it is, one sentence about its light, and where to
- * look if it is up tonight. Three things to do with it, and the next place further out.
+ * look if it is up tonight. Find it in the sky when it is up, and the next place further out.
  */
 export default function LocationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -49,7 +47,7 @@ export default function LocationScreen() {
   const topPad = Platform.OS === "web" ? 0 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
   const [imageFailed, setImageFailed] = useState(false);
-  const [moment, setMoment] = useState<"look" | "travel" | "find" | null>(null);
+  const [finding, setFinding] = useState(false);
 
   const index = LOCATIONS.findIndex((l) => l.id === id);
   const location = index >= 0 ? LOCATIONS[index] : undefined;
@@ -57,7 +55,7 @@ export default function LocationScreen() {
 
   useEffect(() => {
     setImageFailed(false);
-    setMoment(null);
+    setFinding(false);
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   }, [id]);
 
@@ -83,24 +81,6 @@ export default function LocationScreen() {
     where && (sky.tone === "up" || sky.tone === "later") ? sky.line : null;
   const findable = canFindNow(location, where, now);
   const note = noteFor(location, notes);
-
-  const action = (
-    icon: React.ComponentProps<typeof Feather>["name"],
-    label: string,
-    onPress: () => void,
-  ) => (
-    <TouchableOpacity
-      key={label}
-      onPress={onPress}
-      accessibilityRole="button"
-      style={[styles.action, { borderColor: colors.border }]}
-    >
-      <Feather name={icon} size={18} color={colors.primary} />
-      <Text style={[styles.actionText, { color: colors.foreground }]}>
-        {label}
-      </Text>
-    </TouchableOpacity>
-  );
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -176,13 +156,18 @@ export default function LocationScreen() {
             </Text>
           ) : null}
 
-          <View style={styles.actions}>
-            {action("rotate-ccw", "Look back", () => setMoment("look"))}
-            {action("navigation", "Travel there", () => setMoment("travel"))}
-            {findable
-              ? action("compass", "Find it", () => setMoment("find"))
-              : null}
-          </View>
+          {findable ? (
+            <TouchableOpacity
+              onPress={() => setFinding(true)}
+              accessibilityRole="button"
+              style={[styles.action, { borderColor: colors.border }]}
+            >
+              <Feather name="compass" size={18} color={colors.primary} />
+              <Text style={[styles.actionText, { color: colors.foreground }]}>
+                Find it
+              </Text>
+            </TouchableOpacity>
+          ) : null}
 
           <View style={[styles.footer, { borderTopColor: colors.border }]}>
             {location.noteTo ? (
@@ -251,22 +236,12 @@ export default function LocationScreen() {
         <Feather name="arrow-left" size={20} color={colors.foreground} />
       </TouchableOpacity>
 
-      <LookBack
-        place={location}
-        visible={moment === "look"}
-        onClose={() => setMoment(null)}
-      />
-      <TravelThere
-        place={location}
-        visible={moment === "travel"}
-        onClose={() => setMoment(null)}
-      />
       {where ? (
         <FindIt
           place={location}
           where={where}
-          visible={moment === "find"}
-          onClose={() => setMoment(null)}
+          visible={finding}
+          onClose={() => setFinding(false)}
         />
       ) : null}
     </View>
@@ -328,25 +303,20 @@ const styles = StyleSheet.create({
     fontFamily: "Inter_400Regular",
     marginTop: 8,
   },
-  actions: {
-    flexDirection: "row",
-    gap: 8,
-    marginTop: 20,
-  },
   action: {
-    flex: 1,
+    flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    gap: 6,
-    minHeight: 64,
+    gap: 8,
+    minHeight: 52,
+    marginTop: 20,
     borderRadius: 16,
     borderWidth: 1,
-    paddingHorizontal: 6,
+    paddingHorizontal: 16,
   },
   actionText: {
-    fontSize: 13,
+    fontSize: 15,
     fontFamily: "Inter_500Medium",
-    textAlign: "center",
   },
   footer: {
     marginTop: 28,

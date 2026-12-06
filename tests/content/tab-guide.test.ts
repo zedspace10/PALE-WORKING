@@ -2,13 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-import {
-  GUIDE_STEPS,
-  onGuideRequested,
-  requestGuide,
-  tabCentre,
-  TAB_BAR_HEIGHT,
-} from "@/constants/tabGuide";
+import { GUIDE_STEPS, tabCentre, TAB_BAR_HEIGHT } from "@/constants/tabGuide";
 
 const read = (p: string) =>
   readFileSync(resolve(__dirname, "../..", p), "utf8");
@@ -37,19 +31,11 @@ describe("The guide to PALE's tabs", () => {
     expect(tabCentre(4, 400, 800).x).toBe(360);
   });
 
-  it("shows once after the opening screens, and again from the You tab", () => {
+  it("shows once, after the opening screens", () => {
     const root = read("app/_layout.tsx");
     expect(root).toContain("<TabGuide onDone={finishGuide} />");
-    expect(root).toContain("guideSeen === false || guideAsked");
-    expect(
-      read("app/(tabs)/you.tsx").match(/onPress=\{requestGuide\}/g),
-    ).toHaveLength(2);
-    let asked = 0;
-    const off = onGuideRequested(() => (asked += 1));
-    requestGuide();
-    off();
-    requestGuide();
-    expect(asked).toBe(1);
+    expect(root).toContain("guideSeen === false &&");
+    expect(read("app/(tabs)/you.tsx")).not.toContain("Show me around PALE");
   });
 });
 

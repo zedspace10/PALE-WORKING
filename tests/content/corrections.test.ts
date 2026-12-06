@@ -3,7 +3,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { LOCATIONS } from "@/constants/cosmicData";
-import { TIME_MACHINE_EVENTS } from "@/constants/cosmicTimeMachine";
 import { OBSERVATORY_ENTRIES } from "@/constants/observatory";
 import {
   getSourceAccessibilityLabel,
@@ -16,39 +15,6 @@ function textFor(value: unknown): string {
 }
 
 describe("audited scientific corrections", () => {
-  it("uses current early-universe wording", () => {
-    const bigBang = TIME_MACHINE_EVENTS.find(
-      (event) => event.id === "big-bang",
-    );
-    const darkAges = TIME_MACHINE_EVENTS.find(
-      (event) => event.id === "dark-ages",
-    );
-    expect(textFor([bigBang])).not.toMatch(
-      /single point|point of infinite density|protons and neutrons form/i,
-    );
-    expect(bigBang?.description).toMatch(/light atomic nuclei/i);
-    expect(darkAges?.perspective).toMatch(/one to two hundred million years/i);
-    expect(darkAges?.perspective).not.toMatch(/longer than the current age/i);
-  });
-
-  it("qualifies biological and human-history claims", () => {
-    const content = textFor(TIME_MACHINE_EVENTS);
-    expect(content).toMatch(/first mass extinction is debated/i);
-    expect(content).toMatch(/Most cells in your body retain mitochondria/i);
-    expect(content).not.toMatch(/Every cell in your body contains/i);
-    expect(content).not.toMatch(/make no tools|Every human outside Africa/i);
-    expect(content).toMatch(/Art and music go back much further/i);
-  });
-
-  it("keeps future scenarios conditional", () => {
-    const andromeda = TIME_MACHINE_EVENTS.find(
-      (event) => event.id === "milky-way-merger",
-    );
-    expect(andromeda?.title).toBe("A possible Andromeda encounter");
-    expect(andromeda?.when).toMatch(/uncertain/i);
-    expect(andromeda?.science.classification).toBe("model-dependent");
-  });
-
   it("corrects audited observatory and star claims", () => {
     const content = textFor(OBSERVATORY_ENTRIES);
     expect(content).toMatch(/nearest big galaxy/i);

@@ -106,7 +106,6 @@ describe("refreshed screen contracts", () => {
     for (const screen of [
       "app/(tabs)/index.tsx",
       "app/(tabs)/shift.tsx",
-      "app/(tabs)/deeptime.tsx",
       "app/location/[id].tsx",
       "app/tonight-sky.tsx",
     ]) {
@@ -169,7 +168,6 @@ describe("refreshed screen contracts", () => {
       "app/(tabs)/index.tsx",
       "app/(tabs)/you.tsx",
       "app/(tabs)/explore.tsx",
-      "app/(tabs)/deeptime.tsx",
     ]) {
       const source = read(screen);
       expect(source).toContain("useResetScrollOnFocus(scrollRef)");

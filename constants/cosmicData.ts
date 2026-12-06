@@ -14,18 +14,6 @@ export type ExploreSkyTarget =
   | { kind: "too-faint" }
   | { kind: "everywhere" };
 
-/** How home looks from a place: the drawing used by Look back. */
-export type LookBackScene =
-  | "earth-large"
-  | "blue-star"
-  | "dot-near-sun"
-  | "pixel-in-sunlight"
-  | "sun-a-star"
-  | "sun-too-faint"
-  | "sun-lost"
-  | "galaxy-smudge"
-  | "first-glow";
-
 interface LocationBase {
   id: string;
   name: string;
@@ -43,10 +31,6 @@ interface LocationBase {
   sky: ExploreSkyTarget;
   /** What to say about it in the sky when PALE does not know where the person is. */
   skyWithoutLocation: { chip: string; line: string };
-  /** How home would look from here. */
-  lookBack: { scene: LookBackScene; line: string };
-  /** What to say after holding to travel and letting go, when the person could never get there. */
-  neverArrive?: string;
   /** The Notes destination with the same id, when there is one. */
   noteTo?: string;
   artworkKey: ExploreArtworkKey;
@@ -120,10 +104,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       chip: "",
       line: "Tonight's Sky can show you exactly where to look.",
     },
-    lookBack: {
-      scene: "earth-large",
-      line: "From the Moon, Earth looks nearly four times wider than the full Moon does to us. It never rises or sets. It stays in the same part of the sky and turns.",
-    },
     artworkKey: "moon",
   },
   {
@@ -138,10 +118,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       "About 12 minutes ago. Close enough that what you see is, in effect, now.",
     sky: { kind: "planet", planet: "mars" },
     skyWithoutLocation: { chip: "", line: "" },
-    lookBack: {
-      scene: "blue-star",
-      line: "From Mars, Earth looks like a bright blue star in the evening or morning sky, much as Venus looks to us.",
-    },
     noteTo: "mars",
     artworkKey: "mars",
   },
@@ -157,10 +133,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       "About 80 minutes ago. The Saturn you see tonight is the Saturn of earlier this evening.",
     sky: { kind: "planet", planet: "saturn" },
     skyWithoutLocation: { chip: "", line: "" },
-    lookBack: {
-      scene: "dot-near-sun",
-      line: "From Saturn, Earth is a tiny point close to the Sun's glare. In 2013 the Cassini spacecraft photographed it from there, and people on Earth went outside to wave.",
-    },
     noteTo: "saturn",
     artworkKey: "saturn",
   },
@@ -179,10 +151,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       chip: "Too faint to see",
       line: "Far too faint to see. It is heading out towards the constellation Ophiuchus.",
     },
-    lookBack: {
-      scene: "pixel-in-sunlight",
-      line: "From Voyager 1, Earth is far smaller than a single pixel, close to the Sun's glare. In 1990 it turned its camera back and photographed Earth from about 6 billion km away.",
-    },
     artworkKey: "voyager-1",
   },
   {
@@ -200,10 +168,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       line: "It never rises from Britain. It sits in the southern sky, close to Alpha Centauri, and is too faint to see without a telescope.",
     },
     noteTo: "proxima",
-    lookBack: {
-      scene: "sun-a-star",
-      line: "From Proxima Centauri, Earth is far too faint to see. The Sun looks like an ordinary bright star in the constellation Cassiopeia.",
-    },
     artworkKey: "proxima-centauri",
   },
   {
@@ -221,10 +185,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       line: "From Britain it is best on winter evenings: a small misty patch below Orion's belt.",
     },
     noteTo: "orion",
-    lookBack: {
-      scene: "sun-too-faint",
-      line: "From the Orion Nebula, you would need a telescope to find the Sun at all, and there would be no way to see Earth.",
-    },
     artworkKey: "orion-nebula",
   },
   {
@@ -243,10 +203,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       line: "From Britain it hangs low in the south on summer evenings, hidden behind dust.",
     },
     noteTo: "centre",
-    lookBack: {
-      scene: "sun-lost",
-      line: "From the centre of the galaxy, the Sun is one of billions of stars, and clouds of dust in between would hide it.",
-    },
     artworkKey: "galactic-center",
   },
   {
@@ -265,10 +221,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       line: "From Britain it is high on autumn evenings. From somewhere dark it is a faint smudge.",
     },
     noteTo: "andromeda",
-    lookBack: {
-      scene: "galaxy-smudge",
-      line: "From Andromeda, our whole galaxy looks like a faint smudge, about as faint as Andromeda looks to us.",
-    },
     artworkKey: "andromeda",
   },
   {
@@ -286,12 +238,6 @@ const LOCATIONS_BASE: LocationBase[] = [
       chip: "Everywhere",
       line: "Everywhere. In every direction you look, this is as far as light has had time to come.",
     },
-    lookBack: {
-      scene: "first-glow",
-      line: "Anyone looking our way from there would see this part of space as it was at the very beginning: a warm glow, with no Milky Way, no Sun and no Earth yet.",
-    },
-    neverArrive:
-      "You could hold on forever and never arrive. Space is stretching faster than light can cross it, so the edge keeps moving away.",
     artworkKey: "observable-edge",
   },
 ];
@@ -342,7 +288,8 @@ const COSMIC_EVENTS_BASE: CosmicEventBase[] = [
   {
     year: 1957,
     title: "First satellite in orbit",
-    description: "Sputnik 1, a metal ball about the size of a beach ball, beeped from orbit for three weeks.",
+    description:
+      "Sputnik 1, a metal ball about the size of a beach ball, beeped from orbit for three weeks.",
   },
   {
     year: 1961,
@@ -352,47 +299,56 @@ const COSMIC_EVENTS_BASE: CosmicEventBase[] = [
   {
     year: 1969,
     title: "First steps on the Moon",
-    description: "Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins circled above them.",
+    description:
+      "Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins circled above them.",
   },
   {
     year: 1977,
     title: "Voyager 1 sets off",
-    description: "It has been travelling ever since, and is now the most distant thing people have made.",
+    description:
+      "It has been travelling ever since, and is now the most distant thing people have made.",
   },
   {
     year: 1990,
     title: "Hubble goes up",
-    description: "Its measurements helped work out how fast the universe is expanding.",
+    description:
+      "Its measurements helped work out how fast the universe is expanding.",
   },
   {
     year: 1995,
     title: "A planet around another Sun",
-    description: "Michel Mayor and Didier Queloz found 51 Pegasi b, the first planet known to circle a star like ours.",
+    description:
+      "Michel Mayor and Didier Queloz found 51 Pegasi b, the first planet known to circle a star like ours.",
   },
   {
     year: 2004,
     title: "Two rovers land on Mars",
-    description: "Spirit and Opportunity found signs that water once soaked the ground. Opportunity kept going for 14 years.",
+    description:
+      "Spirit and Opportunity found signs that water once soaked the ground. Opportunity kept going for 14 years.",
   },
   {
     year: 2015,
     title: "Ripples in space itself",
-    description: "Detectors picked up gravitational waves for the first time, from two black holes that merged 1.3 billion years ago.",
+    description:
+      "Detectors picked up gravitational waves for the first time, from two black holes that merged 1.3 billion years ago.",
   },
   {
     year: 2019,
     title: "A picture of a black hole",
-    description: "The shadow of the black hole at the heart of the galaxy M87, 55 million light years away.",
+    description:
+      "The shadow of the black hole at the heart of the galaxy M87, 55 million light years away.",
   },
   {
     year: 2021,
     title: "Webb launches",
-    description: "It went up on Christmas Day, and now sees light from some of the first galaxies.",
+    description:
+      "It went up on Christmas Day, and now sees light from some of the first galaxies.",
   },
   {
     year: 2022,
     title: "Air on another world",
-    description: "Webb found carbon dioxide around WASP-39 b, a hot giant planet about 700 light years away.",
+    description:
+      "Webb found carbon dioxide around WASP-39 b, a hot giant planet about 700 light years away.",
   },
   {
     year: 2026,

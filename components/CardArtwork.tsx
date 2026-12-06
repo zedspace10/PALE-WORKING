@@ -2,18 +2,16 @@ import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { Image, StyleSheet, View } from "react-native";
 
-type CardArtworkName = "observatory" | "shift" | "timeMachine" | "tonightsSky";
+type CardArtworkName = "observatory" | "tonightsSky";
 
 interface CardArtworkProps {
   name: CardArtworkName;
   treatment?: "left" | "center";
 }
 
-/** Rendered for PALE: Earth, a deep field, a night sky over hills, and an observatory under the Milky Way. */
+/** Rendered for PALE: a night sky over hills, and an observatory under the Milky Way. */
 const CARD_ARTWORK = {
   observatory: require("@/assets/images/home/observatory.jpg"),
-  shift: require("@/assets/images/home/shift.jpg"),
-  timeMachine: require("@/assets/images/home/time-machine.jpg"),
   tonightsSky: require("@/assets/images/home/tonights-sky.jpg"),
 } as const;
 

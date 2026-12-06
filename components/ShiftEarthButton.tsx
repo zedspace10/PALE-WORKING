@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, Easing, StyleSheet, Text, View } from "react-native";
+import { Animated, Easing, StyleSheet, View } from "react-native";
 
 import { CalmPressable } from "@/components/CalmPressable";
 import { EarthGlobe } from "@/components/EarthGlobe";

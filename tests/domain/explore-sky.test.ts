@@ -3,12 +3,6 @@ import { describe, expect, it } from "vitest";
 import { LOCATIONS } from "@/constants/cosmicData";
 import {
   canFindNow,
-  heldToCover,
-  heldWords,
-  lightSeconds,
-  passedOnTheWay,
-  rateWords,
-  travelSummary,
   departureWords,
   lightLeftFor,
   noteFor,
@@ -113,50 +107,7 @@ describe("personal lines", () => {
   });
 });
 
-describe("moments on each place", () => {
-  it("gives every place a way to look back at home, with no star death", () => {
-    for (const l of LOCATIONS) {
-      expect(l.lookBack.line.length).toBeGreaterThan(40);
-      expect(l.lookBack.line).not.toMatch(
-        /supernova|dying|white dwarf|explode/i,
-      );
-    }
-  });
-
-  it("arrives at the Moon in real time, then speeds up so far places can be reached", () => {
-    expect(travelSummary(place("moon"), 1.28)).toBe(
-      "You reached the Moon in 1.3 seconds, at the real speed of light.",
-    );
-    // Everything in the list is reachable in about half a minute of holding.
-    const held = (id: string) => heldToCover(lightSeconds(place(id)));
-    expect(held("mars")).toBeGreaterThan(5);
-    expect(held("mars")).toBeLessThan(12);
-    expect(held("proxima")).toBeGreaterThan(14);
-    expect(held("proxima")).toBeLessThan(22);
-    expect(held("andromeda")).toBeGreaterThan(24);
-    expect(held("andromeda")).toBeLessThan(36);
-    expect(travelSummary(place("andromeda"), held("andromeda"))).toMatch(
-      /^You held on for \d+ seconds\. At the real speed of light, the journey takes 2\.5 million years\.$/,
-    );
-  });
-
-  it("says how far you got when you let go early", () => {
-    expect(travelSummary(place("proxima"), 12)).toBe(
-      "You held on for 12 seconds, and covered 23 hours of light travel. At the real speed of light, the whole journey to Proxima Centauri takes 4 years 3 months.",
-    );
-    expect(travelSummary(place("edge"), 40)).toMatch(/never arrive/);
-    expect(heldWords(754)).toBe("12 minutes 34 seconds");
-  });
-
-  it("tells you how fast time is running, and what you have passed", () => {
-    expect(rateWords(1)).toBe("Travelling at the real speed of light.");
-    expect(rateWords(12)).toMatch(/a day of travel\.$/);
-    expect(
-      passedOnTheWay(place("andromeda"), lightSeconds(place("proxima")) + 1),
-    ).toBe("Proxima Centauri");
-    expect(passedOnTheWay(place("mars"), 10)).toBe("the Moon");
-  });
-
+describe("Find it on each place", () => {
   it("only offers Find it when it is up, dark, and the location is known", () => {
     const night = new Date("2026-10-30T21:00:00Z");
     const noon = new Date("2026-10-30T12:00:00Z");
@@ -165,21 +116,5 @@ describe("moments on each place", () => {
     expect(canFindNow(place("andromeda"), london, noon)).toBe(false);
     expect(canFindNow(place("proxima"), london, night)).toBe(false);
     expect(canFindNow(place("voyager"), london, night)).toBe(false);
-  });
-});
-
-describe("Look back pictures", () => {
-  it("has a rendered picture for every place", async () => {
-    const fs = await import("node:fs");
-    const { LOCATIONS } = await import("@/constants/cosmicData");
-    const source = fs.readFileSync("components/LookBack.tsx", "utf8");
-    for (const place of LOCATIONS) {
-      expect(source).toContain(`"${place.lookBack.scene}": require(`);
-    }
-    for (const file of source.match(/assets\/images\/lookback\/[a-z]+\.jpg/g) ??
-      []) {
-      expect(fs.existsSync(file)).toBe(true);
-    }
-    expect(source).not.toContain("react-native-svg");
   });
 });

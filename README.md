@@ -7,13 +7,13 @@ Built with Expo (SDK 54), React Native and expo-router, in TypeScript.
 
 ## What is in it
 
-- **Home**: the pale blue dot, tonight's Observatory entry, and a line about what is up after dark.
+- **Home**: the pale blue dot, tonight's Observatory entry, a line about what is up after dark, and a way into Tonight's Sky.
 - **Shift**: about a minute zooming out from Earth to everything we can see, with original music.
 - **Explore**: places from the Moon to the edge of what we can see, and this week's Hubble or Webb
   picture from stellaraspace.com.
 - **Notes**: a line sent towards a planet, star, nebula, black hole or galaxy, followed at the
   speed of light. The same journeys open on stellaraspace.com.
-- **Time Machine** and **Tonight's Sky**.
+- **Tonight's Sky**: the Moon, planets and bright stars from where you are, with a compass to find them.
 
 PALE has no accounts and collects no data. Everything is stored on the phone; notifications are
 set on the phone itself.

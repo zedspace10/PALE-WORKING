@@ -23,7 +23,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     tab: 0,
     route: "/(tabs)",
     title: "Home",
-    body: "Your pale blue dot, and where to start. Tonight's Sky, the Time Machine and the Observatory are all here.",
+    body: "Your pale blue dot, and where to start. Tonight's Sky and the Observatory are both here.",
   },
   {
     tab: 1,
@@ -61,17 +61,4 @@ export function tabCentre(tab: number, width: number, height: number) {
     x: ((tab + 0.5) * width) / GUIDE_TAB_COUNT,
     y: height - TAB_BAR_HEIGHT / 2,
   };
-}
-
-// The You tab can ask for the guide again; the app's root shows it.
-type Listener = () => void;
-const listeners = new Set<Listener>();
-export function onGuideRequested(listener: Listener): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-export function requestGuide() {
-  for (const l of listeners) l();
 }

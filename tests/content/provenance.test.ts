@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import { COSMIC_EVENTS, LOCATIONS, SHIFT_STAGES } from "@/constants/cosmicData";
-import { TIME_MACHINE_EVENTS } from "@/constants/cosmicTimeMachine";
 import { OBSERVATORY_ENTRIES } from "@/constants/observatory";
 import {
   CanonicalClaim,
@@ -16,7 +15,6 @@ const COLLECTIONS: [string, readonly ScientificItem[]][] = [
   ["locations", LOCATIONS],
   ["cosmic-events", COSMIC_EVENTS],
   ["shift-stages", SHIFT_STAGES],
-  ["time-machine", TIME_MACHINE_EVENTS],
   ["observatory", OBSERVATORY_ENTRIES],
   ["star-catalog", STAR_CATALOG],
 ];
@@ -80,14 +78,6 @@ describe("scientific content provenance", () => {
   });
 
   it("uses claim-specific sources for audited milestones", () => {
-    expect(
-      TIME_MACHINE_EVENTS.find((event) => event.id === "earth-forms")?.science
-        .sourceIds,
-    ).toContain("nasaMoonFormation");
-    expect(
-      TIME_MACHINE_EVENTS.find((event) => event.id === "first-life")?.science
-        .sourceIds,
-    ).toContain("nasaAstrobiologyStrategy");
     expect(
       OBSERVATORY_ENTRIES.find((entry) => entry.id === "kepler-442b")?.science
         .sourceIds,

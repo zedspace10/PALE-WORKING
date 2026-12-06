@@ -21,18 +21,12 @@ describe("honest scientific presentation", () => {
     expect(shift).toMatch(/not one physical scale/i);
   });
 
-  it("visibly separates the personal line from the facts in the Time Machine", () => {
-    expect(read("app/(tabs)/deeptime.tsx")).toContain("Closer to home");
-  });
-
   it("contains none of the remaining audited categorical UI claims", () => {
     const content = [
       read("app/(tabs)/index.tsx"),
       read("app/(tabs)/shift.tsx"),
-      read("app/(tabs)/deeptime.tsx"),
       read("app/tonight-sky.tsx"),
       read("constants/cosmicData.ts"),
-      read("constants/cosmicTimeMachine.ts"),
       read("constants/observatory.ts"),
       read("constants/notificationDomain.ts"),
     ].join("\n");

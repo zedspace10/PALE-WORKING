@@ -220,51 +220,6 @@ export default function HomeScreen() {
             )}
           </CalmPressable>
 
-          {/* Nav Cards */}
-          <View style={styles.navRow}>
-            <MagicalAction
-              onPress={() => router.push("/(tabs)/shift")}
-              accessibilityRole="button"
-              variant="secondary"
-              wrapperStyle={styles.navCardWrap}
-              style={styles.navCardFrame}
-              contentStyle={styles.navCard}
-            >
-              <CardArtwork name="shift" />
-              <View style={styles.navCardCopy}>
-                <Text style={[styles.navLabel, { color: colors.foreground }]}>
-                  Shift
-                </Text>
-                <Text
-                  style={[styles.navSub, { color: colors.mutedForeground }]}
-                >
-                  From Earth to everything we can see
-                </Text>
-              </View>
-            </MagicalAction>
-
-            <MagicalAction
-              onPress={() => router.push("/(tabs)/deeptime")}
-              accessibilityRole="button"
-              variant="quiet"
-              wrapperStyle={styles.navCardWrap}
-              style={styles.navCardFrame}
-              contentStyle={styles.navCard}
-            >
-              <CardArtwork name="timeMachine" />
-              <View style={styles.navCardCopy}>
-                <Text style={[styles.navLabel, { color: colors.foreground }]}>
-                  Time Machine
-                </Text>
-                <Text
-                  style={[styles.navSub, { color: colors.mutedForeground }]}
-                >
-                  13.8 billion years, moment by moment
-                </Text>
-              </View>
-            </MagicalAction>
-          </View>
-
           <MagicalAction
             onPress={() => router.push("/tonight-sky")}
             accessibilityRole="button"
@@ -281,26 +236,6 @@ export default function HomeScreen() {
               </Text>
             </View>
           </MagicalAction>
-
-          <CalmPressable
-            onPress={() => router.push("/(tabs)/notes")}
-            accessibilityRole="button"
-            accessibilityLabel="Send a note to the universe"
-            style={[
-              styles.obsCard,
-              { backgroundColor: colors.card, borderColor: colors.border },
-            ]}
-          >
-            <Text style={[styles.cardLabel, { color: colors.mutedForeground }]}>
-              Notes
-            </Text>
-            <Text style={[styles.obsTitle, { color: colors.foreground }]}>
-              Send a note to the universe
-            </Text>
-            <Text style={[styles.obsSub, { color: colors.mutedForeground }]}>
-              Follow it out to the stars, and send it as real light
-            </Text>
-          </CalmPressable>
         </View>
       </ScrollView>
     </View>
@@ -449,8 +384,6 @@ const styles = StyleSheet.create({
   },
 
   // Nav cards
-  navRow: { flexDirection: "row", gap: 14 },
-  navCardWrap: { flex: 1 },
   navCardFrame: {
     borderRadius: calmSpace.radius.large,
   },
@@ -464,11 +397,6 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
     justifyContent: "flex-end",
     minHeight: 108,
-  },
-  navCardCopy: {
-    gap: 4,
-    position: "relative",
-    zIndex: 1,
   },
   universeCopy: {
     gap: 3,

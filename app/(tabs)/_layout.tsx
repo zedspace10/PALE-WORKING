@@ -206,7 +206,6 @@ export default function TabLayout() {
         }}
       />
       {/* Reached from the home screen rather than the tab bar */}
-      <Tabs.Screen name="deeptime" options={{ href: null }} />
     </Tabs>
   );
 }

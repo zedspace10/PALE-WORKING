@@ -25,16 +25,9 @@ describe("Home hero scene contracts", () => {
     const shift = read("app/(tabs)/shift.tsx");
 
     expect(home).toContain('<CardArtwork name="observatory"');
-    expect(home).toContain('<CardArtwork name="shift"');
-    expect(home).toContain('<CardArtwork name="timeMachine"');
     expect(home).toContain('<CardArtwork name="tonightsSky"');
     expect(shift).toContain("<ShiftEarthButton");
-    for (const file of [
-      "observatory",
-      "shift",
-      "time-machine",
-      "tonights-sky",
-    ]) {
+    for (const file of ["observatory", "tonights-sky"]) {
       expect(artwork).toContain(`assets/images/home/${file}.jpg`);
       expect(fs.existsSync(`assets/images/home/${file}.jpg`)).toBe(true);
     }
@@ -79,7 +72,9 @@ describe("Home hero scene contracts", () => {
     );
     expect(read("components/ShiftEarthButton.tsx")).toContain("<EarthGlobe");
     // Tapping Earth glides it to where the journey starts, then the journey fades in around it.
-    expect(read("components/ShiftEarthButton.tsx")).toContain("measureInWindow");
+    expect(read("components/ShiftEarthButton.tsx")).toContain(
+      "measureInWindow",
+    );
     expect(shift).toContain("onPress={tapEarth}");
     expect(shift).toContain("duration: GLIDE_MS");
     expect(shift).toContain("!journeyActive || entering");

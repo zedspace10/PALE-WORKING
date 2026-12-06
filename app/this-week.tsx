@@ -1,5 +1,4 @@
 import { Feather } from "@expo/vector-icons";
-import { useRouter } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import React, { useEffect, useState } from "react";
 import {
@@ -27,7 +26,6 @@ const WARM = "#F3DDB0";
 /** This week's picture from Hubble, Webb or another telescope: the picture, a short plain write-up, and its credit. */
 export default function ThisWeekScreen() {
   const colors = useColors();
-  const router = useRouter();
   const goBack = useGoBack("/(tabs)/explore");
   const insets = useSafeAreaInsets();
   const { height, width } = useWindowDimensions();

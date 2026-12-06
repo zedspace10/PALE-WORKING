@@ -18,7 +18,7 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { MomentCard } from "@/components/MomentCard";
 import { ONBOARDED_KEY, Onboarding } from "@/components/Onboarding";
 import { TabGuide } from "@/components/TabGuide";
-import { GUIDE_SEEN_KEY, onGuideRequested } from "@/constants/tabGuide";
+import { GUIDE_SEEN_KEY } from "@/constants/tabGuide";
 import { useNotificationSchedule } from "@/hooks/useNotificationSchedule";
 import { useOpenCount } from "@/hooks/useOpenCount";
 import { LOCATION_CACHE_KEY, parseCachedLocation } from "@/constants/location";
@@ -91,14 +91,11 @@ function RootLayoutNav({
   // The three opening screens, shown once. Someone already using PALE (anything saved from an
   // earlier version) goes straight in.
   const [onboarded, setOnboarded] = useState<boolean | undefined>(undefined);
-  // The guide to the five tabs: once, after the opening screens, and again from the You tab.
+  // The guide to the five tabs: once, after the opening screens.
   const [guideSeen, setGuideSeen] = useState<boolean | undefined>(undefined);
-  const [guideAsked, setGuideAsked] = useState(false);
-  useEffect(() => onGuideRequested(() => setGuideAsked(true)), []);
   const finishGuide = () => {
     AsyncStorage.setItem(GUIDE_SEEN_KEY, "1").catch(() => undefined);
     setGuideSeen(true);
-    setGuideAsked(false);
   };
   useEffect(() => {
     let active = true;
@@ -215,11 +212,9 @@ function RootLayoutNav({
         />
       )}
 
-      {onboarded === true &&
-        dismissed &&
-        (guideSeen === false || guideAsked) && (
-          <TabGuide onDone={finishGuide} />
-        )}
+      {onboarded === true && dismissed && guideSeen === false && (
+        <TabGuide onDone={finishGuide} />
+      )}
     </>
   );
 }
@@ -232,11 +227,7 @@ export default function RootLayout() {
     Inter_700Bold,
   });
 
-  const {
-    todayCount,
-    loaded: countLoaded,
-    lastVisitAt,
-  } = useOpenCount();
+  const { todayCount, loaded: countLoaded, lastVisitAt } = useOpenCount();
 
   // Safety net: never let the splash screen stick forever.
   const [timedOut, setTimedOut] = useState(false);
