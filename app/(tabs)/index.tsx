@@ -130,10 +130,11 @@ export default function HomeScreen() {
 
       <ScrollView
         ref={scrollRef}
-        contentContainerStyle={{ paddingBottom: bottomPad + 100 }}
+        contentContainerStyle={{ flexGrow: 1, paddingBottom: bottomPad + 84 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero: the pale blue dot. It scrolls with the page, so the cards below always have room. */}
+        {/* Hero: the pale blue dot. It takes the free space and centres in it, so the cards sit just
+            above the tab bar and the page never ends in an empty gap. It scrolls if the cards grow. */}
         <View style={[styles.hero, { paddingTop: topPad + 16 }]}>
           <PaleDotHero
             days={userDays}
@@ -247,6 +248,8 @@ const styles = StyleSheet.create({
 
   // Hero
   hero: {
+    flexGrow: 1,
+    justifyContent: "center",
     alignItems: "center",
     gap: 10,
     overflow: "hidden",
