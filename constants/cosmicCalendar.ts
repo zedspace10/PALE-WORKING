@@ -44,7 +44,7 @@ export const CALENDAR_YEARS_AGO: Record<string, number> = {
   primates: 7e6,
   fire: 800_000,
   "homo-sapiens": 300_000,
-  "out-of-africa": 70_000,
+  "out-of-africa": 60_000,
   civilization: 12_000,
   now: 0,
 };

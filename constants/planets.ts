@@ -96,9 +96,9 @@ const ELEMENTS: Record<PlanetId | "earth", Elements> = {
   },
 };
 
-/** Days since 2000 Jan 0.0 TDT, the epoch these elements use. */
+/** Days since 2000 Jan 0.0 (0h UT on 31 December 1999), the epoch these elements use. */
 function dayNumber(date: Date): number {
-  return date.getTime() / 86_400_000 - 10957.5;
+  return date.getTime() / 86_400_000 - 10956;
 }
 
 const rev = (x: number) => ((x % 360) + 360) % 360;
@@ -183,7 +183,8 @@ export function formatLightTime(minutes: number): string {
   return rem === 0 ? hours : `${hours} ${rem} minutes`;
 }
 
-export type SkyPlacement = "evening" | "all-night" | "late" | "morning" | "in-glare";
+export type SkyPlacement =
+  "evening" | "all-night" | "late" | "morning" | "in-glare";
 
 /**
  * When a planet can be seen tonight. Too close to the Sun, it is lost in the glare. Otherwise this
@@ -233,7 +234,11 @@ function nightPlacement(
   start.setHours(15, 0, 0, 0);
   const step = 20 * 60_000;
   const dark: { t: number; up: boolean }[] = [];
-  for (let t = start.getTime(); t <= start.getTime() + 18 * 3_600_000; t += step) {
+  for (
+    let t = start.getTime();
+    t <= start.getTime() + 18 * 3_600_000;
+    t += step
+  ) {
     const at = new Date(t);
     // Dark enough to see a planet: the Sun at least 6 degrees down.
     if (getSolarAltitude(place.lat, place.lng, at) > -6) continue;
@@ -249,10 +254,16 @@ function nightPlacement(
   const upIn = (from: number, to: number) =>
     dark.some((x) => x.t >= from && x.t <= to && x.up);
   // The evening: the first two hours of darkness, or until 9.30pm if that is later.
-  const eveningEnd = Math.max(first + 2 * 3_600_000, midnight.getTime() - 2.5 * 3_600_000);
+  const eveningEnd = Math.max(
+    first + 2 * 3_600_000,
+    midnight.getTime() - 2.5 * 3_600_000,
+  );
   const evening = upIn(first, eveningEnd);
   const lateNight = upIn(eveningEnd, midnight.getTime() + 2 * 3_600_000);
-  const smallHours = upIn(midnight.getTime() + 3_600_000, midnight.getTime() + 3 * 3_600_000);
+  const smallHours = upIn(
+    midnight.getTime() + 3_600_000,
+    midnight.getTime() + 3 * 3_600_000,
+  );
   const dawn = upIn(last - 2 * 3_600_000, last);
   if (evening && (dawn || smallHours)) return "all-night";
   if (evening) return "evening";

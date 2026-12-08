@@ -1,3 +1,4 @@
+import { getMoonPhaseFraction } from "@/constants/astronomy";
 import {
   CONTENT_REVIEWED_AT,
   scientificMeta,
@@ -113,7 +114,7 @@ const STAR_CATALOG_BASE: StarBase[] = [
   {
     name: "Van Maanen's Star",
     constellation: "Pisces",
-    distance: 14.4,
+    distance: 14.1,
     type: "D",
     note: "One of the nearest white dwarfs, a dense, slowly cooling star of extraordinary stability.",
   },
@@ -574,13 +575,9 @@ export function findStarByAge(ageYears: number): Star {
 }
 
 export function getMoonPhase(date: Date): string {
-  const refNewMoon = new Date("2000-01-06T18:14:00Z").getTime();
-  const synodic = 29.53059 * 24 * 60 * 60 * 1000;
-  const elapsed =
-    (((date.getTime() - refNewMoon) % synodic) + synodic) % synodic;
   // Eight equal slices of the cycle, each centred on its phase, so the night of a full Moon is
   // called full rather than gibbous.
-  const slice = Math.round((elapsed / synodic) * 8) % 8;
+  const slice = Math.round(getMoonPhaseFraction(date) * 8) % 8;
   return [
     "New Moon",
     "Waxing Crescent",

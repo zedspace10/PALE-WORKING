@@ -66,12 +66,12 @@ function fixedSky(
   where: Coordinates,
   now: Date,
 ): ExploreSky {
-  // Anything further south than this never clears the horizon from here.
-  if (dec < where.lat - 90 + 5) {
+  // Too far south (or, seen from the southern hemisphere, too far north) to clear the horizon.
+  if (dec < where.lat - 90 + 5 || dec > where.lat + 90 - 5) {
     return {
       chip: "Never rises here",
       tone: "not",
-      line: "It never rises from where you are. It belongs to skies further south.",
+      line: `It never rises from where you are. It belongs to skies further ${dec < where.lat ? "south" : "north"}.`,
     };
   }
   const at = tonightMoment(where, now);
@@ -186,8 +186,20 @@ export function skyFor(
       return { ...place.skyWithoutLocation, tone: "not" };
     case "moon":
       return moonSky(where, now);
-    case "planet":
-      return PLACEMENT[getPlanetSkyPlacement(sky.planet, now, where).placement];
+    case "planet": {
+      const placement = getPlanetSkyPlacement(sky.planet, now, where).placement;
+      // South of the equator, a planet up all night is highest in the north.
+      if (placement === "all-night" && where && where.lat < 0) {
+        return {
+          ...PLACEMENT["all-night"],
+          line: PLACEMENT["all-night"].line.replace(
+            "in the south",
+            "in the north",
+          ),
+        };
+      }
+      return PLACEMENT[placement];
+    }
     case "fixed":
       return where
         ? fixedSky(sky.ra, sky.dec, where, now)

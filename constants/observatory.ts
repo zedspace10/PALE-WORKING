@@ -102,7 +102,7 @@ const OBSERVATORY_ENTRIES_BASE: ObservatoryEntryBase[] = [
     locationDetail: "Saturn's moon, with lakes and weather",
     distance: "About 1.4 billion kilometres",
     reflection:
-      "Titan has clouds, rain, rivers and lakes, but they are made of methane and ethane. Under its icy crust there is probably an ocean of liquid water.",
+      "Titan has clouds, rain, rivers and lakes, but they are made of methane and ethane. Under its icy crust there may be an ocean of liquid water, or thick layers of slush. Scientists are still debating which.",
   },
   {
     id: "olympus-mons",
@@ -115,8 +115,7 @@ const OBSERVATORY_ENTRIES_BASE: ObservatoryEntryBase[] = [
   {
     id: "kepler-442b",
     location: "Kepler-442b",
-    locationDetail:
-      "A planet a little bigger than Earth",
+    locationDetail: "A planet a little bigger than Earth",
     distance: "1,200 light years",
     reflection:
       "About a third wider than Earth, circling an orange star at a distance where water could be liquid. Nobody yet knows what it is made of, or whether it has any air.",
@@ -124,8 +123,7 @@ const OBSERVATORY_ENTRIES_BASE: ObservatoryEntryBase[] = [
   {
     id: "europa",
     location: "Europa",
-    locationDetail:
-      "Jupiter's moon, with an ocean under the ice",
+    locationDetail: "Jupiter's moon, with an ocean under the ice",
     distance: "Between 590 and 970 million kilometres from Earth",
     reflection:
       "Under its icy shell there is very likely a salty ocean, holding more water than all of Earth's seas. Jupiter's pull flexes the moon and keeps it warm inside. No sign of life has been found there.",
@@ -144,7 +142,7 @@ const OBSERVATORY_ENTRIES_BASE: ObservatoryEntryBase[] = [
     locationDetail: "The fastest moving star in our sky",
     distance: "5.96 light years",
     reflection:
-      "No star moves across our sky faster. Its position shifts by about the width of the Moon in a lifetime. It is too faint to see without a telescope.",
+      "No star moves across our sky faster. Its position shifts by about half the width of the Moon in a lifetime. It is too faint to see without a telescope.",
   },
   {
     id: "whirlpool-galaxy",

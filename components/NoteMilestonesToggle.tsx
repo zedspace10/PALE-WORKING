@@ -16,7 +16,7 @@ export function NoteMilestonesToggle({
   return (
     <NotifyToggle
       title="Note milestones"
-      subtitle="As your notes pass the Sun, Neptune and Voyager 1, then each year they travel, and when they arrive"
+      subtitle="As your notes pass the Sun's distance, Neptune and Voyager 1, then each year they travel, and when they arrive"
       isOn={areNoteMilestonesOn}
       setOn={setNoteMilestones}
       status={nextNoteMilestoneLine}

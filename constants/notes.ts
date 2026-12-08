@@ -93,7 +93,7 @@ export const DESTINATIONS: Destination[] = [
   planet(
     "neptune",
     "Neptune",
-    "The farthest planet, with the fastest winds we know of.",
+    "The farthest planet, with the fastest winds in the Solar System.",
   ),
   place(
     "proxima",
@@ -262,7 +262,7 @@ export const DESTINATIONS: Destination[] = [
     "Sombrero Galaxy",
     12.6665,
     -11.6231,
-    31e6,
+    30e6,
     "Seen almost edge on, with a bright core and a dark band of dust.",
   ),
 ];

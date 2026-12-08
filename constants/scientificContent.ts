@@ -282,7 +282,7 @@ export interface CanonicalClaim {
   value: string;
 }
 
-export const CONTENT_REVIEWED_AT = "2026-09-16";
+export const CONTENT_REVIEWED_AT = "2026-12-08";
 
 export function scientificMeta(
   meta: ScientificContentMeta,

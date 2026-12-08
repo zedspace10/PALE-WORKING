@@ -1,4 +1,7 @@
-import { getMoonPhaseFraction } from "@/constants/astronomy";
+import {
+  getMoonIllumination,
+  getMoonPhaseFraction,
+} from "@/constants/astronomy";
 
 export type SkyEventKind = "shower" | "moon" | "season";
 
@@ -228,7 +231,7 @@ export interface ApproximateMoonPhase {
 
 export function getApproximateMoonPhase(date: Date): ApproximateMoonPhase {
   const fraction = getMoonPhaseFraction(date);
-  const illumination = 0.5 * (1 - Math.cos(2 * Math.PI * fraction));
+  const illumination = getMoonIllumination(date);
   const distanceFromNew = Math.min(fraction, 1 - fraction);
   const distanceFromFull = Math.abs(fraction - 0.5);
   const distanceFromQuarter = Math.min(
@@ -329,7 +332,7 @@ export function getSkyEvents(
       estimate: {
         value: moon.label,
         accuracy: "approximate",
-        note: "Approximate phase window from a mean synodic month, not an exact ephemeris.",
+        note: "Phase window from the Moon's and Sun's positions, not an exact ephemeris.",
       },
     });
   }

@@ -1,6 +1,5 @@
 /**
- * The guide to PALE's five places, shown once after the opening screens and again whenever
- * someone asks for it from the You tab.
+ * The guide to PALE's five places, shown once after the opening screens.
  */
 
 export const GUIDE_SEEN_KEY = "@pale_guide_seen";
