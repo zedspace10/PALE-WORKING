@@ -186,7 +186,7 @@ describe("the opening card", () => {
       lastVisitAt: now.getTime() - 3 * 86_400_000,
     });
     expect(lines[lines.length - 1].text).toBe(
-      "Since you last opened PALE, Earth has carried you 7.7 million km around the Sun.",
+      "Since you last opened Nouri, Earth has carried you 7.7 million km around the Sun.",
     );
   });
 

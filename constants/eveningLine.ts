@@ -21,7 +21,7 @@ const PLANETS: [PlanetId, string][] = [
   ["mars", "Mars"],
 ];
 
-/** Whether it is evening or night: from the Sun if PALE knows where you are, otherwise the clock. */
+/** Whether it is evening or night: from the Sun if Nouri knows where you are, otherwise the clock. */
 export function isDarkOut(where: Coordinates | null, now: Date): boolean {
   if (where) return getSolarAltitude(where.lat, where.lng, now) < -6;
   const hour = now.getHours();

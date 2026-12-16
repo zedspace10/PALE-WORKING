@@ -1005,7 +1005,7 @@ const PLACEMENT_WORDS: Record<SkyPlacement, string> = {
   "in-glare": "Too close to the Sun to see",
 };
 
-// Without a location PALE still shows what is true for everyone tonight: the Moon's phase, where
+// Without a location Nouri still shows what is true for everyone tonight: the Moon's phase, where
 // the bright planets are in relation to the Sun, and any meteor shower. Location only adds the
 // exact directions and the time it gets dark, so it is offered, never required.
 function LocationStateScreen({
@@ -1107,8 +1107,8 @@ function LocationStateScreen({
         <View style={[styles.everywhereSection, styles.everywhereInvite]}>
           <Text style={styles.everywhereLine}>
             {denied
-              ? "With your location, PALE can show exactly where to look and when it gets dark where you are. It is only used on this phone."
-              : "Your location could not be read just now. With it, PALE can show exactly where to look and when it gets dark."}
+              ? "With your location, Nouri can show exactly where to look and when it gets dark where you are. It is only used on this phone."
+              : "Your location could not be read just now. With it, Nouri can show exactly where to look and when it gets dark."}
           </Text>
           <TouchableOpacity
             onPress={denied ? () => Linking.openSettings() : onRetry}
@@ -1140,7 +1140,7 @@ function DaylightScreen({
   const colors = useColors();
   const router = useRouter();
   const duskLine = (() => {
-    if (!darkness) return "PALE could not work out when it gets dark today.";
+    if (!darkness) return "Nouri could not work out when it gets dark today.";
     if (darkness.kind === "always-above") {
       return "At this time of year it never gets properly dark where you are.";
     }

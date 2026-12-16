@@ -7,7 +7,7 @@ import {
 } from "@/constants/pictureCredits";
 import { useColors } from "@/hooks/useColors";
 
-/** At the foot of the You tab: who took each real photograph in PALE, and where the rest come from. */
+/** At the foot of the You tab: who took each real photograph in Nouri, and where the rest come from. */
 export function PictureCredits() {
   const colors = useColors();
   const credits = allPictureCredits();

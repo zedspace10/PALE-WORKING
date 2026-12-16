@@ -11,7 +11,7 @@ import { NOTES_STORAGE_KEY, parseNotes, type Note } from "@/constants/notes";
 import { useBirthday } from "@/hooks/useBirthday";
 
 // A location a few weeks old still says which way to face. Explore only uses one the person has
-// already shared elsewhere in PALE; it never asks for it.
+// already shared elsewhere in Nouri; it never asks for it.
 const EXPLORE_LOCATION_MAX_AGE_MS = 30 * 86_400_000;
 
 export interface ExploreContext {

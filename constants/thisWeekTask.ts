@@ -1,6 +1,6 @@
 /**
  * Registers the background check for a new weekly picture. Imported once at the top of the app,
- * because the phone may start PALE in the background just to run it.
+ * because the phone may start Nouri in the background just to run it.
  */
 import * as BackgroundTask from "expo-background-task";
 import * as TaskManager from "expo-task-manager";

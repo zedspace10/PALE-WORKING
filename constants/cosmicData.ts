@@ -29,7 +29,7 @@ interface LocationBase {
   /** When the light we see left, matched to what was happening on Earth. "{when}" is filled in with the season and year it set off. */
   lightLeft: string;
   sky: ExploreSkyTarget;
-  /** What to say about it in the sky when PALE does not know where the person is. */
+  /** What to say about it in the sky when Nouri does not know where the person is. */
   skyWithoutLocation: { chip: string; line: string };
   /** The Notes destination with the same id, when there is one. */
   noteTo?: string;

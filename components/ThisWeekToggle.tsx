@@ -14,7 +14,7 @@ export function ThisWeekToggle() {
       subtitle="A note when a new space telescope picture is here"
       isOn={isThisWeekNotifyOn}
       setOn={setThisWeekNotify}
-      onNote="Your phone decides when PALE can check, so the note can arrive a day or so after the picture."
+      onNote="Your phone decides when Nouri can check, so the note can arrive a day or so after the picture."
     />
   );
 }

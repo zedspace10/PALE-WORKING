@@ -64,7 +64,7 @@ export function NotifyToggle({
       onChange?.(reached);
       if (next && !reached) {
         setNote(
-          "Notifications for PALE are turned off in your phone's settings.",
+          "Notifications for Nouri are turned off in your phone's settings.",
         );
       } else if (reached && onNote) {
         setNote(onNote);

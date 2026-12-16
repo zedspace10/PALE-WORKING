@@ -160,7 +160,7 @@ describe("Note milestone notifications", () => {
     );
     mocks.storage.set(NOTES_STORAGE_KEY, "[]");
     expect(await nextNoteMilestoneLine(sent + 1000)).toBe(
-      "Nothing is due yet. Send a note and PALE will follow it.",
+      "Nothing is due yet. Send a note and Nouri will follow it.",
     );
     mocks.granted = false;
     expect(await nextNoteMilestoneLine(sent + 1000)).toContain("turned off");

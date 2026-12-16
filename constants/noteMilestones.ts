@@ -2,7 +2,7 @@
  * A notification each time a sent note's light passes a milestone: the Sun's distance, Jupiter's
  * orbit, Neptune's orbit and Voyager 1 on the first day; then a light week, the Oort Cloud,
  * every year since it was sent, halfway, and arrival for stars within a hundred light years. Every
- * time is known the moment the note is sent, so PALE sets them on the phone itself: no server,
+ * time is known the moment the note is sent, so Nouri sets them on the phone itself: no server,
  * nothing sent. The note's own words never appear in a notification, so nothing private shows
  * on a locked screen; each one says where the note is going and when it was sent, so it is clear
  * which note it means, and tapping it opens that note.
@@ -304,7 +304,7 @@ async function rebuild(now: number): Promise<number> {
 }
 
 /**
- * For the You tab: what PALE will say next, and when, so it is clear the milestones are set.
+ * For the You tab: what Nouri will say next, and when, so it is clear the milestones are set.
  * Null when they are off; a short line when they are on but nothing is waiting.
  */
 export async function nextNoteMilestoneLine(
@@ -312,14 +312,14 @@ export async function nextNoteMilestoneLine(
 ): Promise<string | null> {
   if (!(await areNoteMilestonesOn())) return null;
   if (!(await Notifications.getPermissionsAsync()).granted) {
-    return "Notifications for PALE are turned off in your phone's settings.";
+    return "Notifications for Nouri are turned off in your phone's settings.";
   }
   const [next] = planNoteNotifications(
     parseNotes(await AsyncStorage.getItem(NOTES_STORAGE_KEY).catch(() => null)),
     now,
     1,
   );
-  if (!next) return "Nothing is due yet. Send a note and PALE will follow it.";
+  if (!next) return "Nothing is due yet. Send a note and Nouri will follow it.";
   const when = new Date(next.at);
   const sameDay = when.toDateString() === new Date(now).toDateString();
   const time = when.toLocaleTimeString("en-GB", {

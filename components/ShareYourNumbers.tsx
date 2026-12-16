@@ -25,7 +25,7 @@ interface Props {
   trips: number;
 }
 
-/** A few fixed stars, the same every time, so the card looks like PALE. */
+/** A few fixed stars, the same every time, so the card looks like Nouri. */
 function cardStars() {
   const stars: { x: number; y: number; r: number; o: number }[] = [];
   let seed = 7;
@@ -130,7 +130,7 @@ export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
           ))}
 
           <Text style={[styles.brand, { color: colors.mutedForeground }]}>
-            PALE
+            NOURI
           </Text>
 
           <View style={styles.dotWrap}>

@@ -46,7 +46,7 @@ export function buildObservatorySchedule(
     candidates.push({
       at: crossing.at,
       title: `The Observatory: ${entry.location}`,
-      body: `PALE estimates astronomical darkness is beginning. ${entry.locationDetail}`,
+      body: `Nouri estimates astronomical darkness is beginning. ${entry.locationDetail}`,
     });
   }
   return candidates;

@@ -69,7 +69,7 @@ function safeUrl(v: unknown, hosts: string[]): string | null {
   }
 }
 
-/** Checks what came from the site before PALE shows any of it. Returns null if it is not usable. */
+/** Checks what came from the site before Nouri shows any of it. Returns null if it is not usable. */
 export function parseThisWeek(raw: unknown): ThisWeek | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;

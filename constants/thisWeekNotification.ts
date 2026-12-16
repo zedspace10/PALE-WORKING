@@ -1,5 +1,5 @@
 /**
- * A quiet note when a new weekly picture arrives. There is no push server: PALE checks
+ * A quiet note when a new weekly picture arrives. There is no push server: Nouri checks
  * stellaraspace.com in the background (the phone decides when, usually overnight) and, if the
  * picture is new, sets its own notification for the next lunchtime. At most one per picture, never
  * for a picture the person has already opened, and off until they turn it on.
@@ -19,7 +19,7 @@ import {
 
 export const THIS_WEEK_TASK = "pale-this-week-check";
 export const THIS_WEEK_NOTIFY_KEY = "@pale_this_week_notify";
-/** The newest picture PALE has already told the person about, or that they have already seen. */
+/** The newest picture Nouri has already told the person about, or that they have already seen. */
 export const THIS_WEEK_SEEN_KEY = "@pale_this_week_seen";
 export const THIS_WEEK_ID_PREFIX = "pale-this-week-";
 const NOTIFY_HOUR = 12;

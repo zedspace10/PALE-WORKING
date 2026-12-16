@@ -9,7 +9,7 @@ interface CardArtworkProps {
   treatment?: "left" | "center";
 }
 
-/** Rendered for PALE: a night sky over hills, and an observatory under the Milky Way. */
+/** Rendered for Nouri: a night sky over hills, and an observatory under the Milky Way. */
 const CARD_ARTWORK = {
   observatory: require("@/assets/images/home/observatory.jpg"),
   tonightsSky: require("@/assets/images/home/tonights-sky.jpg"),

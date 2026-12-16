@@ -7,7 +7,7 @@ import { GUIDE_STEPS, tabCentre, TAB_BAR_HEIGHT } from "@/constants/tabGuide";
 const read = (p: string) =>
   readFileSync(resolve(__dirname, "../..", p), "utf8");
 
-describe("The guide to PALE's tabs", () => {
+describe("The guide to Nouri's tabs", () => {
   it("walks the tabs in the order they sit along the bar", () => {
     const layout = read("app/(tabs)/_layout.tsx");
     const order = [...layout.matchAll(/title: "(\w+)"/g)].map((m) => m[1]);
@@ -35,7 +35,7 @@ describe("The guide to PALE's tabs", () => {
     const root = read("app/_layout.tsx");
     expect(root).toContain("<TabGuide onDone={finishGuide} />");
     expect(root).toContain("guideSeen === false &&");
-    expect(read("app/(tabs)/you.tsx")).not.toContain("Show me around PALE");
+    expect(read("app/(tabs)/you.tsx")).not.toContain("Show me around Nouri");
   });
 });
 

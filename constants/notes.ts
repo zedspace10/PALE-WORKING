@@ -3,7 +3,7 @@
  *
  * A note is a short line, the moment it was sent and the star it is aimed at. It is kept on the
  * phone. Its link puts all three after the # in a stellaraspace.com address, the part browsers
- * never send to any server, so the website can show the note's journey without PALE collecting
+ * never send to any server, so the website can show the note's journey without Nouri collecting
  * anything. The format matches the website's own (src/lib/notes.ts in the Stellara repository).
  */
 import { equatorialToHorizontal } from "@/constants/astronomy";

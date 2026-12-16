@@ -37,14 +37,14 @@ describe("Kept entries", () => {
       {
         id: "old1",
         date: "2026-03-01T21:00:00.000Z",
-        text: "First night with PALE.",
+        text: "First night with Nouri.",
         moonPhase: "Waxing crescent",
       },
     ];
     expect(parseJournal(JSON.stringify(old))).toEqual([
       {
         id: "old1",
-        text: "First night with PALE.",
+        text: "First night with Nouri.",
         at: Date.parse("2026-03-01T21:00:00.000Z"),
       },
     ]);

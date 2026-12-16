@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * Earth, rendered for PALE from real planet maps: Africa and Europe in daylight, clouds, and the
+ * Earth, rendered for Nouri from real planet maps: Africa and Europe in daylight, clouds, and the
  * atmosphere's glow on the sunlit edge. The picture is centred on the disc, so it can be placed
  * and scaled like a circle of the given diameter.
  */

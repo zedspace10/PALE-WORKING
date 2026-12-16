@@ -193,7 +193,7 @@ export type SkyPlacement =
  * a planet that rises at 10pm from one that rises at 5am, and a planet's height in the sky also
  * depends on how far north it is.
  *
- * With no location, PALE works this out for the middle of the UK at the phone's own time zone,
+ * With no location, Nouri works this out for the middle of the UK at the phone's own time zone,
  * which is close enough for anyone in Britain or northern Europe.
  */
 export function getPlanetSkyPlacement(

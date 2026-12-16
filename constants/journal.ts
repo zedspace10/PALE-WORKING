@@ -1,5 +1,5 @@
 /**
- * Kept notes: things written in PALE that stay on the phone. Nothing here leaves the device
+ * Kept notes: things written in Nouri that stay on the phone. Nothing here leaves the device
  * unless the person chooses to send an entry out, when it becomes a note like any other.
  */
 
@@ -30,7 +30,7 @@ export function withoutEntry(
 }
 
 /**
- * Reads kept entries back. Entries from PALE's earlier Journal (same storage, a `date` string
+ * Reads kept entries back. Entries from Nouri's earlier Journal (same storage, a `date` string
  * instead of `at`) are read too, so nothing anyone wrote then is lost.
  */
 export function parseJournal(raw: string | null): JournalEntry[] {

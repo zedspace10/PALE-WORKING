@@ -12,7 +12,7 @@ export interface MomentLine {
 }
 
 export interface MomentContext {
-  /** When PALE was last opened, if it has been before. */
+  /** When Nouri was last opened, if it has been before. */
   lastVisitAt?: number | null;
 }
 
@@ -66,7 +66,7 @@ export function momentFacts(now: Date, context: MomentContext = {}): string[] {
   const since = context.lastVisitAt ? t - context.lastVisitAt : 0;
   if (since >= 6 * HOUR_MS && since <= 120 * DAY_MS) {
     facts.push(
-      `Since you last opened PALE, Earth has carried you ${kmWords((since / 1000) * EARTH_KM_S)} around the Sun.`,
+      `Since you last opened Nouri, Earth has carried you ${kmWords((since / 1000) * EARTH_KM_S)} around the Sun.`,
     );
   }
 

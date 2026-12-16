@@ -41,9 +41,9 @@ export function NightlyReminderToggle({ variant = "card" }: Props) {
       const raw = await AsyncStorage.getItem(LOCATION_CACHE_KEY);
       return parseCachedLocation(raw, Date.now()).ok
         ? null
-        : "Open Tonight's Sky once, so PALE knows when it gets dark where you are.";
+        : "Open Tonight's Sky once, so Nouri knows when it gets dark where you are.";
     } catch {
-      return "PALE could not read your saved location. Open Tonight's Sky and try again.";
+      return "Nouri could not read your saved location. Open Tonight's Sky and try again.";
     }
   }
 
@@ -55,7 +55,7 @@ export function NightlyReminderToggle({ variant = "card" }: Props) {
       setOn(reached);
       if (next && !reached) {
         setNote(
-          "Notifications for PALE are turned off in your phone's settings.",
+          "Notifications for Nouri are turned off in your phone's settings.",
         );
       } else if (reached) {
         setNote(await locationNote());

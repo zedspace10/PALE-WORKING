@@ -177,7 +177,7 @@ export default function ThisWeekScreen() {
           </>
         ) : (
           <Text style={[styles.body, { color: colors.mutedForeground }]}>
-            This week's picture will appear here once PALE has been online.
+            This week's picture will appear here once Nouri has been online.
           </Text>
         )}
 

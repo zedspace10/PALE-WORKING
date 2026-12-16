@@ -199,7 +199,7 @@ export function NotesScreen() {
       .catch(() => undefined);
   };
 
-  // Whether PALE will say when each note passes a milestone; offered once a note is sent.
+  // Whether Nouri will say when each note passes a milestone; offered once a note is sent.
   const [milestonesOn, setMilestonesOn] = useState<boolean | null>(null);
   useEffect(() => {
     areNoteMilestonesOn().then(setMilestonesOn);
@@ -662,8 +662,8 @@ export function NotesScreen() {
                       style={[styles.body, { color: colors.mutedForeground }]}
                     >
                       {dest.planet
-                        ? "PALE will tell you when it arrives."
-                        : `PALE will tell you as it passes each milestone, and each year it travels${dest.ly <= 100 ? ", until it arrives" : ""}.`}
+                        ? "Nouri will tell you when it arrives."
+                        : `Nouri will tell you as it passes each milestone, and each year it travels${dest.ly <= 100 ? ", until it arrives" : ""}.`}
                     </Text>
                   )}
                   <TouchableOpacity
@@ -731,7 +731,7 @@ export function NotesScreen() {
                   )}
                   {aim === "none" && (
                     <Text style={[styles.aim, { color: colors.foreground }]}>
-                      Without your location PALE cannot tell where {dest.name}{" "}
+                      Without your location Nouri cannot tell where {dest.name}{" "}
                       is tonight. Point the phone straight up instead; the light
                       will travel out among the stars all the same.
                     </Text>

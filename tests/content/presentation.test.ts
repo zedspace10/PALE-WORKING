@@ -38,7 +38,7 @@ describe("honest scientific presentation", () => {
     );
     expect(content).not.toContain("body: `Astronomical darkness is beginning.");
     expect(content).toMatch(
-      /PALE estimates astronomical darkness is beginning/i,
+      /Nouri estimates astronomical darkness is beginning/i,
     );
     expect(content).toMatch(/not a physical or astrological\s+link/i);
   });

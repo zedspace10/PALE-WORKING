@@ -22,7 +22,7 @@ interface Props {
 }
 
 /**
- * The opening of PALE: one faint blue point in a field of stars, the way Earth looked to Voyager 1.
+ * The opening of Nouri: one faint blue point in a field of stars, the way Earth looked to Voyager 1.
  * It pulses slowly, a ring of light leaving it every few seconds. No globe and no big numbers;
  * two quiet sentences underneath.
  */

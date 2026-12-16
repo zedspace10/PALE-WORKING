@@ -17,7 +17,7 @@ function todayStr(): string {
 export function useOpenCount() {
   const [todayCount, setTodayCount] = useState<number>(1);
   const [loaded, setLoaded] = useState(false);
-  // For the opening card: when PALE was last opened. It stays on the phone.
+  // For the opening card: when Nouri was last opened. It stays on the phone.
   const [lastVisitAt, setLastVisitAt] = useState<number | null>(null);
 
   useEffect(() => {
