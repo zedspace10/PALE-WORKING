@@ -165,13 +165,13 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: "rgba(141,200,255,0.12)",
+    backgroundColor: "rgba(255,255,255,0.10)",
   },
   dot: {
     width: 5,
     height: 5,
     borderRadius: 2.5,
-    backgroundColor: "#CFE6FF",
+    backgroundColor: "#FFFFFF",
   },
   words: { alignItems: "center", gap: 14, maxWidth: 380 },
   title: {

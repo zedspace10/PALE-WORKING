@@ -42,7 +42,7 @@ describe("Home hero scene contracts", () => {
     expect(lifecycle).toContain("shouldRunHomeHeroMotion");
   });
 
-  it("opens Home on a single pale blue point rather than a globe", () => {
+  it("opens Home on a single white point rather than a globe", () => {
     const home = read("app/(tabs)/index.tsx");
     const hero = read("components/PaleDotHero.tsx");
     expect(home).toContain("<PaleDotHero");

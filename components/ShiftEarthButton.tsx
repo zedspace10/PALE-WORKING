@@ -30,7 +30,7 @@ interface Props {
 
 /**
  * Earth is the way in: tap it to leave. A ring of light leaves it every few seconds, like the
- * pale blue dot on Home, and a short line underneath says what happens. Once tapped, the words
+ * white dot on Home, and a short line underneath says what happens. Once tapped, the words
  * fade and Earth itself moves gently to where the journey starts, so nothing on screen jumps.
  */
 export function ShiftEarthButton({

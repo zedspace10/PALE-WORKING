@@ -7,7 +7,7 @@ Built with Expo (SDK 54), React Native and expo-router, in TypeScript.
 
 ## What is in it
 
-- **Home**: the pale blue dot, tonight's Observatory entry, a line about what is up after dark, and a way into Tonight's Sky.
+- **Home**: a white dot for where you are, tonight's Observatory entry, a line about what is up after dark, and a way into Tonight's Sky.
 - **Shift**: about a minute zooming out from Earth to everything we can see, with original music.
 - **Explore**: places from the Moon to the edge of what we can see, and this week's Hubble or Webb
   picture from stellaraspace.com.

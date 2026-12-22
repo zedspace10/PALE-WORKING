@@ -22,7 +22,7 @@ interface Props {
 }
 
 /**
- * The opening of Nouri: one faint blue point in a field of stars, the way Earth looked to Voyager 1.
+ * The opening of Nouri: one white point of light in a field of stars, marking where you are.
  * It pulses slowly, a ring of light leaving it every few seconds. No globe and no big numbers;
  * two quiet sentences underneath.
  */
@@ -101,7 +101,7 @@ export function PaleDotHero({
         style={styles.sky}
         accessible
         accessibilityRole="image"
-        accessibilityLabel="Earth, a single pale blue point of light. You are here."
+        accessibilityLabel="A single white point of light. You are here."
       >
         {!reduceMotion ? (
           <Animated.View
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: "rgba(141,200,255,0.07)",
+    backgroundColor: "rgba(255,255,255,0.06)",
   },
   ripple: {
     position: "absolute",
@@ -231,21 +231,21 @@ const styles = StyleSheet.create({
     height: 12,
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: "rgba(160,212,255,0.9)",
+    borderColor: "rgba(255,255,255,0.85)",
   },
   halo: {
     position: "absolute",
     width: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: "rgba(141,200,255,0.18)",
+    backgroundColor: "rgba(255,255,255,0.16)",
   },
   dot: {
     width: 5,
     height: 5,
     borderRadius: 2.5,
-    backgroundColor: "#CFE6FF",
-    shadowColor: "#8DC8FF",
+    backgroundColor: "#FFFFFF",
+    shadowColor: "#FFFFFF",
     shadowOpacity: 0.9,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 0 },

@@ -133,7 +133,7 @@ export default function HomeScreen() {
         contentContainerStyle={{ flexGrow: 1, paddingBottom: bottomPad + 84 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero: the pale blue dot. It takes the free space and centres in it, so the cards sit just
+        {/* Hero: the white dot. It takes the free space and centres in it, so the cards sit just
             above the tab bar and the page never ends in an empty gap. It scrolls if the cards grow. */}
         <View style={[styles.hero, { paddingTop: topPad + 16 }]}>
           <PaleDotHero
