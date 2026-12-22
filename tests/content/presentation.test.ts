@@ -40,6 +40,7 @@ describe("honest scientific presentation", () => {
     expect(content).toMatch(
       /Nouri estimates astronomical darkness is beginning/i,
     );
-    expect(content).toMatch(/not a physical or astrological\s+link/i);
+    // No card may tie a star to when someone was born.
+    expect(content).not.toMatch(/your star|when you were born/i);
   });
 });

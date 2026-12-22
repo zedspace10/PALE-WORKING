@@ -35,8 +35,7 @@ import {
 } from "@/constants/scientificContent";
 import { EXPLORE_ARTWORK } from "@/constants/exploreArtworkAssets";
 import { compassWords } from "@/constants/notes";
-import { findStarByAge, getMoonPhase } from "@/constants/starCatalog";
-import { useBirthday } from "@/hooks/useBirthday";
+import { getMoonPhase } from "@/constants/starCatalog";
 import { useColors } from "@/hooks/useColors";
 import { goBackOr } from "@/hooks/useGoBack";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -380,39 +379,6 @@ const OBJECT_PRIORITY_ORDER = [
   "milkyway",
 ];
 
-const CATALOG_STAR_COORDS: Record<string, { ra: number; dec: number }> = {
-  "Proxima Centauri": { ra: 217.4, dec: -62.7 },
-  "Alpha Centauri": { ra: 219.9, dec: -60.8 },
-  "Barnard's Star": { ra: 269.5, dec: 4.7 },
-  Sirius: { ra: 101.3, dec: -16.7 },
-  "Epsilon Eridani": { ra: 53.2, dec: -9.5 },
-  Procyon: { ra: 114.8, dec: 5.2 },
-  "Tau Ceti": { ra: 26.0, dec: -15.9 },
-  Altair: { ra: 297.7, dec: 8.9 },
-  Vega: { ra: 279.2, dec: 38.8 },
-  Fomalhaut: { ra: 344.4, dec: -29.6 },
-  Pollux: { ra: 116.3, dec: 28.0 },
-  Arcturus: { ra: 213.9, dec: 19.2 },
-  Capella: { ra: 79.2, dec: 46.0 },
-  Castor: { ra: 113.6, dec: 31.9 },
-  Caph: { ra: 2.3, dec: 59.1 },
-  Deneb: { ra: 310.4, dec: 45.3 },
-  Rigel: { ra: 78.6, dec: -8.2 },
-  Betelgeuse: { ra: 88.8, dec: 7.4 },
-  Aldebaran: { ra: 68.9, dec: 16.5 },
-  Spica: { ra: 201.3, dec: -11.2 },
-  Antares: { ra: 247.4, dec: -26.4 },
-  Regulus: { ra: 152.1, dec: 11.9 },
-  Adhara: { ra: 104.7, dec: -28.9 },
-  Shaula: { ra: 263.4, dec: -37.1 },
-  Canopus: { ra: 95.9, dec: -52.7 },
-  Hadar: { ra: 210.9, dec: -60.4 },
-  Acrux: { ra: 186.6, dec: -63.1 },
-  Mimosa: { ra: 191.9, dec: -59.7 },
-  Achernar: { ra: 24.4, dec: -57.2 },
-  Polaris: { ra: 37.9, dec: 89.3 },
-};
-
 // How high something is, in words. This describes height only: an object this high may be rising
 // or setting.
 function altToLabel(alt: number): string {
@@ -505,9 +471,6 @@ interface VisibleObject extends NightObject {
   az: number;
   visibilityQualifier: string;
   unaidedEligible: boolean;
-  isPersonalStar?: boolean;
-  personalStarDistance?: number;
-  personalStarDepartureYear?: number;
 }
 
 interface NightSkyState {
@@ -914,12 +877,6 @@ function ObjectCard({
       showsVerticalScrollIndicator={false}
       style={[styles.cardPage, { opacity: fadeAnim, width: pageWidth }]}
     >
-      {obj.isPersonalStar && (
-        <View style={styles.personalBadge}>
-          <Text style={styles.personalBadgeText}>Your star</Text>
-        </View>
-      )}
-
       <View style={styles.visualSection}>
         <ObjectVisual obj={obj} moonPhase={moonPhase} size={160} />
         <Text style={styles.objectName}>{obj.name}</Text>
@@ -949,19 +906,6 @@ function ObjectCard({
         </Text>
         <Text style={styles.instruction}>{obj.instruction}</Text>
         <Text style={styles.conditionNote}>{obj.visibilityQualifier}</Text>
-        {obj.isPersonalStar &&
-          obj.personalStarDistance !== undefined &&
-          obj.personalStarDepartureYear !== undefined && (
-            <Text style={styles.personalLine}>
-              The light reaching you from {obj.name} tonight set off around{" "}
-              {obj.personalStarDepartureYear}, close to when you were born. It
-              is a coincidence of distance, not a physical or astrological link.
-              {"\n"}
-              {obj.unaidedEligible
-                ? "You may see it without help on a clear, dark night."
-                : "You will need binoculars or a telescope to see it."}
-            </Text>
-          )}
       </View>
     </Animated.ScrollView>
   );
@@ -1227,7 +1171,6 @@ export default function TonightSkyScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { birthday } = useBirthday();
   const reduceMotion = useReducedMotion();
   const [retryToken, setRetryToken] = useState(0);
 
@@ -1251,55 +1194,6 @@ export default function TonightSkyScreen() {
 
   const topPad = Platform.OS === "web" ? 67 : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
-
-  const personalStarCard = useMemo((): VisibleObject | null => {
-    if (!birthday || state.lat === null || state.lng === null) return null;
-    const ageYears =
-      (state.calculatedAt.getTime() - birthday.getTime()) / (365.25 * 86400000);
-    const star = findStarByAge(ageYears);
-    if (!star) return null;
-    const coords = CATALOG_STAR_COORDS[star.name];
-    if (!coords) return null;
-    const { alt, az } = equatorialToHorizontal(
-      coords,
-      { lat: state.lat, lng: state.lng },
-      state.calculatedAt,
-    );
-    if (alt <= 10) return null;
-    const guidance = getObservationGuidance({
-      altitude: alt,
-      apparentMagnitude: star.apparentMagnitude,
-      kind: "point-source",
-      opticalAid:
-        star.apparentMagnitude === undefined || star.apparentMagnitude > 8
-          ? "telescope"
-          : "binoculars",
-    });
-    if (!guidance.eligibleForCard) return null;
-    const departureYear =
-      state.calculatedAt.getFullYear() - Math.round(star.distance);
-    return {
-      id: `personal_${star.name}`,
-      name: star.name,
-      type: "star",
-      ra: coords.ra,
-      dec: coords.dec,
-      color: GOLD,
-      truth: star.note,
-      wonder: `The light you would see from it tonight has been travelling for about ${Math.round(star.distance)} years.`,
-      instruction: `Look ${compassWords(az)}, ${altToLabel(alt)}, in ${star.constellation}.`,
-      alt,
-      az,
-      isPersonalStar: true,
-      personalStarDistance: star.distance,
-      personalStarDepartureYear: departureYear,
-      science: star.science,
-      apparentMagnitude: star.apparentMagnitude,
-      observingKind: "point-source",
-      visibilityQualifier: guidance.qualifier,
-      unaidedEligible: guidance.unaidedEligible,
-    };
-  }, [birthday, state.calculatedAt, state.lat, state.lng]);
 
   const computeAndSet = (
     lat: number,
@@ -1440,13 +1334,7 @@ export default function TonightSkyScreen() {
     }
   }, [state.status, fadeIn, reduceMotion]);
 
-  const allCards = useMemo(() => {
-    const cards: VisibleObject[] = [...state.objects];
-    if (personalStarCard && !cards.find((c) => c.id === personalStarCard.id)) {
-      cards.splice(1, 0, personalStarCard);
-    }
-    return cards;
-  }, [state.objects, personalStarCard]);
+  const allCards = state.objects;
 
   const now = state.calculatedAt;
   const isAfterMidnight = now.getHours() < 4;
@@ -1848,28 +1736,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 17,
     fontFamily: "Inter_400Regular",
-  },
-  personalLine: {
-    color: GOLD,
-    fontSize: 13,
-    lineHeight: 20,
-    fontFamily: "Inter_400Regular",
-    fontStyle: "italic",
-  },
-  personalBadge: {
-    borderWidth: 1,
-    borderColor: GOLD,
-    borderRadius: 4,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    alignSelf: "flex-start",
-    marginBottom: 4,
-  },
-  personalBadgeText: {
-    color: GOLD,
-    fontSize: 9,
-    letterSpacing: 2,
-    fontFamily: "Inter_600SemiBold",
   },
   chips: { gap: 8, paddingVertical: 2, paddingRight: 24 },
   chip: {

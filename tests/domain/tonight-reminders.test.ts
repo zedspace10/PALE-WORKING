@@ -74,7 +74,7 @@ describe("Tonight's Sky location states", () => {
   });
 });
 
-describe("time refresh and personal-star wording", () => {
+describe("time refresh", () => {
   it("changes sky coordinates when the fake clock advances", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-09-16T00:00:00Z"));
@@ -92,15 +92,12 @@ describe("time refresh and personal-star wording", () => {
     expect(Math.abs(first.alt - later.alt)).toBeGreaterThan(50);
   });
 
-  it("does not describe a birth year as a future arrival year", () => {
+  it("does not tie the sky to a birthday, and keeps itself up to date", () => {
     const source = fs.readFileSync(
       path.resolve(process.cwd(), "app/tonight-sky.tsx"),
       "utf8",
     );
-    expect(source).toContain("tonight set off around");
-    expect(source).not.toMatch(
-      /Light leaving .* right now will reach Earth in/i,
-    );
+    expect(source).not.toMatch(/birthday|personalStar/i);
     expect(source).toContain("setInterval");
   });
 });

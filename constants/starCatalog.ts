@@ -560,20 +560,6 @@ export const STAR_CATALOG: Star[] = STAR_CATALOG_BASE.map((star) => ({
         : STAR_CATALOG_SCIENCE,
 }));
 
-export function findStarByAge(ageYears: number): Star {
-  let closest = STAR_CATALOG[0];
-  let minDiff = Math.abs(STAR_CATALOG[0].distance - ageYears);
-
-  for (const star of STAR_CATALOG) {
-    const diff = Math.abs(star.distance - ageYears);
-    if (diff < minDiff) {
-      minDiff = diff;
-      closest = star;
-    }
-  }
-  return closest;
-}
-
 /** The four named phases last a day either side of the exact moment. */
 const PHASE_WINDOW = 1 / 29.53059;
 
