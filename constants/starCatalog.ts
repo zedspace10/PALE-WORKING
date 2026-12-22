@@ -574,18 +574,22 @@ export function findStarByAge(ageYears: number): Star {
   return closest;
 }
 
+/** The four named phases last a day either side of the exact moment. */
+const PHASE_WINDOW = 1 / 29.53059;
+
+/**
+ * The Moon's phase in words. Full, new and the quarters are single moments, so those names are
+ * only used within a day of them; the rest of the month is a crescent or a gibbous Moon.
+ */
 export function getMoonPhase(date: Date): string {
-  // Eight equal slices of the cycle, each centred on its phase, so the night of a full Moon is
-  // called full rather than gibbous.
-  const slice = Math.round(getMoonPhaseFraction(date) * 8) % 8;
-  return [
-    "New Moon",
-    "Waxing Crescent",
-    "First Quarter",
-    "Waxing Gibbous",
-    "Full Moon",
-    "Waning Gibbous",
-    "Last Quarter",
-    "Waning Crescent",
-  ][slice];
+  const f = getMoonPhaseFraction(date);
+  const near = (at: number) => Math.abs(f - at) <= PHASE_WINDOW;
+  if (near(0) || near(1)) return "New Moon";
+  if (near(0.25)) return "First Quarter";
+  if (near(0.5)) return "Full Moon";
+  if (near(0.75)) return "Last Quarter";
+  if (f < 0.25) return "Waxing Crescent";
+  if (f < 0.5) return "Waxing Gibbous";
+  if (f < 0.75) return "Waning Gibbous";
+  return "Waning Crescent";
 }

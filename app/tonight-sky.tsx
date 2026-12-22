@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Animated,
+  Image,
   Linking,
   type LayoutChangeEvent,
   Platform,
@@ -32,6 +33,7 @@ import {
   ScientificItem,
   ScientificSourceId,
 } from "@/constants/scientificContent";
+import { EXPLORE_ARTWORK } from "@/constants/exploreArtworkAssets";
 import { compassWords } from "@/constants/notes";
 import { findStarByAge, getMoonPhase } from "@/constants/starCatalog";
 import { useBirthday } from "@/hooks/useBirthday";
@@ -108,9 +110,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "moon",
     color: "#E8E0D0",
     truth:
-      "Lunar laser measurements show the Moon is currently receding from Earth by about 3.8 centimetres per year. That rate has changed over geological time.",
+      "The Moon is slowly drifting away from us, by about 3.8 centimetres a year. That is roughly as fast as your fingernails grow.",
     wonder:
-      "People across cultures have watched the Moon throughout recorded history.",
+      "Twelve people walked on it between 1969 and 1972. With no wind or rain up there, their footprints should still be there.",
     instruction:
       "Look along the direction shown. It is the brightest thing in the night sky, so it is usually the easiest to find.",
   },
@@ -120,9 +122,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "planet",
     color: "#FFF8DC",
     truth:
-      "Venus is the brightest planet in Earth's sky and, under very dark conditions, can cast faint shadows.",
+      "Venus can be so bright that, somewhere properly dark, it casts a faint shadow.",
     wonder:
-      "What you are seeing is sunlight that bounced off Venus and carried on to your eyes.",
+      "A day on Venus is longer than its year. It takes 243 Earth days to turn once, and only 225 to go round the Sun.",
     instruction:
       "Look in the direction shown for a very bright, steady point of light. After the Moon, nothing in the night sky is brighter.",
   },
@@ -132,7 +134,7 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "planet",
     color: "#C88B3A",
     truth:
-      "Jupiter and the Sun both orbit their common barycentre. Because Jupiter is so massive, that point can lie just outside the Sun's surface.",
+      "Jupiter is so heavy that it does not quite circle the Sun. The two of them circle a shared point, their common barycentre, which can lie just outside the Sun's surface.",
     wonder:
       "You are not seeing Jupiter as it is. You are seeing it as it was when the light set off.",
     instruction:
@@ -144,7 +146,7 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "planet",
     color: "#E4D191",
     truth:
-      "Saturn's rings are 282,000 kilometres wide but only about 10 metres thick. If Saturn were the size of a basketball, its rings would be thinner than a sheet of paper.",
+      "Saturn's rings are about 282,000 kilometres across, but in most places only about 10 metres thick. If Saturn were the size of a basketball, they would be far thinner than a sheet of paper.",
     wonder:
       "The light reaching you from Saturn set off while you were doing something else entirely.",
     instruction:
@@ -156,9 +158,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "planet",
     color: "#C1440E",
     truth:
-      "Robotic missions have explored Mars from orbit and on the surface. Perseverance has studied rocks in Jezero Crater and cached samples intended for possible future analysis.",
+      "That small red point is a whole world, with ice caps, dust storms and a canyon about 4,000 kilometres long.",
     wonder:
-      "Mars has the tallest volcano in the Solar System, Olympus Mons, about two and a half times the height of Everest.",
+      "It also has the tallest volcano in the Solar System, Olympus Mons, about two and a half times the height of Everest.",
     instruction:
       "Mars has a distinctive reddish tint. It does not twinkle the way stars do.",
   },
@@ -170,9 +172,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "star",
     color: "#B0C4DE",
     truth:
-      "Sirius is roughly 8.6 light years away. The light arriving from it began its journey about 8.6 years earlier, so every view is of its past.",
+      "The light you see left Sirius about 8.6 years ago. Think back to where you were then.",
     wonder:
-      "Sirius is the brightest star in Earth's night sky by apparent magnitude.",
+      "It is the brightest star in the night sky, partly because it really is bright, and partly because it is one of our closest neighbours.",
     instruction:
       "The brightest star in the sky. Look for the one that sparkles with blue white light.",
   },
@@ -184,9 +186,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "constellation",
     color: "#E8F0FF",
     truth:
-      "The three stars in Orion's belt are roughly 1,200 to 2,000 light years away by current estimates. They are not physically adjacent; they appear aligned from our vantage point.",
+      "The three stars of Orion's belt look like neighbours, but they are not. They are roughly 1,200 to 2,000 light years away, at different distances, and only line up when seen from here.",
     wonder:
-      "Many cultures have recognised patterns in these stars, often telling very different stories about the same part of the sky.",
+      "Just below the belt is a small misty patch. That is the Orion Nebula, where new stars are forming.",
     instruction:
       "Look for three stars in a straight line. That is Orion's belt, one of the most recognisable patterns in the sky.",
   },
@@ -198,9 +200,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "star",
     color: "#FF6B35",
     truth:
-      "Betelgeuse is a red supergiant large enough to engulf the inner planets if placed at the centre of our Solar System. Its exact radius is difficult to define and published estimates vary.",
+      "Betelgeuse is enormous. Put it where the Sun is, and it would swallow Mercury, Venus, Earth and Mars.",
     wonder:
-      "Betelgeuse varies in brightness and sheds material into space. Models agree it is enormous, but not on one exact boundary for its extended atmosphere.",
+      "It grows brighter and fainter as the months go by. Look again in a season or two and you may see the difference.",
     instruction:
       "Find the reddish orange star at Orion's shoulder. That is Betelgeuse.",
   },
@@ -212,9 +214,8 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "star",
     color: "#E8F0FF",
     truth:
-      "Vega is 25 light years away. Because Earth's axis slowly wobbles, Vega will become the North Star in about 12,000 years. The night sky is always slowly changing.",
-    wonder:
-      "Carl Sagan chose Vega as the fictional source of the signal in his novel Contact. The literary choice is not evidence of a planet or civilisation there.",
+      "Earth wobbles very slowly, like a spinning top. Because of that, Vega will take over as our North Star in about 12,000 years.",
+    wonder: "The light you see left Vega 25 years ago.",
     instruction:
       "Vega is one of the brightest stars in the summer sky. Look for a brilliant blue white point in the direction shown.",
   },
@@ -225,10 +226,8 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     dec: 19.2,
     type: "star",
     color: "#FFB347",
-    truth:
-      "Arcturus is about 37 light years away and has a comparatively large motion through the sky relative to the Sun.",
-    wonder:
-      "Its warm orange appearance comes from a cooler surface temperature than the Sun's, not because it is somehow on fire.",
+    truth: "The light you see left Arcturus about 37 years ago.",
+    wonder: "It glows orange because its surface is cooler than the Sun's.",
     instruction:
       "Follow the curve of the Plough's handle and it will arc to Arcturus, a warm orange star.",
   },
@@ -240,9 +239,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "galaxy",
     color: "#9966cc",
     truth:
-      "The pale band is the combined light of vast numbers of unresolved stars, mixed with dark dust, as we look through the Milky Way's disc from inside it. The galaxy as a whole is estimated to contain roughly 100 to 400 billion stars.",
+      "That pale band is our own galaxy, seen from the inside. It is the light of more stars than your eyes can separate, crossed by lanes of dark dust.",
     wonder:
-      "The Milky Way's core is best seen from June to September in the northern hemisphere, low in the south. The band of light you see is our galaxy seen edge on, from inside it.",
+      "There are roughly 100 to 400 billion stars in it. From the northern hemisphere, the brightest part is low in the south from June to September.",
     instruction:
       "Find the darkest part of the sky and look for a faint band of light stretching across it. Give your eyes time to adjust. It takes about 20 minutes.",
   },
@@ -254,9 +253,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "constellation",
     color: "#E8F0FF",
     truth:
-      "Near Cassiopeia lies the Double Cluster, which is physically in the neighbouring constellation Perseus. Under a dark sky it can appear as a faint patch to unaided eyes and resolves into many stars with binoculars.",
+      "Between Cassiopeia and the neighbouring constellation Perseus is the Double Cluster, two families of stars side by side. Somewhere dark it is a faint patch. Binoculars turn it into a crowd of stars.",
     wonder:
-      "From many northern latitudes Cassiopeia is circumpolar, remaining above the horizon through the night, although weather and daylight often hide it.",
+      "From Britain, Cassiopeia never sets. It circles the North Star all night, every night of the year.",
     instruction: "Look for a distinctive W or M shape near the North Star.",
   },
   {
@@ -267,9 +266,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "constellation",
     color: "#E8F0FF",
     truth:
-      "Five of the seven stars in the Plough are moving through space together. They were born from the same cloud of gas and are travelling in the same direction. They will eventually drift apart over millions of years.",
+      "Five of the Plough's seven stars were born together, from the same cloud of gas, and are still travelling together today.",
     wonder:
-      "The two stars at the end of the Plough's bowl form a useful guide towards Polaris. Northern navigators have long used the surrounding sky for orientation.",
+      "Sailors in the north have used this shape to find their way for centuries. The two stars at the end of the bowl point towards the North Star.",
     instruction:
       "The Plough, called the Big Dipper in North America, is one of the most recognisable patterns in the northern sky. Look for seven stars in the shape of a saucepan.",
   },
@@ -281,9 +280,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "star",
     color: "#F0F8FF",
     truth:
-      "Polaris appears nearly fixed because it lies less than a degree from the north celestial pole. Other northern stars trace apparent arcs around that pole over a night.",
+      "Polaris sits less than a degree from the north pole of the sky, so it hardly moves while the other stars turn around it.",
     wonder:
-      "Polaris has long been used for northern navigation. It traces a small circle around the celestial pole rather than remaining perfectly fixed.",
+      "What looks like one star is really three. Hubble was the first telescope to see the closest of its companions.",
     instruction:
       "Find the North Star by following the two stars at the end of the Plough's bowl. They point straight to Polaris.",
   },
@@ -295,9 +294,9 @@ const NIGHT_OBJECTS_BASE: NightObjectSeed[] = [
     type: "constellation",
     color: "#FF6B35",
     truth:
-      "The heart of Scorpius is Antares, a red supergiant so large that if it replaced our Sun, it would swallow Mercury, Venus, Earth and Mars.",
+      "The red star at the heart of Scorpius is Antares. If it replaced our Sun, it would swallow Mercury, Venus, Earth and Mars.",
     wonder:
-      "Scorpius and Orion occupy nearly opposite parts of the sky, so one is usually prominent when the other is not. Near seasonal transitions, parts of both can briefly be above opposite horizons.",
+      "Scorpius and Orion sit on nearly opposite sides of the sky, so when one is high, the other is usually out of sight.",
     instruction:
       "Scorpius is best placed on winter evenings in the southern hemisphere. Look for a curved line of stars with the reddish star Antares near its heart.",
   },
@@ -684,21 +683,37 @@ function CompassIndicator({
   );
 }
 
-function MoonVisual({ phase, size }: { phase: number; size: number }) {
-  // phase: 0 new, 0.25 first quarter, 0.5 full, 0.75 last quarter.
-  // The lit edge is a half circle on the Sun's side; the terminator is half an ellipse whose width
-  // shrinks to nothing at quarter Moon, bulging into the dark side when more than half is lit.
-  const r = size / 2;
+/**
+ * The lit part of the Moon as a path, for a phase from 0 (new) through 0.5 (full) to 1. The lit
+ * edge is a half circle on the Sun's side; the line between light and dark is half an ellipse
+ * whose width shrinks to nothing at quarter Moon, bulging into the dark side past it.
+ */
+function litPath(phase: number, r: number): string {
+  const size = r * 2;
   const lit = (1 - Math.cos(2 * Math.PI * phase)) / 2;
-  const waning = phase > 0.5;
   const gibbous = lit > 0.5;
   const rx = Math.abs(1 - 2 * lit) * r;
-  const d = waning
+  return phase > 0.5
     ? `M ${r},0 A ${r},${r} 0 0,0 ${r},${size} A ${rx},${r} 0 0,${gibbous ? 0 : 1} ${r},0`
     : `M ${r},0 A ${r},${r} 0 0,1 ${r},${size} A ${rx},${r} 0 0,${gibbous ? 1 : 0} ${r},0`;
+}
+
+// The Moon in NASA's photograph: its width as a share of the picture's width, and the shape of the
+// picture. The Moon is in the middle.
+const MOON_PHOTO = EXPLORE_ARTWORK.moon;
+const MOON_SHARE = 790 / 1536;
+const MOON_PHOTO_RATIO = 864 / 1536;
+
+/** NASA's photograph of the Moon, with tonight's shadow laid over it. */
+function MoonVisual({ phase, size }: { phase: number; size: number }) {
+  const r = size / 2;
+  // Half a cycle on, light and dark change places: that is the part in shadow.
+  const shadow = litPath((phase + 0.5) % 1, r);
   // The halo spreads past the Moon, so it is drawn on a larger canvas that overhangs the layout box;
   // drawing it inside the Moon's own box clipped it into a visible square.
   const pad = r * 0.6;
+  const width = size / MOON_SHARE;
+  const height = width * MOON_PHOTO_RATIO;
   return (
     <View style={{ width: size, height: size }}>
       <Svg
@@ -713,11 +728,30 @@ function MoonVisual({ phase, size }: { phase: number; size: number }) {
           </RadialGradient>
         </Defs>
         <Circle cx={r + pad} cy={r + pad} r={r + pad} fill="url(#mg)" />
-        <G x={pad} y={pad}>
-          <Circle cx={r} cy={r} r={r} fill="#1a1a2e" />
-          <Path d={d} fill="#E8E0D0" opacity="0.9" />
-        </G>
       </Svg>
+      <View
+        style={{
+          width: size,
+          height: size,
+          borderRadius: r,
+          overflow: "hidden",
+        }}
+      >
+        <Image
+          source={MOON_PHOTO}
+          accessible={false}
+          style={{
+            position: "absolute",
+            left: (size - width) / 2,
+            top: (size - height) / 2,
+            width,
+            height,
+          }}
+        />
+        <Svg width={size} height={size} style={{ position: "absolute" }}>
+          <Path d={shadow} fill="#05070C" opacity="0.93" />
+        </Svg>
+      </View>
     </View>
   );
 }
@@ -840,8 +874,7 @@ interface CardProps {
   moonPhase: number;
   moonIllumination: number;
   isAfterMidnight: boolean;
-  isFullMoon: boolean;
-  isNewMoon: boolean;
+  date: Date;
 }
 
 function ObjectCard({
@@ -851,8 +884,7 @@ function ObjectCard({
   moonPhase,
   moonIllumination,
   isAfterMidnight,
-  isFullMoon,
-  isNewMoon,
+  date,
 }: CardProps) {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -869,7 +901,6 @@ function ObjectCard({
 
   const dirLabel = obj.az !== undefined ? compassWords(obj.az) : "unknown";
   const heightLabel = obj.alt !== undefined ? altToLabel(obj.alt) : "unknown";
-  const isTimeless = obj.type === "star" || obj.type === "constellation";
 
   return (
     <Animated.ScrollView
@@ -895,11 +926,8 @@ function ObjectCard({
 
         {obj.type === "moon" && (
           <Text style={styles.moonNote}>
-            {isFullMoon
-              ? "Moon appears nearly full · Brighter sky while it is up"
-              : isNewMoon
-                ? "Moon is near its new phase"
-                : `${Math.round(moonIllumination * 100)}% illuminated`}
+            {sentenceCase(getMoonPhase(date))},{" "}
+            {Math.round(moonIllumination * 100)}% lit
           </Text>
         )}
       </View>
@@ -934,11 +962,6 @@ function ObjectCard({
                 : "You will need binoculars or a telescope to see it."}
             </Text>
           )}
-        {isTimeless && (
-          <Text style={styles.eternityLine}>
-            People have watched this part of the sky across many generations.
-          </Text>
-        )}
       </View>
     </Animated.ScrollView>
   );
@@ -978,7 +1001,8 @@ function EndCard({
 }
 
 function sentenceCase(text: string): string {
-  return text.charAt(0) + text.slice(1).toLowerCase();
+  // "Waxing gibbous", but the Moon keeps its capital: "Full Moon".
+  return (text.charAt(0) + text.slice(1).toLowerCase()).replace("moon", "Moon");
 }
 
 const PLANET_NAMES: Record<PlanetId, string> = {
@@ -1083,7 +1107,8 @@ function LocationStateScreen({
               </Text>
               <Text style={styles.everywhereFaint}>
                 The light you see left it{" "}
-                {formatLightTime(getPlanetPosition(p.id, now).lightMinutes)} ago.
+                {formatLightTime(getPlanetPosition(p.id, now).lightMinutes)}{" "}
+                ago.
               </Text>
             </View>
           ))}
@@ -1425,8 +1450,6 @@ export default function TonightSkyScreen() {
 
   const now = state.calculatedAt;
   const isAfterMidnight = now.getHours() < 4;
-  const isFullMoon = state.moonIllumination > 0.9;
-  const isNewMoon = state.moonIllumination < 0.05;
   const featuredObj = allCards[page];
 
   useEffect(() => {
@@ -1632,8 +1655,7 @@ export default function TonightSkyScreen() {
                 moonPhase={state.moonPhase}
                 moonIllumination={state.moonIllumination}
                 isAfterMidnight={isAfterMidnight}
-                isFullMoon={isFullMoon}
-                isNewMoon={isNewMoon}
+                date={now}
               />
             ))}
           {pagerWidth > 0 && (
@@ -1833,13 +1855,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     fontFamily: "Inter_400Regular",
     fontStyle: "italic",
-  },
-  eternityLine: {
-    color: "rgba(169,149,255,0.52)",
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
-    fontStyle: "italic",
-    letterSpacing: 0.3,
   },
   personalBadge: {
     borderWidth: 1,

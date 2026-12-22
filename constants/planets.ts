@@ -218,16 +218,33 @@ export function getPlanetSkyPlacement(
   return { elongation, placement: nightPlacement(planet, date, where) };
 }
 
+/** The middle of the UK, moved to the phone's time zone: each hour is 15 degrees of longitude. */
+function roughPlace(date: Date): Coordinates {
+  return {
+    lat: 52.5,
+    lng: Math.max(-180, Math.min(180, -date.getTimezoneOffset() / 4)),
+  };
+}
+
+/** Whether a planet is high enough to see right now, and far enough from the Sun's glare. */
+export function isPlanetUp(
+  planet: PlanetId,
+  date: Date,
+  where: Coordinates | null,
+): boolean {
+  if (getPlanetSkyPlacement(planet, date, where).placement === "in-glare")
+    return false;
+  const place = where ?? roughPlace(date);
+  const pos = getPlanetPosition(planet, date);
+  return equatorialToHorizontal(pos, place, date).alt > 5;
+}
+
 function nightPlacement(
   planet: PlanetId,
   date: Date,
   where: Coordinates | null,
 ): SkyPlacement {
-  const place: Coordinates = where ?? {
-    lat: 52.5,
-    // The phone's time zone gives a rough longitude: each hour is 15 degrees.
-    lng: Math.max(-180, Math.min(180, -date.getTimezoneOffset() / 4)),
-  };
+  const place = where ?? roughPlace(date);
   // Tonight runs from 3pm to 9am local time. Just after midnight, that is the night under way.
   const start = new Date(date);
   if (start.getHours() < 9) start.setDate(start.getDate() - 1);

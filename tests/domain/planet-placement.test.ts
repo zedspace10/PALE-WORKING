@@ -24,8 +24,14 @@ describe("planet placement without a location", () => {
   });
 
   it("follows a planet through the year: Saturn rises after midnight in June 2027", () => {
-    expect(getPlanetSkyPlacement("saturn", new Date("2027-06-20T21:00:00Z")).placement).toBe("late");
-    expect(getPlanetSkyPlacement("jupiter", new Date("2027-06-20T21:00:00Z")).placement).toBe("evening");
+    expect(
+      getPlanetSkyPlacement("saturn", new Date("2027-06-20T21:00:00Z"))
+        .placement,
+    ).toBe("late");
+    expect(
+      getPlanetSkyPlacement("jupiter", new Date("2027-06-20T21:00:00Z"))
+        .placement,
+    ).toBe("evening");
   });
 
   it("never gives an elongation outside 0 to 180 degrees", () => {

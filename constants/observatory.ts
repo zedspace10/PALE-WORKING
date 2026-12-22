@@ -15,7 +15,7 @@ type ObservatoryEntryBase = {
 
 export type ObservatoryEntry = ObservatoryEntryBase & ScientificItem;
 
-const OBSERVATORY_ENTRIES_BASE: ObservatoryEntryBase[] = [
+const FIRST_ENTRIES: ObservatoryEntryBase[] = [
   {
     id: "andromeda",
     location: "Andromeda Galaxy",
@@ -206,7 +206,7 @@ const OBSERVATORY_ENTRIES_BASE: ObservatoryEntryBase[] = [
     locationDetail: "A cluster of galaxies with a sound in its gas",
     distance: "250 million light years",
     reflection:
-      "X-ray telescopes found ripples in the cluster's hot gas, pushed out by its central black hole. As a note, they would be a B flat about 57 octaves below middle C.",
+      "Telescopes that see in X rays found ripples in the cluster's hot gas, pushed out by its central black hole. As a note, they would be a B flat about 57 octaves below middle C.",
   },
   {
     id: "pleiades",
@@ -258,6 +258,257 @@ const OBSERVATORY_ENTRIES_BASE: ObservatoryEntryBase[] = [
   },
 ];
 
+/** Added in December 2026, each checked against the source named for it below. */
+const SECOND_ENTRIES: ObservatoryEntryBase[] = [
+  {
+    id: "enceladus",
+    location: "Enceladus",
+    locationDetail: "Saturn's small, bright white moon",
+    distance: "About 1.4 billion kilometres",
+    reflection:
+      "Only about 500 km across. Cracks near its south pole spray water into space from a salty ocean under the ice. Most of it falls back as snow, which helps keep Enceladus the whitest world in the Solar System.",
+  },
+  {
+    id: "horsehead-nebula",
+    location: "The Horsehead Nebula",
+    locationDetail: "A dark cloud in Orion",
+    distance: "About 1,500 light years",
+    reflection:
+      "A cloud of dark dust, shaped by chance like a horse's head against glowing gas. The Scottish astronomer Williamina Fleming discovered it in 1888.",
+  },
+  {
+    id: "venus",
+    location: "Venus",
+    locationDetail: "The planet where a day is longer than a year",
+    distance: "Between 38 and 261 million kilometres from Earth",
+    reflection:
+      "Venus takes 243 Earth days to turn once, and only 225 to go round the Sun. It also spins backwards, so the Sun rises in the west.",
+  },
+  {
+    id: "trappist-1",
+    location: "TRAPPIST-1",
+    locationDetail: "A small red star with seven planets",
+    distance: "About 41 light years",
+    reflection:
+      "A small, dim star with seven rocky planets, all about the size of Earth. The Webb telescope is looking to see whether any of them has air.",
+  },
+  {
+    id: "io",
+    location: "Io",
+    locationDetail: "Jupiter's moon of volcanoes",
+    distance: "Between 590 and 970 million kilometres from Earth",
+    reflection:
+      "The most volcanic world in the Solar System, with more than 400 active volcanoes. Some throw fountains of lava dozens of kilometres high.",
+  },
+  {
+    id: "m13-hercules",
+    location: "The Hercules Cluster",
+    locationDetail: "M13, a ball of several hundred thousand stars",
+    distance: "About 25,000 light years",
+    reflection:
+      "In 1974 the Arecibo radio telescope sent a message towards this cluster. It has travelled just over 50 light years so far, with nearly 25,000 to go.",
+  },
+  {
+    id: "halleys-comet",
+    location: "Halley's Comet",
+    locationDetail: "The comet that comes back",
+    distance: "Far out in the Solar System, beyond Neptune",
+    reflection:
+      "It comes round about every 76 years. People watched it in 1066, and it is stitched into the Bayeux Tapestry. It was last here in 1986 and is due back in 2061.",
+  },
+  {
+    id: "sombrero-galaxy",
+    location: "The Sombrero Galaxy",
+    locationDetail: "M104, a galaxy seen almost edge on",
+    distance: "About 30 million light years",
+    reflection:
+      "A bright, round middle with a dark rim of dust, like a wide brimmed hat. It has nearly 2,000 globular clusters, about ten times as many as our own galaxy.",
+  },
+  {
+    id: "webb",
+    location: "The Webb telescope",
+    locationDetail: "Our eye on the early universe",
+    distance: "About 1.5 million kilometres",
+    reflection:
+      "Webb is about four times as far away as the Moon. It hides from the Sun behind a shield the size of a tennis court. Its mirror is 6.5 metres wide, made of 18 pieces coated in gold.",
+  },
+  {
+    id: "neptune",
+    location: "Neptune",
+    locationDetail: "The planet found by mathematics",
+    distance: "About 4.5 billion kilometres from the Sun",
+    reflection:
+      "In 1846 its position was worked out on paper, and it was found on the first night anyone looked. One year there is 165 of ours, so it only finished its first lap since then in 2011.",
+  },
+  {
+    id: "hyades",
+    location: "The Hyades",
+    locationDetail: "The nearest star cluster to the Sun",
+    distance: "About 150 light years",
+    reflection:
+      "A V shape of stars in Taurus. Bright orange Aldebaran looks as if it belongs to the cluster, but it is less than half as far away, at 65 light years.",
+  },
+  {
+    id: "ganymede",
+    location: "Ganymede",
+    locationDetail: "The largest moon in the Solar System",
+    distance: "Between 590 and 970 million kilometres from Earth",
+    reflection:
+      "About 5,260 km wide, bigger than the planet Mercury. It is the only moon known to have its own magnetic field, and lights glow around its poles, like the northern lights here.",
+  },
+  {
+    id: "triangulum-galaxy",
+    location: "The Triangulum Galaxy",
+    locationDetail: "M33, the third biggest galaxy near us",
+    distance: "About 3 million light years",
+    reflection:
+      "Only Andromeda and the Milky Way are bigger in our group of galaxies. Triangulum is about half the size of ours, and makes new stars at a much faster rate than Andromeda for its size.",
+  },
+  {
+    id: "mercury",
+    location: "Mercury",
+    locationDetail: "The smallest planet",
+    distance: "Between 77 and 222 million kilometres from Earth",
+    reflection:
+      "A year on Mercury lasts 88 Earth days. But it turns so slowly that the Sun rises only once every 176 Earth days, which is once every two of its years.",
+  },
+  {
+    id: "51-pegasi-b",
+    location: "51 Pegasi b",
+    locationDetail: "The first planet found around a star like the Sun",
+    distance: "About 50 light years",
+    reflection:
+      "It was found in 1995. It is a giant, about half the mass of Jupiter, yet it is so close to its star that its year lasts only four days.",
+  },
+  {
+    id: "bennu",
+    location: "Bennu",
+    locationDetail: "An asteroid we have samples of",
+    distance: "On an orbit close to Earth's",
+    reflection:
+      "In 2023 a capsule brought 121.6 grams of Bennu back to Earth. In the dust were 14 of the 20 amino acids that life here uses to build proteins. It is not a sign of life, but it is some of what life is made from.",
+  },
+  {
+    id: "large-magellanic-cloud",
+    location: "The Large Magellanic Cloud",
+    locationDetail: "A small galaxy that orbits ours",
+    distance: "About 160,000 light years",
+    reflection:
+      "From the southern hemisphere you can see it without a telescope: a soft, pale patch that looks like a piece of the Milky Way come loose.",
+  },
+  {
+    id: "pluto",
+    location: "Pluto",
+    locationDetail: "A small world with a heart",
+    distance: "About 5.9 billion kilometres from the Sun, on average",
+    reflection:
+      "In 2015 the New Horizons spacecraft flew past and found a pale heart on Pluto, much of it a plain of nitrogen ice. The name Pluto was suggested by an 11 year old girl.",
+  },
+  {
+    id: "beehive-cluster",
+    location: "The Beehive Cluster",
+    locationDetail: "M44, a swarm of stars in Cancer",
+    distance: "About 600 light years",
+    reflection:
+      "To the eye it is a misty patch. When Galileo pointed his telescope at it, he counted about 40 stars. There are around 1,000.",
+  },
+  {
+    id: "valles-marineris",
+    location: "Valles Marineris",
+    locationDetail: "The great canyon of Mars",
+    distance: "On Mars, about 225 million kilometres away on average",
+    reflection:
+      "It is about 4,000 km long and up to 7 km deep, and it stretches a fifth of the way round the planet. The Grand Canyon is about 800 km long.",
+  },
+  {
+    id: "parker-solar-probe",
+    location: "Parker Solar Probe",
+    locationDetail: "The fastest thing people have made",
+    distance: "On a looping path close to the Sun",
+    reflection:
+      "On 24 December 2024 it flew 6.1 million km above the Sun's surface, closer than any spacecraft before it, at 692,000 km an hour.",
+  },
+  {
+    id: "uranus",
+    location: "Uranus",
+    locationDetail: "The planet on its side",
+    distance: "About 2.9 billion kilometres from the Sun",
+    reflection:
+      "Uranus is tipped over by nearly 98 degrees, perhaps by a huge collision long ago. It takes 84 years to go round the Sun, so each season lasts about 21 years.",
+  },
+  {
+    id: "omega-centauri",
+    location: "Omega Centauri",
+    locationDetail: "The biggest star cluster in our galaxy",
+    distance: "About 17,000 light years",
+    reflection:
+      "Around 10 million stars in one ball. It may be the heart of a small galaxy that the Milky Way pulled apart long ago.",
+  },
+  {
+    id: "phobos",
+    location: "Phobos",
+    locationDetail: "The larger of Mars's two small moons",
+    distance: "At Mars, about 225 million kilometres away on average",
+    reflection:
+      "Phobos goes round Mars three times a day, faster than Mars turns. Seen from the ground, it would rise in the west and set in the east.",
+  },
+  {
+    id: "polaris",
+    location: "Polaris",
+    locationDetail: "The North Star",
+    distance: "About 430 light years",
+    reflection:
+      "The star that stays almost still while the others turn around it. What looks like one star is really three. Hubble was the first telescope to see the closest companion.",
+  },
+  {
+    id: "oumuamua",
+    location: "Oumuamua",
+    locationDetail: "The first visitor from another star",
+    distance: "On its way out of the Solar System",
+    reflection:
+      "In October 2017 astronomers saw something that had come from beyond the Solar System, for the first time ever. It was already on its way out. Its name is Hawaiian, for scout.",
+  },
+  {
+    id: "ceres",
+    location: "Ceres",
+    locationDetail: "The largest thing in the asteroid belt",
+    distance: "About 414 million kilometres from the Sun",
+    reflection:
+      "A dwarf planet between Mars and Jupiter. Its surface has bright patches of salt, probably left behind where salty water came up from below.",
+  },
+  {
+    id: "triton",
+    location: "Triton",
+    locationDetail: "Neptune's moon that goes the wrong way",
+    distance: "About 4.5 billion kilometres from the Sun",
+    reflection:
+      "The only large moon that circles its planet backwards. It may once have lived out near Pluto, until Neptune caught it. Geysers of nitrogen erupt from its frozen ground.",
+  },
+  {
+    id: "sun",
+    location: "The Sun",
+    locationDetail: "The star we live beside",
+    distance: "About 150 million kilometres",
+    reflection:
+      "Its light takes about eight minutes to reach you. It is an ordinary star, but more than a million Earths would fit inside it.",
+  },
+  {
+    id: "3i-atlas",
+    location: "3I/ATLAS",
+    locationDetail: "A comet from another star system",
+    distance: "On its way out of the Solar System",
+    reflection:
+      "Found in July 2025, the third known visitor from beyond the Solar System. It passed the Sun that October at about 246,000 km an hour, and it will not be back.",
+  },
+];
+
+// The two sets take turns, so new places are met between the familiar ones.
+const OBSERVATORY_ENTRIES_BASE: ObservatoryEntryBase[] = FIRST_ENTRIES.flatMap(
+  (entry, i) => (SECOND_ENTRIES[i] ? [entry, SECOND_ENTRIES[i]] : [entry]),
+);
+const SECOND_REVIEWED_AT = "2026-12-22";
+const SECOND_IDS = new Set(SECOND_ENTRIES.map((entry) => entry.id));
+
 const OBSERVATORY_SOURCE_BY_ID: Partial<
   Record<string, readonly [ScientificSourceId, ...ScientificSourceId[]]>
 > = {
@@ -291,6 +542,36 @@ const OBSERVATORY_SOURCE_BY_ID: Partial<
   "alpha-centauri": ["nasaAlphaCentauri"],
   "galactic-center": ["nasaMilkyWay", "nasaBlackHoles"],
   "cosmic-web": ["nasaGalaxies"],
+  enceladus: ["nasaEnceladus"],
+  "horsehead-nebula": ["nasaHorsehead"],
+  venus: ["nasaVenus"],
+  "trappist-1": ["nasaTrappist"],
+  io: ["nasaIo", "nasaActiveMoons"],
+  "m13-hercules": ["esaM13"],
+  "halleys-comet": ["nasaHalley"],
+  "sombrero-galaxy": ["nasaSombrero"],
+  webb: ["esaWebb"],
+  neptune: ["nasaNeptune"],
+  hyades: ["nasaHyades"],
+  ganymede: ["nasaGanymede"],
+  "triangulum-galaxy": ["nasaTriangulum"],
+  mercury: ["nasaMercury"],
+  "51-pegasi-b": ["nasaExoplanetYears"],
+  bennu: ["nasaBennu"],
+  "large-magellanic-cloud": ["nasaLmc"],
+  pluto: ["nasaPluto"],
+  "beehive-cluster": ["nasaBeehive"],
+  "valles-marineris": ["esaVallesMarineris"],
+  "parker-solar-probe": ["nasaParker"],
+  uranus: ["nasaUranus"],
+  "omega-centauri": ["nasaOmegaCentauri"],
+  phobos: ["nasaMars"],
+  polaris: ["nasaPolaris"],
+  oumuamua: ["nasaAtlas"],
+  ceres: ["nasaCeres"],
+  triton: ["nasaTenMoons"],
+  sun: ["nasaSolarSystem"],
+  "3i-atlas": ["nasaAtlas"],
 };
 
 const DISPUTED_OBSERVATORY_IDS = new Set([
@@ -323,7 +604,9 @@ export const OBSERVATORY_ENTRIES: ObservatoryEntry[] =
               : MODEL_DEPENDENT_OBSERVATORY_IDS.has(entry.id)
                 ? "model-dependent"
                 : "estimate",
-            reviewedAt: CONTENT_REVIEWED_AT,
+            reviewedAt: SECOND_IDS.has(entry.id)
+              ? SECOND_REVIEWED_AT
+              : CONTENT_REVIEWED_AT,
             sourceIds:
               OBSERVATORY_SOURCE_BY_ID[entry.id] ??
               (["nasaUniverseOverview"] as const),
@@ -337,10 +620,12 @@ export const OBSERVATORY_ENTRIES: ObservatoryEntry[] =
  * dates, so the day-of-year maths cannot read Date.now() directly.
  */
 export function getEntryForDate(date: Date): ObservatoryEntry {
-  const start = new Date(date.getFullYear(), 0, 0);
-  const diff = date.getTime() - start.getTime();
-  const dayOfYear = Math.floor(diff / 86_400_000);
-  return OBSERVATORY_ENTRIES[dayOfYear % OBSERVATORY_ENTRIES.length];
+  // Counted in calendar days, so the entry changes at midnight all year, summer time included,
+  // and the turn through the list carries straight on into a new year.
+  const day = Math.floor(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000,
+  );
+  return OBSERVATORY_ENTRIES[day % OBSERVATORY_ENTRIES.length];
 }
 
 export function getTodaysEntry(): ObservatoryEntry {

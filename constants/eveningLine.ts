@@ -10,7 +10,11 @@ import {
 } from "@/constants/astronomy";
 import type { Coordinates } from "@/constants/location";
 import { compassWords } from "@/constants/notes";
-import { getPlanetSkyPlacement, type PlanetId } from "@/constants/planets";
+import {
+  getPlanetSkyPlacement,
+  isPlanetUp,
+  type PlanetId,
+} from "@/constants/planets";
 import { getSolarAltitude } from "@/constants/solar";
 
 // Brightest first, so the line names the easiest thing to find.
@@ -41,16 +45,14 @@ export function eveningLine(
     if (moon.alt > 8) return `The Moon is up in the ${compassWords(moon.az)}.`;
   }
 
-  const hour = now.getHours();
-  const evening = hour >= 15 && hour < 24;
+  // Only a planet that has risen is "out"; one still below the horizon "rises later".
+  for (const [id, name] of PLANETS) {
+    if (isPlanetUp(id, now, where)) return `${name} is out tonight.`;
+  }
+  const evening = now.getHours() >= 15;
   for (const [id, name] of PLANETS) {
     const { placement } = getPlanetSkyPlacement(id, now, where);
-    if (placement === "all-night") return `${name} is out tonight.`;
-    if (placement === "evening" && evening)
-      return `${name} is in the evening sky.`;
-  }
-  for (const [id, name] of PLANETS) {
-    if (getPlanetSkyPlacement(id, now, where).placement === "late") {
+    if (evening && (placement === "late" || placement === "all-night")) {
       return `${name} rises later tonight.`;
     }
   }

@@ -14,12 +14,7 @@ interface Props {
   onDismiss: () => void;
 }
 
-export function MomentCard({
-  now,
-  solarState,
-  lastVisitAt,
-  onDismiss,
-}: Props) {
+export function MomentCard({ now, solarState, lastVisitAt, onDismiss }: Props) {
   const colors = useColors();
   const lines = useMemo(
     () => getMomentLines(now, solarState, { lastVisitAt }),

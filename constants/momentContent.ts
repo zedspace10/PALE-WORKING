@@ -1,6 +1,7 @@
 import {
   getMoonIllumination,
   getMoonPhaseFraction,
+  isFullMoonNight,
 } from "@/constants/astronomy";
 import { voyagerLightSeconds } from "@/constants/notes";
 import { SOLAR_STATE_LABELS, SolarState } from "@/constants/solar";
@@ -70,8 +71,9 @@ export function momentFacts(now: Date, context: MomentContext = {}): string[] {
     );
   }
 
-  const lit = Math.round(getMoonIllumination(now) * 100);
-  if (lit >= 97) facts.push("The Moon is full today.");
+  // Never "100% lit" on a night that is not the full Moon.
+  const lit = Math.min(99, Math.round(getMoonIllumination(now) * 100));
+  if (isFullMoonNight(now)) facts.push("The Moon is full tonight.");
   else if (lit >= 3) {
     const waxing = getMoonPhaseFraction(now) < 0.5;
     facts.push(

@@ -147,3 +147,18 @@ export function getMoonIllumination(at: Date): number {
     Math.cos(lat * RAD) * Math.cos((lon - sunEclipticLongitude(at)) * RAD);
   return (1 - cosElongation) / 2;
 }
+
+/**
+ * Whether the coming night (or the one under way, before 6am) is the night of the full Moon: the
+ * exact moment falls between noon and the next noon, in the person's own time.
+ */
+export function isFullMoonNight(now: Date): boolean {
+  const noon = new Date(now);
+  if (now.getHours() < 6) noon.setDate(noon.getDate() - 1);
+  noon.setHours(12, 0, 0, 0);
+  const nextNoon = new Date(noon);
+  nextNoon.setDate(nextNoon.getDate() + 1);
+  const before = getMoonPhaseFraction(noon);
+  const after = getMoonPhaseFraction(nextNoon);
+  return before >= 0.4 && before < 0.5 && after >= 0.5;
+}
