@@ -102,15 +102,11 @@ describe("honest personal metrics", () => {
     );
   });
 
-  it("uses qualified biological ancestry wording", () => {
+  it("never mentions stars dying, or dresses up the hydrogen in you", () => {
     const source = fs.readFileSync(
       path.resolve(process.cwd(), "app/(tabs)/you.tsx"),
       "utf8",
     );
-    expect(source).toMatch(
-      /first (moments|few\s+minutes)\s+after\s+the\s+Big\s+Bang/i,
-    );
-    expect(source).toMatch(/13\.8\s+billion\s+years\s+old/);
     // No mention of stars dying anywhere in the reflection.
     expect(source).not.toMatch(/died|dying|death/i);
     expect(source).not.toMatch(/hydrogen atoms[^\n]+formed 13\.8/i);

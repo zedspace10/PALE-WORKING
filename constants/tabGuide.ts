@@ -34,7 +34,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     tab: 2,
     route: "/(tabs)/you",
     title: "You",
-    body: "Add your birthday to see how far you have travelled around the Sun, and what we have found in your lifetime.",
+    body: "Where you are in the Milky Way, how far you have moved since you looked, and where your notes have got to.",
   },
   {
     tab: 3,

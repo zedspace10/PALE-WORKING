@@ -422,6 +422,13 @@ export function progressWords(note: Note, now: number): string {
     : "just leaving Earth";
 }
 
+/** "12.3 billion km from Earth, past Neptune's orbit.", or "It has arrived." */
+export function noteWhereabouts(note: Note, now: number): string {
+  const seconds = Math.max(0, (now - note.sentAt) / 1000);
+  if (seconds >= travelSeconds(destinationOf(note))) return "It has arrived.";
+  return `${formatKm(kmTravelled(note.sentAt, now))} from Earth, ${progressWords(note, now)}.`;
+}
+
 export function arrivalWords(dest: Destination): string {
   const seconds = travelSeconds(dest);
   if (seconds < 3600) {

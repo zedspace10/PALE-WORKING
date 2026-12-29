@@ -12,7 +12,10 @@ import {
   EXOPLANETS_KNOWN_BY_END_OF,
   GALAXY_NOTE,
   galaxyDistanceKm,
+  kmSinceOpening,
 } from "@/constants/youFacts";
+
+import { noteWhereabouts } from "@/constants/notes";
 
 const read = (p: string) =>
   readFileSync(resolve(__dirname, "../..", p), "utf8");
@@ -70,11 +73,44 @@ describe("The You tab", () => {
   const facts = read("constants/youFacts.ts");
   const card = read("components/ShareYourNumbers.tsx");
 
-  it("shows the galaxy, the discoveries and the share button", () => {
-    expect(you).toContain("around the middle of the Milky Way");
-    expect(you).toContain("knownWhenBorn(birthday)");
-    expect(you).toContain("<LapDrawing");
+  it("opens on the galaxy, then your lap, your notes and your moment", () => {
+    const order = [
+      "<YouAreHere",
+      "<SinceYouOpened",
+      "<LapDrawing",
+      "<NotesOnTheirWay",
+      "Your moment in time",
+    ].map((part) =>
+      you.indexOf(
+        part,
+        you.indexOf("return (\n    <View style={[styles.container"),
+      ),
+    );
+    expect(order.every((at) => at > 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
     expect(you).toContain("<ShareYourNumbers");
+  });
+
+  it("counts up at the Sun's speed, and labels the galaxy as an illustration", () => {
+    expect(kmSinceOpening(20_000)).toBe("4,600");
+    expect(kmSinceOpening(0)).toBe("0");
+    expect(kmSinceOpening(-50)).toBe("0");
+    const hero = read("components/YouAreHere.tsx");
+    expect(hero).toContain("You are here");
+    expect(hero).toContain("Illustration: ${MILKY_WAY_CREDIT}");
+    // Stands still for anyone who has asked their phone for less movement.
+    expect(hero).toContain("useReducedMotion()");
+  });
+
+  it("says where each note has got to", () => {
+    const sentAt = Date.UTC(2026, 11, 28);
+    const to = (id: string) => ({ id: "a", text: "Hi", sentAt, to: id });
+    expect(noteWhereabouts(to("sirius"), sentAt + 3_600_000)).toBe(
+      "1.1 billion km from Earth, past Jupiter's orbit.",
+    );
+    expect(noteWhereabouts(to("mars"), sentAt + 86_400_000)).toBe(
+      "It has arrived.",
+    );
   });
 
   it("keeps the notification switches by the things they are about", () => {

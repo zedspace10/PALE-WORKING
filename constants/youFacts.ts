@@ -8,6 +8,18 @@ export const SUN_GALACTIC_KM_S = 230;
 /** How long the Sun takes to go once around the galaxy, in millions of years (about 225 to 250). */
 export const GALACTIC_YEAR_MYR = 230;
 
+/**
+ * How far the Sun sits from the middle of the Milky Way in assets/images/milky-way.jpg, as part of
+ * the picture's width: about 26,000 light years, measured against the galaxy's central bar.
+ */
+export const SUN_FROM_CENTRE = 0.1984;
+
+/** "4,600": how far the Sun has carried you around the galaxy in this many milliseconds. */
+export function kmSinceOpening(ms: number): string {
+  const km = (Math.max(0, ms) / 1000) * SUN_GALACTIC_KM_S;
+  return String(Math.floor(km / 10) * 10).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
 export function galaxyDistanceKm(birthday: Date, now: Date): number {
   return (
     (Math.max(0, now.getTime() - birthday.getTime()) / 1000) * SUN_GALACTIC_KM_S

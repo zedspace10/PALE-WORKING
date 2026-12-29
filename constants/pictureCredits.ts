@@ -38,7 +38,10 @@ export function photoCreditLine(key: ExploreArtworkKey): string | null {
  * from Solar System Scope, which ask for this credit.
  */
 export const ILLUSTRATION_NOTE =
-  "Every other picture is an illustration made for Nouri. Mars, Saturn and Earth use planet maps by Solar System Scope (solarsystemscope.com), CC BY 4.0.";
+  "The Milky Way on the You tab is an illustration by NASA/JPL-Caltech/R. Hurt (SSC/Caltech). Every other picture is an illustration made for Nouri. Mars, Saturn and Earth use planet maps by Solar System Scope (solarsystemscope.com), CC BY 4.0.";
+
+/** The Milky Way on the You tab. Nobody can photograph our galaxy from outside, so it is drawn. */
+export const MILKY_WAY_CREDIT = "NASA/JPL-Caltech/R. Hurt (SSC/Caltech)";
 
 /** Every credit, for the list on the You tab. */
 export function allPictureCredits(): PictureCredit[] {
