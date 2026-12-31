@@ -25,6 +25,7 @@ import {
   EARTH_SPHERE_FRACTION,
   ShiftZoomScene,
 } from "@/components/ShiftZoomScene";
+import { ShiftMore } from "@/components/ShiftMore";
 import { StarField } from "@/components/StarField";
 import { SHIFT_STAGES } from "@/constants/cosmicData";
 import {
@@ -526,6 +527,7 @@ export default function ShiftScreen() {
             glideTo={glideTo}
             leaving={entering || leaving}
           />
+          <ShiftMore glide={glide} disabled={entering || leaving} />
 
           <View style={styles.spacer} />
         </Animated.View>

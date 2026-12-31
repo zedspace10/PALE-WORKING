@@ -28,7 +28,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     tab: 1,
     route: "/(tabs)/shift",
     title: "Shift",
-    body: "A one minute journey from Earth out to everything we can see. Tap Earth to begin.",
+    body: "A one minute journey from Earth out to everything we can see. You can also wander by yourself, or fall into a black hole.",
   },
   {
     tab: 2,

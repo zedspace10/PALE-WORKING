@@ -5,6 +5,7 @@ import { AppState } from "react-native";
 
 import { TRACK_CUES, TRACK_LENGTH_SECONDS } from "@/constants/shiftTiming";
 
+const SHIFT_TRACK: number = require("@/assets/audio/shift-ambient.m4a");
 const SOUND_KEY = "@pale_shift_sound";
 const VOLUME = 0.8;
 
@@ -13,8 +14,11 @@ const VOLUME = 0.8;
  * than cutting, never plays when the phone is on silent, plays alongside anything else the person
  * is listening to, pauses when NOURI is in the background, and can be turned off (remembered).
  */
-export function useShiftMusic() {
-  const player = useAudioPlayer(require("@/assets/audio/shift-ambient.m4a"));
+export function useShiftMusic(
+  track: number = SHIFT_TRACK,
+  lasts: number = TRACK_LENGTH_SECONDS,
+) {
+  const player = useAudioPlayer(track);
   const [soundOn, setSoundOn] = useState(true);
   const soundOnRef = useRef(true);
   const active = useRef(false);
@@ -75,7 +79,7 @@ export function useShiftMusic() {
 
   const playFrom = useCallback(
     (seconds: number, fadeMs: number) => {
-      if (seconds >= TRACK_LENGTH_SECONDS) return;
+      if (seconds >= lasts) return;
       try {
         player.volume = 0;
         player
@@ -90,7 +94,7 @@ export function useShiftMusic() {
         // Sound is a nicety: the journey carries on without it.
       }
     },
-    [fadeTo, player],
+    [fadeTo, lasts, player],
   );
 
   const pauseQuietly = useCallback(

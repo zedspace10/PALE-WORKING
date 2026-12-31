@@ -190,6 +190,24 @@ function RootLayoutNav({
           }}
         />
         <Stack.Screen
+          name="wander"
+          options={{
+            headerShown: false,
+            presentation: "fullScreenModal",
+            animation: "fade",
+            // Dragging down is how you come home, not how you close it.
+            gestureEnabled: false,
+          }}
+        />
+        <Stack.Screen
+          name="black-hole"
+          options={{
+            headerShown: false,
+            presentation: "fullScreenModal",
+            animation: "fade",
+          }}
+        />
+        <Stack.Screen
           name="tonight-sky"
           options={{
             headerShown: false,
