@@ -71,7 +71,7 @@ function RootLayoutNav({
       } else return;
       handledResponse.current = id;
     };
-    // Opened from the notification when Nouri was closed, or while it was running.
+    // Opened from the notification when NOURI was closed, or while it was running.
     Notifications.getLastNotificationResponseAsync()
       .then(open)
       .catch(() => undefined);
@@ -86,7 +86,7 @@ function RootLayoutNav({
     SolarState | null | undefined
   >(undefined);
 
-  // The three opening screens, shown once. Someone already using Nouri (anything saved from an
+  // The three opening screens, shown once. Someone already using NOURI (anything saved from an
   // earlier version) goes straight in.
   const [onboarded, setOnboarded] = useState<boolean | undefined>(undefined);
   // The guide to the five tabs: once, after the opening screens.

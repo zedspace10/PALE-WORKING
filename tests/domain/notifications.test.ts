@@ -118,7 +118,7 @@ describe("notification persistence and failures", () => {
     expect([...mocks.pending.keys()]).toEqual(["someone-else"]);
   });
 
-  it("cancels only Nouri-scoped notification identifiers", async () => {
+  it("cancels only NOURI-scoped notification identifiers", async () => {
     mocks.storage.set(
       NOTIFICATION_IDS_KEY,
       JSON.stringify(["pale-one", "pale-two"]),

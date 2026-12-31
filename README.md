@@ -1,6 +1,6 @@
-# Nouri
+# NOURI
 
-Nouri (formerly PALE) is an iOS app from Stellara: a calm place to look up. It shows where you are in the universe
+NOURI (formerly PALE) is an iOS app from Stellara: a calm place to look up. It shows where you are in the universe
 and what is in your sky tonight, with real distances and positions worked out on the phone.
 
 Built with Expo (SDK 54), React Native and expo-router, in TypeScript.
@@ -15,7 +15,7 @@ Built with Expo (SDK 54), React Native and expo-router, in TypeScript.
   speed of light. The same journeys open on stellaraspace.com.
 - **Tonight's Sky**: the Moon, planets and bright stars from where you are, with a compass to find them.
 
-Nouri has no accounts and collects no data. Everything is stored on the phone; notifications are
+NOURI has no accounts and collects no data. Everything is stored on the phone; notifications are
 set on the phone itself.
 
 ## Working on it

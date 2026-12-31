@@ -113,7 +113,7 @@ async function rebuild(now: Date): Promise<number> {
   return plan.length;
 }
 
-/** Turns them on or off. False when the phone does not allow Nouri to notify. */
+/** Turns them on or off. False when the phone does not allow NOURI to notify. */
 export async function setBirthdayReminders(on: boolean): Promise<boolean> {
   const allowed = on ? await ensurePermission() : false;
   await AsyncStorage.setItem(

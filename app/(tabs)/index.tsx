@@ -18,10 +18,12 @@ import { MagicalAction } from "@/components/MagicalSurface";
 import { PaleDotHero } from "@/components/PaleDotHero";
 import { eveningLine } from "@/constants/eveningLine";
 import { useExploreContext } from "@/hooks/useExploreContext";
+import { EclipseCard } from "@/components/EclipseCard";
 import { StarField } from "@/components/StarField";
 import { NightlyReminderToggle } from "@/components/NightlyReminderToggle";
 import { areNotificationsEnabled } from "@/constants/notifications";
 import { getTodaysEntry } from "@/constants/observatory";
+import { observatoryTonight } from "@/constants/observatorySky";
 import { calmSpace, calmSurface, calmTypography } from "@/constants/ui";
 import { useBirthday } from "@/hooks/useBirthday";
 import { useColors } from "@/hooks/useColors";
@@ -92,6 +94,7 @@ export default function HomeScreen() {
   // After dark, one line about the best thing to look at tonight.
   const { where, now } = useExploreContext();
   const tonightLine = eveningLine(where, now);
+  const entryTonight = observatoryTonight(todaysEntry.id, where, now);
 
   // Animations
   const youAreHereOpacity = useRef(new Animated.Value(0)).current;
@@ -148,6 +151,8 @@ export default function HomeScreen() {
         <View
           style={[styles.content, { paddingHorizontal: 20, paddingTop: 12 }]}
         >
+          <EclipseCard where={where} now={now} />
+
           {/* The Observatory: today's entry */}
           <CalmPressable
             onPress={toggleObservatory}
@@ -215,6 +220,18 @@ export default function HomeScreen() {
                     {todaysEntry.distance}
                   </Text>
                 </View>
+
+                {entryTonight ? (
+                  <Text
+                    style={[
+                      styles.obsTonight,
+                      { color: colors.mutedForeground },
+                    ]}
+                  >
+                    <Text style={{ color: colors.primary }}>Tonight. </Text>
+                    {entryTonight}
+                  </Text>
+                ) : null}
 
                 <NightlyReminderToggle variant="row" />
               </View>
@@ -369,6 +386,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+  },
+  obsTonight: {
+    fontSize: 14,
+    lineHeight: 21,
+    fontFamily: "Jost_400Regular",
+    marginTop: 10,
   },
   obsMetaText: {
     fontSize: 14,

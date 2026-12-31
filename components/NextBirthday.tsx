@@ -93,7 +93,7 @@ export function NextBirthday({ birthday, now }: { birthday: Date; now: Date }) {
       </View>
       {refused ? (
         <Text style={[styles.small, { color: colors.mutedForeground }]}>
-          Notifications for Nouri are turned off in your phone&apos;s settings.
+          Notifications for NOURI are turned off in your phone&apos;s settings.
         </Text>
       ) : null}
       {ages ? (

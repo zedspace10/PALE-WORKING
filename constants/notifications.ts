@@ -12,7 +12,7 @@ const ENABLED_KEY = "pale_notifications_enabled";
 export const NOTIFICATION_IDS_KEY = "pale_observatory_notification_ids";
 const CHANNEL_ID = "observatory";
 // An iPhone holds at most 64 scheduled notifications for an app. The Observatory takes the next 30
-// evenings (topped up every time Nouri opens), note milestones up to 30, This week one, and
+// evenings (topped up every time NOURI opens), note milestones up to 30, This week one, and
 // planet birthdays 3.
 const DAYS_AHEAD = 30;
 /** Every Observatory reminder is named for its evening, so scheduling one again replaces it. */
@@ -63,7 +63,7 @@ export function cancelObservatoryNotifications(): Promise<void> {
 }
 
 /**
- * Cancels every Observatory reminder on the phone: the ones Nouri remembers, plus any left behind
+ * Cancels every Observatory reminder on the phone: the ones NOURI remembers, plus any left behind
  * by an earlier version (found by name or title). Other notifications are left alone.
  */
 async function cancelAllObservatory(): Promise<void> {
@@ -122,7 +122,7 @@ export async function ensurePermission(): Promise<boolean> {
   return (await Notifications.requestPermissionsAsync()).granted;
 }
 
-/** Replaces only Nouri Observatory notifications; unrelated notifications remain untouched. */
+/** Replaces only NOURI Observatory notifications; unrelated notifications remain untouched. */
 export function refreshObservatorySchedule(now = new Date()): Promise<number> {
   return oneAtATime(() => rebuildObservatory(now));
 }

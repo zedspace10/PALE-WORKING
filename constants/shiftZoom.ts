@@ -25,8 +25,8 @@ export const CHILD_OFFSETS: readonly (readonly [number, number])[] = [
   [0, 0],
   // Earth on its orbit, up and to the right of the Sun
   [0.135 * Math.cos(-0.62), 0.135 * Math.sin(-0.62)],
-  // The Sun, a little over half way out from the centre of the galaxy
-  [-0.2, 0.14],
+  // The Sun in NASA's picture of the Milky Way, as turned by scripts/art/shift.py
+  [-0.1855, 0.1299],
   // The Milky Way within the Local Group
   [-0.16, 0.09],
   // We are at the centre of our own observable universe

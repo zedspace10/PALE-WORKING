@@ -1,5 +1,5 @@
 /**
- * Real photographs in Nouri, and who to credit for each. NASA's own images are free to use with
+ * Real photographs in NOURI, and who to credit for each. NASA's own images are free to use with
  * credit; ESA/Hubble and ESA/Webb images are CC BY 4.0, credited exactly and marked as cropped.
  * A picture listed here is shown as a photo with its credit; anything not listed is an
  * illustration and is labelled as one.
@@ -34,11 +34,11 @@ export function photoCreditLine(key: ExploreArtworkKey): string | null {
 }
 
 /**
- * The illustrations are rendered for Nouri. Mars, Saturn and Earth are painted with planet maps
+ * The illustrations are rendered for NOURI. Mars, Saturn and Earth are painted with planet maps
  * from Solar System Scope, which ask for this credit.
  */
 export const ILLUSTRATION_NOTE =
-  "The Milky Way on the You tab is an illustration by NASA/JPL-Caltech/R. Hurt (SSC/Caltech). Every other picture is an illustration made for Nouri. Mars, Saturn and Earth use planet maps by Solar System Scope (solarsystemscope.com), CC BY 4.0.";
+  "The Milky Way, on the You tab and in Shift, is an illustration by NASA/JPL-Caltech/R. Hurt (SSC/Caltech). Every other picture is an illustration made for NOURI. The planets, including those in Shift, use maps by Solar System Scope (solarsystemscope.com), CC BY 4.0.";
 
 /** The Milky Way on the You tab. Nobody can photograph our galaxy from outside, so it is drawn. */
 export const MILKY_WAY_CREDIT = "NASA/JPL-Caltech/R. Hurt (SSC/Caltech)";

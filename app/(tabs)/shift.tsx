@@ -569,7 +569,7 @@ export default function ShiftScreen() {
               padding: 12,
             }}
           >
-            <Text style={{ color: colors.primary, fontSize: 22 }}>←</Text>
+            <Feather name="arrow-left" size={22} color={colors.primary} />
           </TouchableOpacity>
 
           <TouchableOpacity

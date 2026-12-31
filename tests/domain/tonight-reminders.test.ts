@@ -120,7 +120,7 @@ describe("qualified sky copy and scoped reminders", () => {
     );
     expect(schedule.length).toBeGreaterThan(0);
     expect(schedule[0].body).toMatch(
-      /Nouri estimates astronomical darkness is beginning/,
+      /NOURI estimates astronomical darkness is beginning/,
     );
   });
 

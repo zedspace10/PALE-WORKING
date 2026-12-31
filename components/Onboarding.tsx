@@ -35,7 +35,7 @@ interface Props {
 }
 
 /**
- * The first time Nouri opens: three quiet screens that say what it is, and ask for nothing.
+ * The first time NOURI opens: three quiet screens that say what it is, and ask for nothing.
  */
 export function Onboarding({ onDone }: Props) {
   const colors = useColors();
@@ -69,7 +69,7 @@ export function Onboarding({ onDone }: Props) {
       <StarField count={110} containerOpacity={0.9} drift={8} />
       <View style={[styles.top, { paddingTop: topPad + 16 }]}>
         <Text style={[styles.brand, { color: colors.mutedForeground }]}>
-          Nouri
+          NOURI
         </Text>
         {!last ? (
           <TouchableOpacity

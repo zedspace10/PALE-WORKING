@@ -38,7 +38,7 @@ describe("honest scientific presentation", () => {
     );
     expect(content).not.toContain("body: `Astronomical darkness is beginning.");
     expect(content).toMatch(
-      /Nouri estimates astronomical darkness is beginning/i,
+      /NOURI estimates astronomical darkness is beginning/i,
     );
     // No card may tie a star to when someone was born.
     expect(content).not.toMatch(/your star|when you were born/i);

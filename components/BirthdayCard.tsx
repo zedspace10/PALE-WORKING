@@ -92,7 +92,7 @@ export const BirthdayCard = forwardRef<View, Props>(function BirthdayCard(
         )}
         <View style={styles.foot}>
           <Text style={[styles.brand, { color: colors.foreground }]}>
-            Nouri
+            NOURI
           </Text>
           <Text style={[styles.credit, { color: colors.mutedForeground }]}>
             Milky Way: {MILKY_WAY_CREDIT}

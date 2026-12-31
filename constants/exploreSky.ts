@@ -60,7 +60,7 @@ function timeWords(at: Date): string {
 }
 
 /** Where something with these coordinates is tonight, or when it rises. */
-function fixedSky(
+export function fixedSky(
   ra: number,
   dec: number,
   where: Coordinates,
@@ -283,7 +283,7 @@ export function skyPosition(
 
 /**
  * Whether Find it makes sense now: the place is above the horizon, the sky is dark enough to see
- * it (the Moon can be found in daylight too), and Nouri already knows where the person is.
+ * it (the Moon can be found in daylight too), and NOURI already knows where the person is.
  */
 export function canFindNow(
   place: Location,

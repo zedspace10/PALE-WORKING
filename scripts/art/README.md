@@ -22,3 +22,5 @@ node shoot.cjs '[["planets.html","mars",2160,2700,"mars.png"],["planets.html","s
 ```
 
 The PNGs are rendered at twice the final size and scaled down to 1080 by 1350 (Explore) or 1440 by 810 (Home cards). The planet maps are by Solar System Scope, CC BY 4.0, credited on the You tab.
+
+Shift's four pictures, the Solar System, the Milky Way, the Local Group and everything we can see, come from `python3 shift.py <planet maps folder>` using the same planet maps. The Milky Way is NASA/JPL-Caltech/R. Hurt's picture, turned so the Sun is at the lower left. If anything moves in them, change `CHILD_OFFSETS` in `constants/shiftZoom.ts` to match.

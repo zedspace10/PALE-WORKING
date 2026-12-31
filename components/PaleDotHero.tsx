@@ -22,7 +22,7 @@ interface Props {
 }
 
 /**
- * The opening of Nouri: one white point of light in a field of stars, marking where you are.
+ * The opening of NOURI: one white point of light in a field of stars, marking where you are.
  * It pulses slowly, a ring of light leaving it every few seconds. No globe and no big numbers;
  * two quiet sentences underneath.
  */
