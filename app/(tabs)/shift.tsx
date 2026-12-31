@@ -499,7 +499,12 @@ export default function ShiftScreen() {
       collapsable={false}
       style={[styles.container, { backgroundColor: colors.background }]}
     >
-      <StarField count={72} containerOpacity={0.38} drift={11} />
+      <StarField
+        count={72}
+        containerOpacity={0.38}
+        drift={11}
+        paused={journeyActive && !entering && !leaving}
+      />
       {!journeyActive || entering || leaving ? (
         <Animated.View
           style={[
@@ -526,30 +531,35 @@ export default function ShiftScreen() {
         </Animated.View>
       ) : null}
 
-      {journeyActive ? (
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            styles.journeyBackdrop,
-            { backgroundColor: colors.background, opacity: screenFade },
-          ]}
-        >
-          <StarField
-            count={90}
-            containerOpacity={0.55}
-            drift={reduceMotion ? 0 : 16}
-          />
-          <ShiftZoomScene
-            zoom={zoom}
-            size={sceneSize}
-            centerX={viewportWidth / 2}
-            centerY={sceneCenterY}
-            ambientMotion={ambientMotionActive}
-            pulse={!completed && lastStage}
-            testID="shift-zoom-scene"
-          />
-        </Animated.View>
-      ) : null}
+      {/* Always here, only hidden, so its pictures are ready and nothing has to load on the tap. */}
+      <Animated.View
+        pointerEvents="none"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[
+          styles.journeyBackdrop,
+          {
+            backgroundColor: colors.background,
+            opacity: journeyActive ? screenFade : 0,
+          },
+        ]}
+      >
+        <StarField
+          count={90}
+          containerOpacity={0.55}
+          drift={reduceMotion ? 0 : 16}
+          paused={!journeyActive}
+        />
+        <ShiftZoomScene
+          zoom={zoom}
+          size={sceneSize}
+          centerX={viewportWidth / 2}
+          centerY={sceneCenterY}
+          ambientMotion={ambientMotionActive}
+          pulse={!completed && lastStage}
+          testID="shift-zoom-scene"
+        />
+      </Animated.View>
 
       {journeyActive ? (
         <Animated.View

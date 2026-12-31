@@ -30,21 +30,29 @@ const generateStars = (count: number): Star[] =>
     baseOpacity: Math.random() * 0.45 + 0.5,
   }));
 
+// Stars twinkle a handful at a time rather than each on its own. It looks the same, and the phone moves
+// nine things every frame instead of ninety.
+const LAYERS = 3;
+const GROUPS = 3;
+
 interface StarFieldProps {
   count?: number;
   containerOpacity?: number;
   drift?: number;
+  /** Holds every star still, for when something else is covering them. */
+  paused?: boolean;
 }
 
 export function StarField({
   count = 100,
   containerOpacity = 1,
   drift = 0,
+  paused = false,
 }: StarFieldProps) {
   const reduceMotion = useReducedMotion();
   const starsRef = useRef<Star[]>(generateStars(count));
   const twinkleAnims = useRef(
-    starsRef.current.map(() => new Animated.Value(1)),
+    Array.from({ length: LAYERS * GROUPS }, () => new Animated.Value(1)),
   ).current;
   const layerAnims = useRef([
     new Animated.Value(0.5),
@@ -57,6 +65,7 @@ export function StarField({
       twinkleAnims.forEach((animation) => animation.setValue(1));
       return;
     }
+    if (paused) return;
 
     const animations = twinkleAnims.map((anim) => {
       const duration = 2500 + Math.random() * 4000;
@@ -77,15 +86,16 @@ export function StarField({
     });
     animations.forEach((a) => a.start());
     return () => animations.forEach((a) => a.stop());
-  }, [reduceMotion, twinkleAnims]);
+  }, [paused, reduceMotion, twinkleAnims]);
 
   useEffect(() => {
-    layerAnims.forEach((animation) => {
-      animation.stopAnimation();
-      animation.setValue(reduceMotion || drift === 0 ? 0.5 : 0);
-    });
+    if (paused) return;
+    if (reduceMotion || drift === 0) {
+      layerAnims.forEach((animation) => animation.setValue(0.5));
+      return;
+    }
 
-    if (reduceMotion || drift === 0) return;
+    // Carries on from wherever they are, so the stars never jump.
 
     const loops = layerAnims.map((animation, index) =>
       Animated.loop(
@@ -106,7 +116,7 @@ export function StarField({
 
     loops.forEach((loop) => loop.start());
     return () => loops.forEach((loop) => loop.stop());
-  }, [drift, layerAnims, reduceMotion]);
+  }, [drift, layerAnims, paused, reduceMotion]);
 
   return (
     <View
@@ -142,26 +152,39 @@ export function StarField({
             },
           ]}
         >
-          {starsRef.current.map((star, index) =>
-            star.layer === layer ? (
-              <Animated.View
-                key={star.id}
-                style={{
-                  position: "absolute",
-                  left: star.x,
-                  top: star.y,
-                  width: star.size,
-                  height: star.size,
-                  borderRadius: star.size / 2,
-                  backgroundColor: "#FFFFFF",
-                  opacity: twinkleAnims[index].interpolate({
+          {Array.from({ length: GROUPS }, (_, group) => (
+            <Animated.View
+              key={group}
+              style={[
+                StyleSheet.absoluteFill,
+                {
+                  opacity: twinkleAnims[layer * GROUPS + group].interpolate({
                     inputRange: [0, 1],
-                    outputRange: [star.baseOpacity * 0.55, star.baseOpacity],
+                    outputRange: [0.55, 1],
                   }),
-                }}
-              />
-            ) : null,
-          )}
+                },
+              ]}
+            >
+              {starsRef.current.map((star) =>
+                star.layer === layer &&
+                Math.floor(star.id / LAYERS) % GROUPS === group ? (
+                  <View
+                    key={star.id}
+                    style={{
+                      position: "absolute",
+                      left: star.x,
+                      top: star.y,
+                      width: star.size,
+                      height: star.size,
+                      borderRadius: star.size / 2,
+                      backgroundColor: "#FFFFFF",
+                      opacity: star.baseOpacity,
+                    }}
+                  />
+                ) : null,
+              )}
+            </Animated.View>
+          ))}
         </Animated.View>
       ))}
     </View>

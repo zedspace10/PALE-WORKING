@@ -81,9 +81,11 @@ describe("Home hero scene contracts", () => {
     expect(shift).toContain(
       "(sceneSize * EARTH_SPHERE_FRACTION) / SHIFT_ENTRY_DIAMETER",
     );
-    expect(shift).toContain(
-      "<StarField count={72} containerOpacity={0.38} drift={11}",
-    );
+    // The stars behind hold still while the journey covers them, and its pictures are always ready.
+    expect(shift).toContain("paused={journeyActive && !entering && !leaving}");
+    expect(shift).toContain("opacity: journeyActive ? screenFade : 0");
+    // Pictures, not thousands of drawn shapes, which made the journey lag.
+    expect(scene).not.toContain("react-native-svg");
     // Each stage pulls the camera back to the next picture; the last stays on everything.
     expect(shift).toContain("Math.min(idx, SHIFT_MAX_ZOOM)");
     // The return flies back to Earth before the welcome.
