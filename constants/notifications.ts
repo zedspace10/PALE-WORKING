@@ -12,7 +12,8 @@ const ENABLED_KEY = "pale_notifications_enabled";
 export const NOTIFICATION_IDS_KEY = "pale_observatory_notification_ids";
 const CHANNEL_ID = "observatory";
 // An iPhone holds at most 64 scheduled notifications for an app. The Observatory takes the next 30
-// evenings (topped up every time Nouri opens), note milestones up to 30, and This week one.
+// evenings (topped up every time Nouri opens), note milestones up to 30, This week one, and
+// planet birthdays 3.
 const DAYS_AHEAD = 30;
 /** Every Observatory reminder is named for its evening, so scheduling one again replaces it. */
 export const OBSERVATORY_ID_PREFIX = "pale-observatory-";

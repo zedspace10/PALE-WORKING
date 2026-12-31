@@ -61,6 +61,7 @@ function RootLayoutNav({
       const url = response.notification.request.content.data?.url;
       if (handledResponse.current === id) return;
       if (url === "/this-week") router.push("/this-week");
+      else if (url === "/you") router.push("/(tabs)/you");
       else if (url === "/notes") {
         const data = response.notification.request.content.data;
         const note =

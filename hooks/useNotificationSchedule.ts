@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { AppState, AppStateStatus } from "react-native";
 
+import { refreshBirthdayReminders } from "@/constants/birthdayReminders";
 import { refreshNoteMilestones } from "@/constants/noteMilestones";
 import { refreshObservatorySchedule } from "@/constants/notifications";
 
@@ -19,11 +20,13 @@ export function useNotificationSchedule() {
   useEffect(() => {
     refreshObservatorySchedule().catch(() => {});
     refreshNoteMilestones().catch(() => {});
+    refreshBirthdayReminders().catch(() => {});
 
     const sub = AppState.addEventListener("change", (next: AppStateStatus) => {
       if (next === "active") {
         refreshObservatorySchedule().catch(() => {});
         refreshNoteMilestones().catch(() => {});
+        refreshBirthdayReminders().catch(() => {});
       }
     });
 

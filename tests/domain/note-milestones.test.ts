@@ -204,8 +204,8 @@ describe("Note milestone notifications", () => {
     for (let i = 1; i < planned.length; i++) {
       expect(planned[i].at).toBeGreaterThanOrEqual(planned[i - 1].at);
     }
-    // With the Observatory's 30 evenings and This week's one, the phone's limit of 64 is kept.
-    expect(NOTE_BUDGET + 30 + 1).toBeLessThanOrEqual(64);
+    // With the Observatory's 30 evenings, This week's one and 3 birthdays, the limit of 64 is kept.
+    expect(NOTE_BUDGET + 30 + 1 + 3).toBeLessThanOrEqual(64);
   });
 
   it("sets them on the phone when turned on, without repeats, and clears them when off", async () => {

@@ -79,10 +79,11 @@ describe("The You tab", () => {
   const facts = read("constants/youFacts.ts");
   const card = read("components/ShareYourNumbers.tsx");
 
-  it("opens on the galaxy, then how far you have moved, your notes and your moment", () => {
+  it("opens on the galaxy, then how far you have moved, your next birthday, your notes and your moment", () => {
     const order = [
       "<YouAreHere",
       "<SinceYouOpened",
+      "<NextBirthday",
       "<NotesOnTheirWay",
       "Your moment in time",
     ].map((part) =>

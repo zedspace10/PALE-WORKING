@@ -11,6 +11,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MagicalAction } from "@/components/MagicalSurface";
+import { NextBirthday } from "@/components/NextBirthday";
 import { NotesOnTheirWay } from "@/components/NotesOnTheirWay";
 import { PictureCredits } from "@/components/PictureCredits";
 import { ShareYourNumbers } from "@/components/ShareYourNumbers";
@@ -18,6 +19,7 @@ import { SinceYouOpened } from "@/components/SinceYouOpened";
 import { StarField } from "@/components/StarField";
 import { TravelBack } from "@/components/TravelBack";
 import { YouAreHere } from "@/components/YouAreHere";
+import { refreshBirthdayReminders } from "@/constants/birthdayReminders";
 import { lifeOnCalendar } from "@/constants/cosmicCalendar";
 import {
   getPersonalTravelMetrics,
@@ -79,6 +81,8 @@ export default function YouScreen() {
     }
     setError("");
     await saveBirthday(result.date).catch(() => undefined);
+    // A new birthday moves every reminder that was set from the old one.
+    refreshBirthdayReminders().catch(() => undefined);
   };
 
   if (loading) {
@@ -120,6 +124,8 @@ export default function YouScreen() {
 
           {birthday && lap && metrics ? (
             <>
+              <NextBirthday birthday={birthday} now={now} />
+
               <NotesOnTheirWay />
 
               <View style={[styles.moment, { borderColor: colors.border }]}>
@@ -166,6 +172,7 @@ export default function YouScreen() {
                   try {
                     await clearBirthday();
                     setDateInput("");
+                    refreshBirthdayReminders().catch(() => undefined);
                   } catch {
                     // The hook exposes a recoverable storage error beside the form.
                   }
@@ -184,8 +191,8 @@ export default function YouScreen() {
             <>
               <View style={styles.form}>
                 <Text style={[styles.body, { color: colors.foreground }]}>
-                  Add your birthday to see your laps of the Sun, and your moment
-                  in the universe&apos;s history. It stays on this phone.
+                  Add your birthday to see your lap of the Sun, and when your
+                  next birthday is on every planet. It stays on this phone.
                 </Text>
                 <View
                   style={[
