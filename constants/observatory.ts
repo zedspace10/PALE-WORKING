@@ -70,7 +70,7 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "The red giant at Orion's shoulder",
     distance: "About 550 to 700 light years",
     reflection:
-      "Put Betelgeuse where the Sun is and its surface would reach past Mars, maybe towards Jupiter. Its exact size and distance are hard to pin down. In 2025, astronomers reported a small star circling close to it.",
+      "Put Betelgeuse where the Sun is and its surface would reach past Mars, maybe towards Jupiter. Its exact size and distance are hard to pin down. In 2025, astronomers found a small star circling close to it. It is called Siwarha, Arabic for her bracelet.",
   },
   {
     id: "bootes-void",
@@ -84,7 +84,7 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     id: "cosmic-background",
     location: "The Cosmic Microwave Background",
     locationDetail: "Light from 380,000 years after the Big Bang",
-    distance: "45.7 billion light years",
+    distance: "About 46 billion light years",
     reflection:
       "The oldest light there is. It was released when the universe was 380,000 years old, and it still reaches us from every direction, as a faint glow of microwaves.",
   },
@@ -190,7 +190,7 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "A storm on Jupiter wider than Earth",
     distance: "Between 590 and 970 million kilometres from Earth",
     reflection:
-      "A storm wider than our whole planet. People have watched it without a break since at least 1831. It has been slowly shrinking for decades.",
+      "A storm wider than our whole planet. People have been watching it since at least 1831. It has been slowly shrinking for decades.",
   },
   {
     id: "carina-nebula",
@@ -198,7 +198,7 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "Home to some of the biggest stars known",
     distance: "7,500 light years",
     reflection:
-      "Some of the most massive stars known live here, including Eta Carinae. In the 1840s it flared up to become one of the brightest stars in the sky, then faded out of sight.",
+      "Some of the most massive stars known live here, including Eta Carinae. In the 1840s it flared up to become one of the brightest stars in the sky, then faded again.",
   },
   {
     id: "perseus-cluster",
@@ -244,9 +244,9 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     id: "edge-observable",
     location: "The edge of the observable universe",
     locationDetail: "As far as we can see",
-    distance: "46.5 billion light years",
+    distance: "About 46 billion light years",
     reflection:
-      "The oldest light reaching us set off about 13.8 billion years ago. Space has stretched while it travelled, so where it came from is now about 46.5 billion light years away. This is the edge of what we can see, not the edge of the universe.",
+      "The oldest light reaching us set off about 13.8 billion years ago. Space has stretched while it travelled, so where it came from is now about 46 billion light years away. This is the edge of what we can see, not the edge of the universe.",
   },
   {
     id: "alpha-centauri",
@@ -338,7 +338,7 @@ const SECOND_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "The planet found by mathematics",
     distance: "About 4.5 billion kilometres from the Sun",
     reflection:
-      "In 1846 its position was worked out on paper, and it was found on the first night anyone looked. One year there is 165 of ours, so it only finished its first lap since then in 2011.",
+      "In 1846 its position was worked out on paper. The Berlin Observatory turned a telescope to the spot and found it that same night. One year there is 165 of ours, so it only finished its first lap since then in 2011.",
   },
   {
     id: "hyades",
@@ -418,7 +418,7 @@ const SECOND_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "The great canyon of Mars",
     distance: "On Mars, about 225 million kilometres away on average",
     reflection:
-      "It is about 4,000 km long and up to 7 km deep, and it stretches a fifth of the way round the planet. The Grand Canyon is about 800 km long.",
+      "It is about 4,000 km long and up to 7 km deep, and it stretches a fifth of the way round the planet. The Grand Canyon is about 450 km long.",
   },
   {
     id: "parker-solar-probe",
@@ -498,7 +498,7 @@ const SECOND_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "A comet from another star system",
     distance: "On its way out of the Solar System",
     reflection:
-      "Found in July 2025, the third known visitor from beyond the Solar System. It passed the Sun that October at about 246,000 km an hour, and it will not be back.",
+      "Found in July 2025, the third visitor ever found from beyond the Solar System. It passed the Sun that October at about 246,000 km an hour, and it will not be back.",
   },
 ];
 
@@ -561,7 +561,7 @@ const OBSERVATORY_SOURCE_BY_ID: Partial<
   "large-magellanic-cloud": ["nasaLmc"],
   pluto: ["nasaPluto"],
   "beehive-cluster": ["nasaBeehive"],
-  "valles-marineris": ["esaVallesMarineris"],
+  "valles-marineris": ["esaVallesMarineris", "npsGrandCanyon"],
   "parker-solar-probe": ["nasaParker"],
   uranus: ["nasaUranus"],
   "omega-centauri": ["nasaOmegaCentauri"],

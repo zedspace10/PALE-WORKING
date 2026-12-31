@@ -98,7 +98,7 @@ const LOCATIONS_BASE: LocationBase[] = [
     lightYears: 1.28 / 31_557_600,
     jump: "",
     lightLeft:
-      "1.3 seconds ago. The Moon you see is always a little over a second in the past.",
+      "Its light left 1.3 seconds ago. The Moon you see is always a little over a second in the past.",
     sky: { kind: "moon" },
     skyWithoutLocation: {
       chip: "",
@@ -111,11 +111,11 @@ const LOCATIONS_BASE: LocationBase[] = [
     name: "Mars",
     subtitle: "The red world",
     distance: "225 million km away on average",
-    light: "12.5 minutes",
+    light: "about 12 minutes",
     lightYears: 750 / 31_557_600,
     jump: "About 600 times further",
     lightLeft:
-      "About 12 minutes ago. Close enough that what you see is, in effect, now.",
+      "Its light left about {light} ago. Close enough that what you see is, in effect, now.",
     sky: { kind: "planet", planet: "mars" },
     skyWithoutLocation: { chip: "", line: "" },
     noteTo: "mars",
@@ -126,11 +126,11 @@ const LOCATIONS_BASE: LocationBase[] = [
     name: "Saturn",
     subtitle: "The ringed giant",
     distance: "1.4 billion km away",
-    light: "80 minutes",
+    light: "about 80 minutes",
     lightYears: 4_770 / 31_557_600,
     jump: "About 6 times further",
     lightLeft:
-      "About 80 minutes ago. The Saturn you see tonight is the Saturn of earlier this evening.",
+      "Its light left about {light} ago. The Saturn you see tonight is the Saturn of earlier this evening.",
     sky: { kind: "planet", planet: "saturn" },
     skyWithoutLocation: { chip: "", line: "" },
     noteTo: "saturn",
@@ -178,7 +178,8 @@ const LOCATIONS_BASE: LocationBase[] = [
     light: "1,344 years",
     lightYears: 1344,
     jump: "About 300 times further",
-    lightLeft: "In the 7th century, when Anglo Saxon kingdoms ruled England.",
+    lightLeft:
+      "Its light left in the 7th century, when Anglo Saxon kingdoms ruled England.",
     sky: { kind: "fixed", ra: 83.82, dec: -5.39 },
     skyWithoutLocation: {
       chip: "Winter evenings",
@@ -196,7 +197,7 @@ const LOCATIONS_BASE: LocationBase[] = [
     lightYears: 26_000,
     jump: "About 20 times further",
     lightLeft:
-      "26,000 years ago, near the coldest part of the last ice age, when people in Europe were already painting caves.",
+      "Its light left 26,000 years ago, near the coldest part of the last ice age, when people in Europe were already painting caves.",
     sky: { kind: "fixed", ra: 266.42, dec: -29.01 },
     skyWithoutLocation: {
       chip: "Summer evenings",
@@ -214,7 +215,7 @@ const LOCATIONS_BASE: LocationBase[] = [
     lightYears: 2_500_000,
     jump: "About 100 times further",
     lightLeft:
-      "2.5 million years ago, when early humans were making some of the first stone tools.",
+      "Its light left 2.5 million years ago, when early humans were making some of the first stone tools.",
     sky: { kind: "fixed", ra: 10.68, dec: 41.27 },
     skyWithoutLocation: {
       chip: "Autumn evenings",
@@ -232,7 +233,7 @@ const LOCATIONS_BASE: LocationBase[] = [
     lightYears: 13.8e9,
     jump: "About 18,000 times further",
     lightLeft:
-      "13.8 billion years ago, nine billion years before the Earth formed.",
+      "The oldest light left 13.8 billion years ago, nine billion years before the Earth formed.",
     sky: { kind: "everywhere" },
     skyWithoutLocation: {
       chip: "Everywhere",

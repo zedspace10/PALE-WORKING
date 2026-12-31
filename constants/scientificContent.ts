@@ -375,6 +375,12 @@ export const SCIENTIFIC_SOURCES = {
     url: "https://scienceinschool.web.cern.ch/article/2022/peer-into-mars-grand-canyon",
     publisher: "Science in School, with ESA",
   },
+  npsGrandCanyon: {
+    id: "nps-grand-canyon",
+    title: "Grand Canyon: Frequently Asked Questions",
+    url: "https://www.nps.gov/grca/faqs.htm",
+    publisher: "US National Park Service",
+  },
   nasaParker: {
     id: "nasa-parker",
     title: "Parker Solar Probe Makes History",
@@ -456,7 +462,7 @@ export interface CanonicalClaim {
   value: string;
 }
 
-export const CONTENT_REVIEWED_AT = "2026-12-08";
+export const CONTENT_REVIEWED_AT = "2026-12-31";
 
 export function scientificMeta(
   meta: ScientificContentMeta,

@@ -85,9 +85,9 @@ describe("personal lines", () => {
   const now = new Date("2026-10-30T12:00:00Z");
 
   it("fills in when Proxima's light left", () => {
-    expect(departureWords(4.24, now)).toBe("the summer of 2022");
+    expect(departureWords(4.24, now)).toBe("August 2022");
     expect(lightLeftFor(place("proxima"), now)).toBe(
-      "The light reaching Earth tonight left in the summer of 2022.",
+      "The light reaching Earth tonight left in August 2022.",
     );
   });
 

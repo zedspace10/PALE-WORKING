@@ -197,7 +197,7 @@ function offsetFromRecurringDate(
 function idealRate(zhr: number): string {
   if (zhr >= 100) return "up to roughly one hundred meteors an hour";
   if (zhr >= 50) return "up to roughly fifty meteors an hour";
-  if (zhr >= 20) return "up to roughly twenty meteors an hour";
+  if (zhr >= 18) return "up to roughly twenty meteors an hour";
   return "up to roughly ten meteors an hour";
 }
 
@@ -280,7 +280,7 @@ function getSeasonalEvents(date: Date, lat?: number): SkyEvent[] {
         id,
         kind: "season" as const,
         title: SEASON_NAMES[id],
-        line: `${SEASON_NAMES[id]} occurs around ${instant.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}. ${detail}`,
+        line: `${SEASON_NAMES[id].replace("the", "The")} is around ${instant.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}. ${detail}`,
         weight: 50,
         estimate: {
           value: instant,

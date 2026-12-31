@@ -5,6 +5,7 @@ import { Feather } from "@expo/vector-icons";
 import { CalmPressable } from "@/components/CalmPressable";
 import { type Location } from "@/constants/cosmicData";
 import { EXPLORE_ARTWORK } from "@/constants/exploreArtworkAssets";
+import { lightWords } from "@/constants/exploreSky";
 import { useColors } from "@/hooks/useColors";
 
 interface Props {
@@ -18,6 +19,7 @@ interface Props {
 export function LocationCard({ location, upTonight, onPress }: Props) {
   const colors = useColors();
   const [imageFailed, setImageFailed] = useState(false);
+  const light = lightWords(location, new Date());
 
   return (
     <View>
@@ -32,7 +34,7 @@ export function LocationCard({ location, upTonight, onPress }: Props) {
       <CalmPressable
         onPress={onPress}
         accessibilityRole="button"
-        accessibilityLabel={`${location.name}. Light takes ${location.light}.${upTonight ? " Up tonight." : ""}`}
+        accessibilityLabel={`${location.name}. Light takes ${light}.${upTonight ? " Up tonight." : ""}`}
         style={({ pressed }) => [
           styles.row,
           {
@@ -58,7 +60,7 @@ export function LocationCard({ location, upTonight, onPress }: Props) {
           </Text>
           <View style={styles.facts}>
             <Text style={[styles.light, { color: colors.mutedForeground }]}>
-              Light takes {location.light}
+              Light takes {light}
             </Text>
             {upTonight ? (
               <Text style={[styles.light, { color: colors.primary }]}>

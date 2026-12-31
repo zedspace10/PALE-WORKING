@@ -131,11 +131,21 @@ describe("notes shared with the website", () => {
   });
 
   it("keeps Voyager 1 moving outwards", () => {
-    expect(voyagerLightSeconds(Date.UTC(2026, 10, 18))).toBe(86_400);
+    // One light day at 10:16 UTC on 18 November 2026 (NASA).
+    expect(voyagerLightSeconds(Date.UTC(2026, 10, 18, 10, 16, 7))).toBe(86_400);
+    // Earth catches some of it up in spring, but Voyager never comes back inside a light day.
+    const spring = voyagerLightSeconds(Date.UTC(2027, 3, 1));
+    expect(spring).toBeGreaterThan(86_400);
+    expect(spring).toBeLessThan(86_700);
     const ayearOn = voyagerLightSeconds(Date.UTC(2027, 10, 18));
     expect(ayearOn).toBeGreaterThan(88_000);
     expect(ayearOn).toBeLessThan(88_400);
   });
+});
+
+it("never calls a black hole the nearest, because that record keeps changing", () => {
+  const lines = DESTINATIONS.filter((d) => d.kind === "black-hole");
+  expect(lines.map((d) => d.line).join(" ")).not.toMatch(/nearest|closest/i);
 });
 
 describe("real light from the torch", () => {

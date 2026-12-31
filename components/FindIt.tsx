@@ -14,7 +14,7 @@ import Svg, { Circle, G, Line, Path, Text as SvgText } from "react-native-svg";
 import { StarField } from "@/components/StarField";
 import { equatorialToHorizontal } from "@/constants/astronomy";
 import type { Location as Place } from "@/constants/cosmicData";
-import { heightPhrase, skyPosition } from "@/constants/exploreSky";
+import { heightPhrase, lightWords, skyPosition } from "@/constants/exploreSky";
 import type { Coordinates } from "@/constants/location";
 import { compassWords } from "@/constants/notes";
 import { useColors } from "@/hooks/useColors";
@@ -188,7 +188,8 @@ export function FindIt({ place, where, visible, onClose }: Props) {
           </Text>
           {facing || heading === null ? (
             <Text style={[styles.quiet, { color: colors.mutedForeground }]}>
-              The light reaching your eyes from there left {place.light} ago.
+              The light reaching your eyes from there left{" "}
+              {lightWords(place, new Date())} ago.
             </Text>
           ) : null}
           <TouchableOpacity

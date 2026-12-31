@@ -193,7 +193,7 @@ export const DESTINATIONS: Destination[] = [
     17.4781,
     -0.5811,
     1560,
-    "The nearest black hole we know of, circled by a star much like the Sun.",
+    "A quiet black hole, circled by a star much like the Sun.",
   ),
   place(
     "cygnus-x1",
@@ -203,7 +203,7 @@ export const DESTINATIONS: Destination[] = [
     19.9727,
     35.2016,
     7200,
-    "A black hole 21 times the Sun's mass, pulling gas from a giant blue star.",
+    "A black hole far heavier than the Sun, pulling gas from a giant blue star.",
   ),
   place(
     "centre",
@@ -388,16 +388,33 @@ export function kmTravelled(sentAt: number, now: number): number {
   return Math.max(0, (now - sentAt) / 1000) * C_KM_S;
 }
 
-// Voyager 1 is one light day from Earth on 18 November 2026 and moves outwards at about 17 km/s,
-// so its distance is worked out for the moment asked rather than fixed.
-const VOYAGER_LIGHT_DAY_AT = Date.UTC(2026, 10, 18);
+// Voyager 1 reached one light day from Earth on 18 November 2026 at 10:16 UTC (NASA) and moves away
+// from the Sun at about 16.9 km/s. Earth swings towards it and away from it over a year, by up to
+// about 120 million km either way, so that is counted too.
+const VOYAGER_LIGHT_DAY_AT = Date.UTC(2026, 10, 18, 10, 16, 7);
 const VOYAGER_KM_S = 16.9;
+const VOYAGER_RA = (257.6 * Math.PI) / 180;
+const VOYAGER_DEC = (12.4 * Math.PI) / 180;
+
+/** How far Earth is towards Voyager 1 at a moment, measured along the line to it, in km. */
+function earthTowardsVoyagerKm(at: number): number {
+  const earth = heliocentric("earth", at);
+  if (!earth) return 0;
+  // Voyager's direction, turned from sky coordinates to the plane of Earth's orbit.
+  const x = Math.cos(VOYAGER_DEC) * Math.cos(VOYAGER_RA);
+  const ye = Math.cos(VOYAGER_DEC) * Math.sin(VOYAGER_RA);
+  const ze = Math.sin(VOYAGER_DEC);
+  const y = ye * Math.cos(EPS) + ze * Math.sin(EPS);
+  const z = -ye * Math.sin(EPS) + ze * Math.cos(EPS);
+  return (earth.x * x + earth.y * y + earth.z * z) * AU_KM;
+}
 
 /** How far Voyager 1 is from Earth at a moment, in light seconds. */
 export function voyagerLightSeconds(at: number): number {
-  return (
-    86_400 + ((at - VOYAGER_LIGHT_DAY_AT) / 1000) * (VOYAGER_KM_S / C_KM_S)
-  );
+  const outward = ((at - VOYAGER_LIGHT_DAY_AT) / 1000) * VOYAGER_KM_S;
+  const swing =
+    earthTowardsVoyagerKm(VOYAGER_LIGHT_DAY_AT) - earthTowardsVoyagerKm(at);
+  return 86_400 + (outward + swing) / C_KM_S;
 }
 
 /** The landmarks a note passes on its way out, with how many seconds after sending. */

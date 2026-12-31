@@ -38,7 +38,7 @@ export function timeMarkers(now: Date, birthday: Date | null): TimeMarker[] {
     { yearsAgo: 66_000_000, name: "the asteroid that ended the dinosaurs" },
     { yearsAgo: 230_000_000, name: "the first dinosaurs" },
     { yearsAgo: 470_000_000, name: "the first plants on land" },
-    { yearsAgo: 600_000_000, name: "the first animal fossils" },
+    { yearsAgo: 560_000_000, name: "the oldest animal fossils we are sure of" },
     { yearsAgo: 2_000_000_000, name: "the first complex cells" },
     { yearsAgo: 2_400_000_000, name: "oxygen first building up in the air" },
     { yearsAgo: 3_500_000_000, name: "the oldest fossils of life" },

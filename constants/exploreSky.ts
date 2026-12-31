@@ -169,7 +169,7 @@ const PLACEMENT: Record<
   "in-glare": {
     chip: "Near the Sun",
     tone: "not",
-    line: "Too close to the Sun to see right now. It comes back into view in a few weeks.",
+    line: "Too close to the Sun to see right now. It comes back into view in the weeks or months ahead.",
   },
 };
 
@@ -211,30 +211,22 @@ function capitalise(text: string) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-const SEASONS = [
-  "the winter of",
-  "the winter of",
-  "the spring of",
-  "the spring of",
-  "the spring of",
-  "the summer of",
-  "the summer of",
-  "the summer of",
-  "the autumn of",
-  "the autumn of",
-  "the autumn of",
-  "the winter of",
-];
-
-/** "the summer of 2022": when light arriving now left, for places a few years away. */
+/** "September 2022": when light arriving now left, for places a few years away. */
 export function departureWords(lightYears: number, now: Date): string {
   const left = new Date(now.getTime() - lightYears * YEAR_MS);
-  return `${SEASONS[left.getMonth()]} ${left.getFullYear()}`;
+  return left.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+}
+
+/** How long a place's light takes: worked out for tonight for a planet, which moves; fixed for the rest. */
+export function lightWords(place: Location, now: Date): string {
+  if (place.sky.kind !== "planet") return place.light;
+  return `${Math.round(getPlanetPosition(place.sky.planet, now).lightMinutes)} minutes`;
 }
 
 /** The place's "when this light left" line, with any date filled in. */
 export function lightLeftFor(place: Location, now: Date): string {
   return place.lightLeft
+    .replace("{light}", lightWords(place, now))
     .replace("{when}", departureWords(place.lightYears, now))
     .replace("{voyagerDay}", voyagerDayWords(now));
 }

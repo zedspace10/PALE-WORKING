@@ -1537,7 +1537,7 @@ export default function TonightSkyScreen() {
           style={styles.pager}
         >
           {pagerWidth > 0 &&
-            allCards.map((obj) => (
+            allCards.map((obj, index) => (
               <ObjectCard
                 key={obj.id}
                 bottomPadding={bottomPad}
@@ -1545,7 +1545,7 @@ export default function TonightSkyScreen() {
                 obj={obj}
                 moonPhase={state.moonPhase}
                 moonIllumination={state.moonIllumination}
-                isAfterMidnight={isAfterMidnight}
+                isAfterMidnight={isAfterMidnight && index === 0}
                 date={now}
               />
             ))}
