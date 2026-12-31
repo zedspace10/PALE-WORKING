@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -13,6 +15,7 @@ import {
   calendarDay,
   comingBirthdays,
   dateOfDay,
+  shareWords,
   whenWords,
   WORLDS,
 } from "@/constants/planetBirthdays";
@@ -179,5 +182,29 @@ describe("A reminder on the day", () => {
     expect(
       [...mocks.pending.keys()].filter((k) => k.startsWith(BIRTHDAY_ID_PREFIX)),
     ).toEqual([]);
+  });
+});
+
+describe("Sharing it", () => {
+  const read = (p: string) =>
+    readFileSync(resolve(__dirname, "../..", p), "utf8");
+
+  it("speaks as the person sharing, and is right for one and for many", () => {
+    expect(shareWords({ id: "Venus", age: 52, day: 0 })).toEqual({
+      title: "Today I turned 52 on Venus",
+      line: "A year on Venus is 225 Earth days.",
+    });
+    expect(shareWords({ id: "Earth", age: 1, day: 0 }).line).toBe(
+      "That is 1 lap of the Sun, on Earth.",
+    );
+    expect(shareWords({ id: "billion", age: 1, day: 0 }).title).toBe(
+      "Today I am a billion seconds old",
+    );
+  });
+
+  it("never puts the date of birth on the picture, and credits NASA", () => {
+    const card = read("components/BirthdayCard.tsx");
+    expect(card).not.toMatch(/toLocale|getDate|getFullYear|toISOString/);
+    expect(card).toContain("{MILKY_WAY_CREDIT}");
   });
 });

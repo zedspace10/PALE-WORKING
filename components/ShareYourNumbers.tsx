@@ -1,5 +1,4 @@
-import * as Sharing from "expo-sharing";
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo } from "react";
 import { Feather } from "@expo/vector-icons";
 import {
   Platform,
@@ -8,16 +7,11 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { captureRef } from "react-native-view-shot";
 
 import { formatApproximateDistance } from "@/constants/personalInsights";
 import { bigKmWords } from "@/constants/youFacts";
 import { useColors } from "@/hooks/useColors";
-
-// The card is laid out at this size and saved at three times it: 1080 by 1350, the shape
-// Instagram shows best.
-const CARD_W = 360;
-const CARD_H = 450;
+import { CARD_H, CARD_W, useSharePicture } from "@/hooks/useSharePicture";
 
 interface Props {
   sunKm: number;
@@ -50,39 +44,11 @@ function cardStars() {
  */
 export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
   const colors = useColors();
-  const cardRef = useRef<View>(null);
-  const [busy, setBusy] = useState(false);
-  const [problem, setProblem] = useState<string | null>(null);
+  const { cardRef, busy, problem, share } =
+    useSharePicture("Share your numbers");
   const stars = useMemo(cardStars, []);
 
   if (Platform.OS === "web") return null;
-
-  const share = async () => {
-    if (busy || !cardRef.current) return;
-    setBusy(true);
-    setProblem(null);
-    try {
-      const uri = await captureRef(cardRef, {
-        format: "png",
-        width: CARD_W * 3,
-        height: CARD_H * 3,
-        result: "tmpfile",
-      });
-      if (!(await Sharing.isAvailableAsync())) {
-        setProblem("Sharing is not available on this phone.");
-        return;
-      }
-      await Sharing.shareAsync(uri, {
-        mimeType: "image/png",
-        UTI: "public.png",
-        dialogTitle: "Share your numbers",
-      });
-    } catch {
-      setProblem("That did not work. Please try again.");
-    } finally {
-      setBusy(false);
-    }
-  };
 
   return (
     <View>
@@ -134,10 +100,8 @@ export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
           </Text>
 
           <View style={styles.dotWrap}>
-            <View
-              style={[styles.dotGlow, { backgroundColor: colors.primary }]}
-            />
-            <View style={[styles.dot, { backgroundColor: colors.primary }]} />
+            <View style={[styles.dotGlow, { backgroundColor: "#FFFFFF" }]} />
+            <View style={[styles.dot, { backgroundColor: "#FFFFFF" }]} />
           </View>
 
           <Text style={[styles.since, { color: colors.mutedForeground }]}>

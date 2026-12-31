@@ -152,3 +152,22 @@ export function birthdayWords(b: PlanetBirthday, now: Date): BirthdayWords {
         line: `${When}. You will be ${b.age} there. ${why}`,
       };
 }
+
+/** What a shared picture says on the day, in the person's own voice. */
+export function shareWords(b: PlanetBirthday): BirthdayWords {
+  if (b.id === "billion")
+    return {
+      title: "Today I am a billion seconds old",
+      line: "Give or take a day. That is about 31 years and 8 months.",
+    };
+  if (b.id === "Earth")
+    return {
+      title: `Today I turned ${b.age}`,
+      line: `That is ${b.age} ${b.age === 1 ? "lap" : "laps"} of the Sun, on Earth.`,
+    };
+  const world = WORLDS.find((w) => w.name === b.id)!;
+  return {
+    title: `Today I turned ${b.age} on ${b.id}`,
+    line: `A year on ${b.id} is ${world.year}.`,
+  };
+}

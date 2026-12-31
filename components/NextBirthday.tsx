@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+import { ShareBirthday } from "@/components/ShareBirthday";
 import {
   areBirthdayRemindersOn,
   setBirthdayReminders,
@@ -64,6 +65,9 @@ export function NextBirthday({ birthday, now }: { birthday: Date; now: Date }) {
         {words.line}
       </Text>
       <View style={styles.links}>
+        {today ? (
+          <ShareBirthday birthday={birthday} now={now} today={next} />
+        ) : null}
         <TouchableOpacity
           onPress={toggle}
           disabled={busy}
@@ -108,6 +112,7 @@ export function NextBirthday({ birthday, now }: { birthday: Date; now: Date }) {
               </Text>
             </View>
           ))}
+          <ShareBirthday birthday={birthday} now={now} today={null} />
         </View>
       ) : null}
     </View>
