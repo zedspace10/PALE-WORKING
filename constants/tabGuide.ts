@@ -34,7 +34,7 @@ export const GUIDE_STEPS: GuideStep[] = [
     tab: 2,
     route: "/(tabs)/you",
     title: "You",
-    body: "Where you are in the Milky Way, how far you have moved since you looked, and where your notes have got to.",
+    body: "Where you are in the Milky Way. Tap it to fall in, to the Sun and then to Earth, and see how fast each one carries you.",
   },
   {
     tab: 3,

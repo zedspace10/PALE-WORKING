@@ -20,6 +20,55 @@ export function kmSinceOpening(ms: number): string {
   return String(Math.floor(km / 10) * 10).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
+/** The three stops on the You tab, from far out to close in. */
+export const YOU_STOPS = ["Milky Way", "Sun", "Earth"] as const;
+export type YouStop = 0 | 1 | 2;
+
+/** Earth's average speed around the Sun, in km/s. */
+export const EARTH_ORBIT_KM_S = 29.78;
+/** Earth's radius at the equator in km, and one full turn against the stars in seconds. */
+const EARTH_RADIUS_KM = 6378.137;
+const EARTH_TURN_S = 86164.1;
+
+/** How fast Earth's turning carries someone at this latitude, in km/s. Nothing at the poles. */
+export function earthSpinKmS(lat: number): number {
+  const rad = (Math.min(90, Math.abs(lat)) * Math.PI) / 180;
+  // Earth is a little wider at the equator, which changes this by a fraction of a percent.
+  const e2 = 0.00669438;
+  const r =
+    (EARTH_RADIUS_KM * Math.cos(rad)) /
+    Math.sqrt(1 - e2 * Math.sin(rad) * Math.sin(rad));
+  return Math.max(0, (2 * Math.PI * r) / EARTH_TURN_S);
+}
+
+/** "1,040": Earth's turning speed in km an hour, to the nearest ten. */
+export function earthSpinPerHour(lat: number): string {
+  return withCommas(Math.round((earthSpinKmS(lat) * 3600) / 10) * 10);
+}
+
+function withCommas(n: number): string {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+/** How far each kind of movement has carried someone since they opened the page. */
+export function kmAtStop(
+  stop: YouStop,
+  ms: number,
+  lat: number | null,
+): string {
+  if (stop === 0) return kmSinceOpening(ms);
+  const s = Math.max(0, ms) / 1000;
+  if (stop === 1) return withCommas(Math.floor(s * EARTH_ORBIT_KM_S));
+  return (Math.floor(s * earthSpinKmS(lat ?? 0) * 10) / 10).toFixed(1);
+}
+
+/** Where Earth is on this year's trip, for someone who has not added a birthday. */
+export function yearFraction(now: Date): number {
+  const start = new Date(now.getFullYear(), 0, 1).getTime();
+  const end = new Date(now.getFullYear() + 1, 0, 1).getTime();
+  return (now.getTime() - start) / (end - start);
+}
+
 export function galaxyDistanceKm(birthday: Date, now: Date): number {
   return (
     (Math.max(0, now.getTime() - birthday.getTime()) / 1000) * SUN_GALACTIC_KM_S

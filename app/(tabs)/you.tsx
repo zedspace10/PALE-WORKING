@@ -9,7 +9,6 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Svg, { Circle, Path } from "react-native-svg";
 
 import { MagicalAction } from "@/components/MagicalSurface";
 import { NotesOnTheirWay } from "@/components/NotesOnTheirWay";
@@ -19,14 +18,20 @@ import { SinceYouOpened } from "@/components/SinceYouOpened";
 import { StarField } from "@/components/StarField";
 import { TravelBack } from "@/components/TravelBack";
 import { YouAreHere } from "@/components/YouAreHere";
-import { calendarDayFor, lifeOnCalendar } from "@/constants/cosmicCalendar";
+import { lifeOnCalendar } from "@/constants/cosmicCalendar";
 import {
   getPersonalTravelMetrics,
   parseBirthdayInput,
 } from "@/constants/personalInsights";
-import { currentLap, galaxyDistanceKm, ordinal } from "@/constants/youFacts";
+import {
+  currentLap,
+  galaxyDistanceKm,
+  yearFraction,
+  type YouStop,
+} from "@/constants/youFacts";
 import { useBirthday } from "@/hooks/useBirthday";
 import { useColors } from "@/hooks/useColors";
+import { useExploreContext } from "@/hooks/useExploreContext";
 import { useResetScrollOnFocus } from "@/hooks/useResetScrollOnFocus";
 
 // Adds the slashes as someone types a date, so "14061995" becomes "14/06/1995".
@@ -35,46 +40,6 @@ function formatBirthdayTyping(text: string): string {
   if (digits.length <= 2) return digits;
   if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
   return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-}
-
-const ORBIT = 92;
-
-/**
- * This lap, drawn: the Sun in the middle, the whole orbit faint, the part already travelled
- * brighter, and Earth where it is now. The lap starts at the top, on the birthday.
- */
-function LapDrawing({ fraction }: { fraction: number }) {
-  const colors = useColors();
-  const c = ORBIT / 2;
-  const r = c - 8;
-  const angle = fraction * Math.PI * 2;
-  const x = c + r * Math.sin(angle);
-  const y = c - r * Math.cos(angle);
-  const large = fraction > 0.5 ? 1 : 0;
-  return (
-    <Svg width={ORBIT} height={ORBIT}>
-      <Circle
-        cx={c}
-        cy={c}
-        r={r}
-        stroke={colors.mutedForeground}
-        strokeOpacity={0.45}
-        strokeWidth={1}
-        strokeDasharray="1.5 4"
-        fill="none"
-      />
-      {fraction > 0.003 ? (
-        <Path
-          d={`M${c} ${c - r}A${r} ${r} 0 ${large} 1 ${x} ${y}`}
-          stroke={colors.primary}
-          strokeWidth={2}
-          fill="none"
-        />
-      ) : null}
-      <Circle cx={c} cy={c} r={4} fill="#F5D58A" />
-      <Circle cx={x} cy={y} r={4.5} fill="#FFFFFF" />
-    </Svg>
-  );
 }
 
 export default function YouScreen() {
@@ -90,6 +55,9 @@ export default function YouScreen() {
   const [dateInput, setDateInput] = useState("");
   const [error, setError] = useState("");
   const [travelling, setTravelling] = useState(false);
+  const [stop, setStop] = useState<YouStop>(0);
+  // Only a location they have already shared for Tonight's Sky. This page never asks for one.
+  const { where } = useExploreContext();
   const scrollRef = useRef<ScrollView>(null);
   useResetScrollOnFocus(scrollRef);
 
@@ -134,7 +102,13 @@ export default function YouScreen() {
         automaticallyAdjustKeyboardInsets
         showsVerticalScrollIndicator={false}
       >
-        <YouAreHere topPad={topPad} />
+        <YouAreHere
+          topPad={topPad}
+          stop={stop}
+          onStop={setStop}
+          orbit={lap ? lap.fraction : yearFraction(now)}
+          lap={lap !== null}
+        />
         <Text
           style={[styles.title, { color: colors.foreground, top: topPad + 20 }]}
         >
@@ -142,24 +116,10 @@ export default function YouScreen() {
         </Text>
 
         <View style={styles.page}>
-          <SinceYouOpened />
+          <SinceYouOpened stop={stop} lat={where?.lat ?? null} lap={lap} />
 
           {birthday && lap && metrics ? (
             <>
-              <View style={styles.lapRow}>
-                <LapDrawing fraction={lap.fraction} />
-                <Text
-                  style={[
-                    styles.body,
-                    styles.lapText,
-                    { color: colors.foreground },
-                  ]}
-                >
-                  {lap.daysIn} {lap.daysIn === 1 ? "day" : "days"} into your{" "}
-                  {ordinal(lap.number)} lap of the Sun.
-                </Text>
-              </View>
-
               <NotesOnTheirWay />
 
               <View style={[styles.moment, { borderColor: colors.border }]}>
@@ -178,11 +138,6 @@ export default function YouScreen() {
                     {lifeOnCalendar(birthday, now)}
                   </Text>{" "}
                   before midnight on 31 December.
-                </Text>
-                <Text style={[styles.aside, { color: colors.mutedForeground }]}>
-                  The Sun formed on {calendarDayFor("sun-born")}. The asteroid
-                  that ended the age of the dinosaurs struck on{" "}
-                  {calendarDayFor("asteroid")}.
                 </Text>
                 <TouchableOpacity
                   onPress={() => setTravelling(true)}
@@ -330,19 +285,6 @@ const styles = StyleSheet.create({
   },
   body: { fontSize: 16, lineHeight: 24, fontFamily: "Inter_400Regular" },
   strong: { fontFamily: "Inter_600SemiBold" },
-  aside: {
-    fontSize: 13,
-    lineHeight: 20,
-    fontFamily: "Inter_400Regular",
-    marginTop: 4,
-  },
-  lapRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 20,
-    marginBottom: 34,
-  },
-  lapText: { flex: 1 },
   moment: {
     borderWidth: 1,
     borderRadius: 20,

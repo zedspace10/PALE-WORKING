@@ -12,10 +12,16 @@ import {
   EXOPLANETS_KNOWN_BY_END_OF,
   GALAXY_NOTE,
   galaxyDistanceKm,
+  earthSpinKmS,
+  earthSpinPerHour,
+  kmAtStop,
   kmSinceOpening,
+  yearFraction,
+  YOU_STOPS,
 } from "@/constants/youFacts";
 
 import { noteWhereabouts } from "@/constants/notes";
+import { zoomInto } from "@/constants/zoomInto";
 
 const read = (p: string) =>
   readFileSync(resolve(__dirname, "../..", p), "utf8");
@@ -73,11 +79,10 @@ describe("The You tab", () => {
   const facts = read("constants/youFacts.ts");
   const card = read("components/ShareYourNumbers.tsx");
 
-  it("opens on the galaxy, then your lap, your notes and your moment", () => {
+  it("opens on the galaxy, then how far you have moved, your notes and your moment", () => {
     const order = [
       "<YouAreHere",
       "<SinceYouOpened",
-      "<LapDrawing",
       "<NotesOnTheirWay",
       "Your moment in time",
     ].map((part) =>
@@ -135,6 +140,56 @@ describe("The You tab", () => {
     expect(card).not.toMatch(
       /birthday\??:|: Date|toLocaleDateString|getFullYear/,
     );
+  });
+});
+
+describe("Falling in: the Milky Way, the Sun, Earth", () => {
+  it("counts each kind of movement at its own speed", () => {
+    expect(YOU_STOPS).toEqual(["Milky Way", "Sun", "Earth"]);
+    expect(kmAtStop(0, 20_000, 51.5)).toBe("4,600");
+    expect(kmAtStop(1, 100_000, 51.5)).toBe("2,978");
+    expect(kmAtStop(2, 10_000, 51.5)).toBe("2.9");
+    expect(kmAtStop(2, 10_000, null)).toBe("4.6");
+    expect(kmAtStop(1, -5, null)).toBe("0");
+  });
+
+  it("knows how fast Earth turns where you are", () => {
+    // NASA gives about 1,670 km an hour at the equator.
+    expect(earthSpinPerHour(0)).toBe("1,670");
+    expect(earthSpinPerHour(51.5)).toBe("1,040");
+    expect(earthSpinPerHour(-33.9)).toBe("1,390");
+    expect(earthSpinKmS(90)).toBeCloseTo(0, 6);
+  });
+
+  it("lands exactly on the dot, and starts exactly where the picture was", () => {
+    const dot = { x: 280, y: 180 };
+    const to = { x: 195, y: 219 };
+    const c = { x: 195, y: 214 };
+    const z = zoomInto(0, 1, dot, to, c, 20);
+    const last = z.input.length - 1;
+    const where = (i: number) => ({
+      x: c.x + z.scale[i] * (dot.x - c.x) + z.x[i],
+      y: c.y + z.scale[i] * (dot.y - c.y) + z.y[i],
+    });
+    expect([z.x[0], z.y[0], z.scale[0]].map((n) => n + 0)).toEqual([0, 0, 1]);
+    expect(where(last).x).toBeCloseTo(to.x, 6);
+    expect(where(last).y).toBeCloseTo(to.y, 6);
+    expect(z.scale[last] * z.same[last]).toBeCloseTo(1, 9);
+    // The next picture arrives on top of the dot, wherever the dot has got to.
+    for (let i = 0; i <= last; i++) {
+      expect(to.x + z.awayX[i]).toBeCloseTo(where(i).x, 6);
+      expect(to.y + z.awayY[i]).toBeCloseTo(where(i).y, 6);
+    }
+    // It never swings past: the dot only ever moves towards the middle.
+    for (let i = 1; i <= last; i++)
+      expect(where(i).x).toBeLessThanOrEqual(where(i - 1).x + 1e-9);
+  });
+
+  it("puts Earth somewhere sensible without a birthday, and never asks for a location", () => {
+    expect(yearFraction(new Date(2026, 6, 2, 12))).toBeCloseTo(0.5, 2);
+    const you = read("app/(tabs)/you.tsx");
+    expect(you).toContain("useExploreContext()");
+    expect(you).not.toMatch(/expo-location|requestForeground/);
   });
 });
 
