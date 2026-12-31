@@ -24,39 +24,34 @@ export const calmSpace = {
 
 export const calmTypography = {
   display: {
-    fontFamily: "Inter_700Bold",
-    fontSize: 38,
+    fontFamily: "Jost_600SemiBold",
+    fontSize: 36,
     lineHeight: 42,
-    letterSpacing: -1.45,
   } satisfies TextStyle,
   title: {
-    fontFamily: "Inter_700Bold",
-    fontSize: 26,
-    lineHeight: 32,
-    letterSpacing: -0.8,
+    fontFamily: "Jost_600SemiBold",
+    fontSize: 28,
+    lineHeight: 34,
   } satisfies TextStyle,
   cardTitle: {
-    fontFamily: "Inter_700Bold",
+    fontFamily: "Jost_600SemiBold",
     fontSize: 18,
     lineHeight: 23,
-    letterSpacing: -0.45,
   } satisfies TextStyle,
   body: {
-    fontFamily: "Inter_400Regular",
-    fontSize: 15,
-    lineHeight: 23,
+    fontFamily: "Jost_400Regular",
+    fontSize: 16,
+    lineHeight: 25,
   } satisfies TextStyle,
   button: {
-    fontFamily: "Inter_700Bold",
-    fontSize: 14,
-    lineHeight: 19,
-    letterSpacing: 0.15,
+    fontFamily: "Jost_600SemiBold",
+    fontSize: 16,
+    lineHeight: 22,
   } satisfies TextStyle,
   meta: {
-    fontFamily: "Inter_600SemiBold",
-    fontSize: 10,
-    lineHeight: 14,
-    letterSpacing: 1.2,
+    fontFamily: "Jost_600SemiBold",
+    fontSize: 12,
+    lineHeight: 17,
   } satisfies TextStyle,
 } as const;
 

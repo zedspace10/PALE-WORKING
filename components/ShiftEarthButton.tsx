@@ -195,14 +195,13 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
   },
   youAreHere: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 3,
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
     marginTop: 18,
   },
   hint: {
-    fontSize: 14,
-    fontFamily: "Inter_500Medium",
+    fontSize: 16,
+    fontFamily: "Jost_500Medium",
     marginTop: 14,
   },
 });

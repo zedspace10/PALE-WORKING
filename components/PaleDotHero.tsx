@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     marginTop: 8,
   },
-  tonightText: { fontSize: 14, lineHeight: 19, fontFamily: "Inter_500Medium" },
+  tonightText: { fontSize: 16, lineHeight: 22, fontFamily: "Jost_500Medium" },
   sky: {
     height: 120,
     alignSelf: "stretch",
@@ -253,16 +253,15 @@ const styles = StyleSheet.create({
   here: {
     position: "absolute",
     top: 60 + 16,
-    fontSize: 13,
-    lineHeight: 18,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 0.2,
+    fontSize: 14,
+    lineHeight: 19,
+    fontFamily: "Jost_500Medium",
   },
   words: { alignItems: "center", gap: 8, maxWidth: 360 },
   line: {
-    fontSize: 19,
-    lineHeight: 28,
-    fontFamily: "Inter_400Regular",
+    fontSize: 18,
+    lineHeight: 27,
+    fontFamily: "Jost_400Regular",
     textAlign: "center",
   },
   prompt: {
@@ -272,5 +271,5 @@ const styles = StyleSheet.create({
     minHeight: 44,
     marginTop: 4,
   },
-  promptText: { fontSize: 15, fontFamily: "Inter_500Medium" },
+  promptText: { fontSize: 16, fontFamily: "Jost_500Medium" },
 });

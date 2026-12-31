@@ -181,7 +181,7 @@ export default function HomeScreen() {
                 </Text>
                 {showReminderHint && !obsExpanded ? (
                   <Text style={[styles.obsHint, { color: colors.primary }]}>
-                    Get a new one each evening, as it gets dark
+                    Get a new one each evening
                   </Text>
                 ) : null}
               </View>
@@ -259,9 +259,8 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   youAreHere: {
-    fontSize: 12,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: 3.2,
+    fontSize: 14,
+    fontFamily: "Jost_600SemiBold",
     textAlign: "center",
     color: "#F7F4FF",
     zIndex: 1,
@@ -275,17 +274,15 @@ const styles = StyleSheet.create({
   },
   counterMain: {
     fontSize: 28,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: -0.7,
+    fontFamily: "Jost_600SemiBold",
     lineHeight: 34,
     maxWidth: 420,
     textAlign: "center",
     fontVariant: ["tabular-nums"],
   },
   counterSub: {
-    fontSize: 19,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 0,
+    fontSize: 18,
+    fontFamily: "Jost_600SemiBold",
     fontVariant: ["tabular-nums"],
     marginTop: 10,
   },
@@ -295,9 +292,8 @@ const styles = StyleSheet.create({
     textTransform: "lowercase",
   },
   counterLabel: {
-    fontSize: 11,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 0.6,
+    fontSize: 12,
+    fontFamily: "Jost_500Medium",
     textAlign: "center",
   },
   counterPrompt: {
@@ -337,22 +333,21 @@ const styles = StyleSheet.create({
   obsHeaderLeft: { flex: 1, gap: 4 },
   cardLabel: {
     ...calmTypography.meta,
-    fontSize: 12,
-    lineHeight: 16,
-    letterSpacing: 0.3,
+    fontSize: 14,
+    lineHeight: 19,
   },
   obsTitle: {
     ...calmTypography.title,
   },
   obsSub: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
-    lineHeight: 20,
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
+    lineHeight: 22,
   },
   obsHint: {
-    fontSize: 12,
-    fontFamily: "Inter_500Medium",
-    lineHeight: 18,
+    fontSize: 14,
+    fontFamily: "Jost_500Medium",
+    lineHeight: 21,
     marginTop: 6,
   },
   obsLive: {
@@ -366,10 +361,9 @@ const styles = StyleSheet.create({
   obsBody: { gap: 12, marginTop: 16, position: "relative", zIndex: 1 },
   obsDivider: { height: 1, opacity: 0.4 },
   obsText: {
-    fontSize: 15,
-    fontFamily: "Inter_400Regular",
-    lineHeight: 24,
-    letterSpacing: 0.1,
+    fontSize: 16,
+    fontFamily: "Jost_400Regular",
+    lineHeight: 26,
   },
   obsMeta: {
     flexDirection: "row",
@@ -377,13 +371,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   obsMetaText: {
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
   },
   obsRead: {
-    fontSize: 13,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 0.2,
+    fontSize: 14,
+    fontFamily: "Jost_500Medium",
   },
 
   // Nav cards
@@ -411,8 +404,7 @@ const styles = StyleSheet.create({
     ...calmTypography.cardTitle,
   },
   navSub: {
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 0.3,
+    fontSize: 12,
+    fontFamily: "Jost_400Regular",
   },
 });

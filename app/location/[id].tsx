@@ -265,8 +265,8 @@ const styles = StyleSheet.create({
   illustration: {
     position: "absolute",
     right: 20,
-    fontSize: 11,
-    fontFamily: "Inter_500Medium",
+    fontSize: 12,
+    fontFamily: "Jost_500Medium",
   },
   body: {
     alignSelf: "center",
@@ -277,30 +277,29 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   kind: {
-    fontSize: 14,
-    fontFamily: "Inter_500Medium",
+    fontSize: 16,
+    fontFamily: "Jost_500Medium",
   },
   name: {
-    fontSize: 32,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: -0.4,
-    lineHeight: 38,
+    fontSize: 36,
+    fontFamily: "Jost_600SemiBold",
+    lineHeight: 41,
   },
   distance: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontFamily: "Inter_400Regular",
+    fontSize: 16,
+    lineHeight: 23,
+    fontFamily: "Jost_400Regular",
   },
   text: {
-    fontSize: 17,
-    lineHeight: 26,
-    fontFamily: "Inter_400Regular",
+    fontSize: 18,
+    lineHeight: 28,
+    fontFamily: "Jost_400Regular",
     marginTop: 14,
   },
   sky: {
-    fontSize: 15,
-    lineHeight: 23,
-    fontFamily: "Inter_400Regular",
+    fontSize: 16,
+    lineHeight: 25,
+    fontFamily: "Jost_400Regular",
     marginTop: 8,
   },
   action: {
@@ -315,8 +314,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   actionText: {
-    fontSize: 15,
-    fontFamily: "Inter_500Medium",
+    fontSize: 16,
+    fontFamily: "Jost_500Medium",
   },
   footer: {
     marginTop: 28,
@@ -330,7 +329,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     gap: 12,
   },
-  linkText: { fontSize: 15, fontFamily: "Inter_500Medium", flexShrink: 1 },
+  linkText: { fontSize: 16, fontFamily: "Jost_500Medium", flexShrink: 1 },
   backBtn: {
     position: "absolute",
     left: 20,

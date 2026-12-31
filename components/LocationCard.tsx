@@ -56,12 +56,16 @@ export function LocationCard({ location, upTonight, onPress }: Props) {
           <Text style={[styles.name, { color: colors.foreground }]}>
             {location.name}
           </Text>
-          <Text style={[styles.light, { color: colors.mutedForeground }]}>
-            Light takes {location.light}
+          <View style={styles.facts}>
+            <Text style={[styles.light, { color: colors.mutedForeground }]}>
+              Light takes {location.light}
+            </Text>
             {upTonight ? (
-              <Text style={{ color: colors.primary }}>{"  ·  Up tonight"}</Text>
+              <Text style={[styles.light, { color: colors.primary }]}>
+                Up tonight
+              </Text>
             ) : null}
-          </Text>
+          </View>
         </View>
         <Feather
           name="chevron-right"
@@ -82,7 +86,7 @@ const styles = StyleSheet.create({
     paddingLeft: 41,
   },
   jumpLine: { width: 2, height: 36 },
-  jumpText: { fontSize: 12, lineHeight: 16, fontFamily: "Inter_400Regular" },
+  jumpText: { fontSize: 14, lineHeight: 19, fontFamily: "Jost_400Regular" },
   row: {
     flexDirection: "row",
     alignItems: "center",
@@ -101,6 +105,7 @@ const styles = StyleSheet.create({
   },
   thumbImage: { width: "100%", height: "100%" },
   copy: { flex: 1, gap: 3, minWidth: 0 },
-  name: { fontSize: 16, lineHeight: 21, fontFamily: "Inter_600SemiBold" },
-  light: { fontSize: 13, lineHeight: 18, fontFamily: "Inter_400Regular" },
+  name: { fontSize: 16, lineHeight: 21, fontFamily: "Jost_600SemiBold" },
+  facts: { flexDirection: "row", flexWrap: "wrap", columnGap: 12 },
+  light: { fontSize: 14, lineHeight: 19, fontFamily: "Jost_400Regular" },
 });

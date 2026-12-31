@@ -1,3 +1,4 @@
+import { Feather } from "@expo/vector-icons";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Animated,
@@ -603,7 +604,7 @@ function CompassIndicator({
       testID="sky-compass-indicator"
     >
       <View style={styles.compassHeader}>
-        <Text style={styles.compassCaption}>DIRECTION</Text>
+        <Text style={styles.compassCaption}>Direction</Text>
         <Text style={styles.compassReadout}>
           {directionLabel} · {heightLabel}
         </Text>
@@ -621,7 +622,9 @@ function CompassIndicator({
                     index === activeDir ? color + "18" : "transparent",
                   color: index === activeDir ? color : "rgba(167,182,198,0.35)",
                   fontFamily:
-                    index === activeDir ? "Inter_700Bold" : "Inter_400Regular",
+                    index === activeDir
+                      ? "Jost_600SemiBold"
+                      : "Jost_400Regular",
                 },
               ]}
             >
@@ -1014,7 +1017,7 @@ function LocationStateScreen({
           padding: 12,
         }}
       >
-        <Text style={styles.backText}>←</Text>
+        <Feather name="arrow-left" size={22} color={colors.primary} />
       </TouchableOpacity>
       <ScrollView
         contentContainerStyle={[
@@ -1067,7 +1070,7 @@ function LocationStateScreen({
 
         {event && (
           <View style={styles.everywhereSection}>
-            <Text style={styles.everywhereLabel}>THIS WEEK</Text>
+            <Text style={styles.everywhereLabel}>This week</Text>
             <Text style={styles.everywhereName}>{event.title}</Text>
             <Text style={styles.everywhereLine}>{event.line}</Text>
           </View>
@@ -1147,7 +1150,7 @@ function DaylightScreen({
           padding: 12,
         }}
       >
-        <Text style={{ color: colors.primary, fontSize: 22 }}>←</Text>
+        <Feather name="arrow-left" size={22} color={colors.primary} />
       </TouchableOpacity>
       <View style={styles.deniedContent}>
         <SkyStateIcon state={solarState} size={148} />
@@ -1395,7 +1398,7 @@ export default function TonightSkyScreen() {
             padding: 12,
           }}
         >
-          <Text style={styles.backText}>←</Text>
+          <Feather name="arrow-left" size={22} color={colors.primary} />
         </TouchableOpacity>
         <Text style={styles.loadingText}>Reading the sky…</Text>
       </View>
@@ -1445,7 +1448,7 @@ export default function TonightSkyScreen() {
           padding: 12,
         }}
       >
-        <Text style={styles.backText}>←</Text>
+        <Feather name="arrow-left" size={22} color={colors.primary} />
       </TouchableOpacity>
 
       <Animated.View style={[StyleSheet.absoluteFill, { opacity: fadeIn }]}>
@@ -1566,27 +1569,21 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   backBtn: { padding: 4, alignSelf: "flex-start" },
-  backText: {
-    color: GOLD,
-    fontSize: 22,
-    fontFamily: "Inter_400Regular",
-  },
   screenTitle: {
     color: WARM_WHITE,
-    fontSize: 26,
-    letterSpacing: -0.3,
-    fontFamily: "Inter_700Bold",
+    fontSize: 28,
+    fontFamily: "Jost_600SemiBold",
   },
   guidanceStatus: {
     color: "rgba(245,250,255,0.65)",
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
+    fontSize: 12,
+    fontFamily: "Jost_400Regular",
   },
   twilightNote: {
     color: "rgba(167,182,198,0.78)",
-    fontSize: 11,
-    lineHeight: 17,
-    fontFamily: "Inter_400Regular",
+    fontSize: 12,
+    lineHeight: 19,
+    fontFamily: "Jost_400Regular",
   },
   compassPanel: {
     backgroundColor: "rgba(11,18,28,0.72)",
@@ -1605,16 +1602,16 @@ const styles = StyleSheet.create({
   },
   compassCaption: {
     color: "rgba(167,182,198,0.62)",
-    fontFamily: "Inter_600SemiBold",
-    fontSize: 8,
-    letterSpacing: 1.8,
+    fontFamily: "Jost_600SemiBold",
+    fontSize: 12,
   },
   compassReadout: {
     color: WARM_WHITE,
-    fontFamily: "Inter_600SemiBold",
-    fontSize: 11,
+    fontFamily: "Jost_600SemiBold",
+    fontSize: 12,
   },
   compassRow: {
+    gap: 10,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -1626,9 +1623,9 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   compassDir: {
+    fontFamily: "Jost_500Medium",
     borderRadius: 6,
-    fontSize: 9,
-    letterSpacing: 0.5,
+    fontSize: 12,
     minWidth: 24,
     paddingVertical: 3,
     textAlign: "center",
@@ -1675,14 +1672,12 @@ const styles = StyleSheet.create({
   objectName: {
     color: GOLD,
     fontSize: 16,
-    letterSpacing: 0.2,
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "Jost_600SemiBold",
   },
   moonNote: {
     color: "rgba(141,235,255,0.6)",
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 1,
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
   },
   truthSection: {
     gap: 16,
@@ -1690,24 +1685,20 @@ const styles = StyleSheet.create({
   },
   midnightNote: {
     color: BLUE_GREY,
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
-    fontStyle: "italic",
-    letterSpacing: 0.3,
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
   },
   truth: {
     color: WARM_WHITE,
-    fontSize: 15,
-    lineHeight: 26,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 0.2,
+    fontSize: 16,
+    lineHeight: 28,
+    fontFamily: "Jost_400Regular",
   },
   wonder: {
     color: "rgba(245,250,255,0.55)",
-    fontSize: 13,
-    lineHeight: 22,
-    fontFamily: "Inter_400Regular",
-    fontStyle: "italic",
+    fontSize: 14,
+    lineHeight: 24,
+    fontFamily: "Jost_400Regular",
   },
   inviteSection: {
     gap: 12,
@@ -1721,21 +1712,20 @@ const styles = StyleSheet.create({
   },
   direction: {
     color: "rgba(141,235,255,0.7)",
-    fontSize: 12,
-    letterSpacing: 2,
-    fontFamily: "Inter_500Medium",
+    fontSize: 14,
+    fontFamily: "Jost_500Medium",
   },
   instruction: {
     color: "rgba(245,250,255,0.65)",
-    fontSize: 14,
-    lineHeight: 22,
-    fontFamily: "Inter_400Regular",
+    fontSize: 16,
+    lineHeight: 25,
+    fontFamily: "Jost_400Regular",
   },
   conditionNote: {
     color: "rgba(245,250,255,0.5)",
-    fontSize: 11,
-    lineHeight: 17,
-    fontFamily: "Inter_400Regular",
+    fontSize: 12,
+    lineHeight: 19,
+    fontFamily: "Jost_400Regular",
   },
   chips: { gap: 8, paddingVertical: 2, paddingRight: 24 },
   chip: {
@@ -1745,12 +1735,11 @@ const styles = StyleSheet.create({
     minHeight: 36,
     paddingHorizontal: 14,
   },
-  chipText: { fontSize: 13, fontFamily: "Inter_600SemiBold" },
+  chipText: { fontSize: 14, fontFamily: "Jost_600SemiBold" },
   loadingText: {
     color: "rgba(141,235,255,0.5)",
-    fontSize: 13,
-    letterSpacing: 2,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
   },
   deniedContent: {
     paddingHorizontal: 36,
@@ -1760,10 +1749,9 @@ const styles = StyleSheet.create({
   },
   skyStateLabel: {
     color: WARM_WHITE,
-    fontSize: 15,
-    lineHeight: 21,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 0.8,
+    fontSize: 16,
+    lineHeight: 22,
+    fontFamily: "Jost_600SemiBold",
     textTransform: "capitalize",
   },
   skyHeaderIcon: { alignItems: "center", marginBottom: -2 },
@@ -1771,15 +1759,14 @@ const styles = StyleSheet.create({
     color: WARM_WHITE,
     fontSize: 18,
     lineHeight: 28,
-    fontFamily: "Inter_500Medium",
+    fontFamily: "Jost_500Medium",
     textAlign: "center",
-    letterSpacing: 0.3,
   },
   deniedSub: {
     color: "rgba(245,250,255,0.55)",
-    fontSize: 14,
-    lineHeight: 24,
-    fontFamily: "Inter_400Regular",
+    fontSize: 16,
+    lineHeight: 27,
+    fontFamily: "Jost_400Regular",
     textAlign: "center",
   },
   everywhereContent: {
@@ -1791,42 +1778,40 @@ const styles = StyleSheet.create({
   },
   everywhereTitle: {
     color: WARM_WHITE,
-    fontSize: 26,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: -0.3,
+    fontSize: 28,
+    fontFamily: "Jost_600SemiBold",
   },
   everywhereMoon: { flexDirection: "row", alignItems: "center", gap: 20 },
   everywhereSection: { gap: 10 },
   everywhereInvite: { alignItems: "flex-start", gap: 16, marginTop: 8 },
   everywhereLabel: {
     color: "rgba(245,250,255,0.55)",
-    fontSize: 12,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: 0.3,
+    fontSize: 14,
+    fontFamily: "Jost_600SemiBold",
   },
   everywhereHeading: {
     color: WARM_WHITE,
     fontSize: 18,
     lineHeight: 24,
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "Jost_600SemiBold",
   },
   everywhereRow: { gap: 2 },
   everywhereName: {
     color: WARM_WHITE,
     fontSize: 16,
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "Jost_600SemiBold",
   },
   everywhereLine: {
     color: "rgba(245,250,255,0.7)",
-    fontSize: 14,
-    lineHeight: 22,
-    fontFamily: "Inter_400Regular",
+    fontSize: 16,
+    lineHeight: 25,
+    fontFamily: "Jost_400Regular",
   },
   everywhereFaint: {
     color: "rgba(245,250,255,0.45)",
-    fontSize: 13,
-    lineHeight: 20,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    lineHeight: 22,
+    fontFamily: "Jost_400Regular",
   },
   retryButton: {
     borderWidth: 1,
@@ -1837,29 +1822,26 @@ const styles = StyleSheet.create({
   },
   retryText: {
     color: GOLD,
-    fontSize: 14,
-    letterSpacing: 0.3,
-    fontFamily: "Inter_600SemiBold",
+    fontSize: 16,
+    fontFamily: "Jost_600SemiBold",
   },
   timeText: {
     color: GOLD,
-    fontSize: 34,
+    fontSize: 36,
     lineHeight: 42,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 1.5,
+    fontFamily: "Jost_600SemiBold",
   },
   endText: {
     color: WARM_WHITE,
-    fontSize: 20,
-    lineHeight: 32,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 0.3,
+    fontSize: 22,
+    lineHeight: 35,
+    fontFamily: "Jost_500Medium",
   },
   endSub: {
     color: "rgba(245,250,255,0.5)",
-    fontSize: 14,
-    lineHeight: 24,
-    fontFamily: "Inter_400Regular",
+    fontSize: 16,
+    lineHeight: 27,
+    fontFamily: "Jost_400Regular",
     marginTop: 8,
   },
 });

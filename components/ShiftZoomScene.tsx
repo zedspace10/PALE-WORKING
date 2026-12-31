@@ -246,7 +246,7 @@ const LocalGroup = memo(function LocalGroup({ size }: { size: number }) {
         fontSize={2.6}
         fill="rgba(220,230,245,0.6)"
         textAnchor="middle"
-        fontFamily="Inter_400Regular"
+        fontFamily="Jost_400Regular"
       >
         Andromeda
       </SvgText>
@@ -256,7 +256,7 @@ const LocalGroup = memo(function LocalGroup({ size }: { size: number }) {
         fontSize={2.2}
         fill="rgba(220,230,245,0.45)"
         textAnchor="middle"
-        fontFamily="Inter_400Regular"
+        fontFamily="Jost_400Regular"
       >
         Triangulum
       </SvgText>
@@ -559,9 +559,8 @@ const styles = StyleSheet.create({
   },
   markerLabel: {
     color: "rgba(196,236,255,0.85)",
-    fontSize: 11,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 0.4,
+    fontSize: 12,
+    fontFamily: "Jost_500Medium",
     marginTop: 6,
   },
 });

@@ -36,8 +36,8 @@ const styles = StyleSheet.create({
     padding: 24,
     gap: 8,
   },
-  title: { fontSize: 22, lineHeight: 28, fontFamily: "Inter_600SemiBold" },
-  body: { fontSize: 15, lineHeight: 22, fontFamily: "Inter_400Regular" },
+  title: { fontSize: 22, lineHeight: 28, fontFamily: "Jost_600SemiBold" },
+  body: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
   link: { marginTop: 12, paddingVertical: 12 },
-  linkText: { fontSize: 15, fontFamily: "Inter_500Medium" },
+  linkText: { fontSize: 16, fontFamily: "Jost_500Medium" },
 });

@@ -732,9 +732,8 @@ const styles = StyleSheet.create({
   // The sphere is drawn at 120 points; shown larger here so the screen has one clear subject.
   orbScale: { width: 120, height: 120, transform: [{ scale: 1.6 }] },
   youAreHere: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 3,
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
     marginTop: 24,
   },
   spacer: { flex: 1 },
@@ -759,18 +758,16 @@ const styles = StyleSheet.create({
     zIndex: 2,
   },
   stageTitle: {
-    fontSize: 30,
-    fontFamily: "Inter_700Bold",
+    fontSize: 28,
+    fontFamily: "Jost_600SemiBold",
     textAlign: "center",
-    letterSpacing: -0.5,
-    lineHeight: 36,
+    lineHeight: 34,
   },
   stageSubtitle: {
     fontSize: 16,
-    fontFamily: "Inter_400Regular",
+    fontFamily: "Jost_400Regular",
     textAlign: "center",
     lineHeight: 26,
-    letterSpacing: 0.2,
   },
   completeWrap: {
     position: "absolute",
@@ -782,24 +779,20 @@ const styles = StyleSheet.create({
   },
   welcomeBack: {
     fontSize: 36,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: -0.5,
+    fontFamily: "Jost_600SemiBold",
     textAlign: "center",
   },
   welcomeSub: {
-    fontSize: 17,
-    fontFamily: "Inter_400Regular",
-    fontStyle: "italic",
-    letterSpacing: 0.5,
+    fontSize: 18,
+    fontFamily: "Jost_400Regular",
     textAlign: "center",
-    lineHeight: 26,
+    lineHeight: 28,
   },
   welcomeAway: {
-    fontSize: 14,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 0.3,
+    fontSize: 16,
+    fontFamily: "Jost_400Regular",
     textAlign: "center",
-    lineHeight: 22,
+    lineHeight: 25,
     marginTop: 10,
   },
   skipBtn: {
@@ -811,14 +804,13 @@ const styles = StyleSheet.create({
   },
   skipText: {
     color: "rgba(169,149,255,0.7)",
-    fontSize: 13,
-    letterSpacing: 0.4,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
   },
   tonightLine: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
-    lineHeight: 21,
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
+    lineHeight: 23,
     textAlign: "center",
     paddingHorizontal: 12,
     marginBottom: 4,
@@ -843,7 +835,6 @@ const styles = StyleSheet.create({
   returnText: {
     color: "#C4B8FF",
     ...calmTypography.button,
-    letterSpacing: 0.3,
   },
   universeLink: {
     alignSelf: "center",
@@ -853,6 +844,5 @@ const styles = StyleSheet.create({
   universeLinkText: {
     color: "#A995FF",
     ...calmTypography.button,
-    letterSpacing: 0.3,
   },
 });

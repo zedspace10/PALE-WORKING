@@ -48,10 +48,10 @@ const styles = StyleSheet.create({
   wrap: { gap: 6 },
   link: { minHeight: 44, alignItems: "center", justifyContent: "center" },
   heading: {
-    fontSize: 13,
-    lineHeight: 18,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    lineHeight: 19,
+    fontFamily: "Jost_400Regular",
     textDecorationLine: "underline",
   },
-  line: { fontSize: 12, lineHeight: 17, fontFamily: "Inter_400Regular" },
+  line: { fontSize: 14, lineHeight: 20, fontFamily: "Jost_400Regular" },
 });

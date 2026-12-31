@@ -24,8 +24,7 @@
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run verify:content && npm run build"
   },
   "dependencies": {
-    "@expo-google-fonts/inter": "^0.4.0",
-    "@expo-google-fonts/newsreader": "^0.4.1",
+    "@expo-google-fonts/jost": "^0.4.2",
     "@expo/vector-icons": "^15.0.3",
     "@react-native-async-storage/async-storage": "2.2.0",
     "buffer": "6.0.3",

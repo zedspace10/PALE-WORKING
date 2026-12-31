@@ -139,7 +139,7 @@ describe("refreshed screen contracts", () => {
     expect(tonight).toContain("updatePageForOffset");
     expect(tonight).toContain("onScroll={(event)");
     expect(tonight).not.toContain('Dimensions.get("window")');
-    expect(tonight).toContain('fontFamily: "Inter_700Bold"');
+    expect(tonight).toContain('fontFamily: "Jost_600SemiBold"');
   });
 
   it("keeps both Home hero states centered and content-driven", () => {

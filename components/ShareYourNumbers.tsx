@@ -96,7 +96,7 @@ export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
           ))}
 
           <Text style={[styles.brand, { color: colors.mutedForeground }]}>
-            NOURI
+            Nouri
           </Text>
 
           <View style={styles.dotWrap}>
@@ -105,7 +105,7 @@ export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
           </View>
 
           <Text style={[styles.since, { color: colors.mutedForeground }]}>
-            SINCE I WAS BORN
+            Since I was born
           </Text>
 
           <Text style={[styles.big, { color: colors.primary }]}>
@@ -139,10 +139,10 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     alignSelf: "flex-start",
   },
-  buttonText: { fontSize: 14, fontFamily: "Inter_500Medium" },
+  buttonText: { fontSize: 16, fontFamily: "Jost_500Medium" },
   problem: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
     marginTop: 4,
   },
   offscreen: { position: "absolute", left: -10_000, top: 0 },
@@ -154,9 +154,8 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   brand: {
-    fontSize: 11,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 4,
+    fontSize: 12,
+    fontFamily: "Jost_500Medium",
   },
   dotWrap: {
     marginTop: 52,
@@ -175,27 +174,25 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4 },
   since: {
     marginTop: 28,
-    fontSize: 10,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 2.4,
+    fontSize: 12,
+    fontFamily: "Jost_500Medium",
   },
   big: {
     marginTop: 12,
-    fontSize: 30,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: -0.6,
+    fontSize: 28,
+    fontFamily: "Jost_600SemiBold",
   },
   second: { marginTop: 22 },
   label: {
     marginTop: 4,
-    fontSize: 14,
-    fontFamily: "Inter_400Regular",
+    fontSize: 16,
+    fontFamily: "Jost_400Regular",
   },
   trips: {
     position: "absolute",
     left: 30,
     bottom: 28,
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
   },
 });

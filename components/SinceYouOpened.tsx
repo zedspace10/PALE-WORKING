@@ -77,18 +77,17 @@ export function SinceYouOpened({ stop, lat, lap }: Props) {
 const styles = StyleSheet.create({
   // Room for the longest note, so the page below never jumps between stops.
   wrap: { marginTop: 14, marginBottom: 24, minHeight: 174 },
-  line: { fontSize: 16, lineHeight: 24, fontFamily: "Inter_400Regular" },
+  line: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
   km: {
     fontSize: 52,
-    lineHeight: 60,
-    letterSpacing: -1,
-    fontFamily: "Newsreader_400Regular",
+    lineHeight: 62,
+    fontFamily: "Jost_500Medium",
     fontVariant: ["lining-nums", "tabular-nums"],
   },
   note: {
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: "Inter_400Regular",
+    fontFamily: "Jost_400Regular",
     marginTop: 14,
   },
 });

@@ -121,24 +121,23 @@ export function NextBirthday({ birthday, now }: { birthday: Date; now: Date }) {
 
 const styles = StyleSheet.create({
   wrap: { marginBottom: 30 },
-  label: { fontSize: 14, lineHeight: 20, fontFamily: "Inter_400Regular" },
+  label: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
   title: {
-    fontSize: 30,
-    lineHeight: 36,
-    letterSpacing: -0.4,
-    fontFamily: "Newsreader_400Regular",
+    fontSize: 28,
+    lineHeight: 34,
+    fontFamily: "Jost_500Medium",
     marginTop: 2,
   },
   line: {
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: "Inter_400Regular",
+    fontFamily: "Jost_400Regular",
     marginTop: 6,
   },
   links: { flexDirection: "row", flexWrap: "wrap", columnGap: 26 },
   link: { minHeight: 44, justifyContent: "center" },
-  linkText: { fontSize: 15, fontFamily: "Inter_500Medium" },
-  small: { fontSize: 13, lineHeight: 19, fontFamily: "Inter_400Regular" },
+  linkText: { fontSize: 16, fontFamily: "Jost_500Medium" },
+  small: { fontSize: 14, lineHeight: 20, fontFamily: "Jost_400Regular" },
   ages: { marginTop: 4 },
   age: {
     flexDirection: "row",
@@ -146,11 +145,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     paddingVertical: 11,
   },
-  ageText: { fontSize: 16, lineHeight: 22, fontFamily: "Inter_400Regular" },
+  ageText: { fontSize: 16, lineHeight: 22, fontFamily: "Jost_400Regular" },
   ageNumber: {
     fontSize: 16,
     lineHeight: 22,
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "Jost_600SemiBold",
     fontVariant: ["tabular-nums"],
   },
 });

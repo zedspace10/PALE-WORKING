@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   thumb: { width: 56, height: 56, borderRadius: 14, overflow: "hidden" },
   thumbImage: { width: "100%", height: "100%" },
   copy: { flex: 1, gap: 2, minWidth: 0 },
-  label: { fontSize: 12, lineHeight: 16, fontFamily: "Inter_600SemiBold" },
-  name: { fontSize: 16, lineHeight: 21, fontFamily: "Inter_600SemiBold" },
-  distance: { fontSize: 13, lineHeight: 18, fontFamily: "Inter_400Regular" },
+  label: { fontSize: 14, lineHeight: 19, fontFamily: "Jost_600SemiBold" },
+  name: { fontSize: 16, lineHeight: 21, fontFamily: "Jost_600SemiBold" },
+  distance: { fontSize: 14, lineHeight: 19, fontFamily: "Jost_400Regular" },
 });

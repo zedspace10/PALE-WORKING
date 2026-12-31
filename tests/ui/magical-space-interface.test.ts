@@ -45,10 +45,10 @@ describe("magical-space visual system", () => {
   });
 
   it("provides bold hierarchy, generous geometry, and accessible targets", () => {
-    expect(calmTypography.display.fontFamily).toBe("Inter_700Bold");
+    expect(calmTypography.display.fontFamily).toBe("Jost_600SemiBold");
     expect(calmTypography.display.fontSize).toBeGreaterThanOrEqual(36);
-    expect(calmTypography.cardTitle.fontFamily).toBe("Inter_700Bold");
-    expect(calmTypography.button.fontFamily).toBe("Inter_700Bold");
+    expect(calmTypography.cardTitle.fontFamily).toBe("Jost_600SemiBold");
+    expect(calmTypography.button.fontFamily).toBe("Jost_600SemiBold");
     expect(calmSpace.radius.large).toBeGreaterThanOrEqual(26);
     expect(calmSpace.touchTarget).toBeGreaterThanOrEqual(44);
   });
@@ -73,7 +73,7 @@ describe("magical-space visual system", () => {
     expect(tabs).toContain("paddingTop: 0");
     expect(tabs).toContain("borderRadius: 0");
     expect(tabs).toContain("marginHorizontal: 0");
-    expect(tabs).toContain("lineHeight: 14");
+    expect(tabs).toContain("lineHeight: 15");
     expect(shift).toContain("visibleTabBarStyle");
     expect(shift).toContain("height: 58");
     expect(shift).toContain("paddingBottom: 0");

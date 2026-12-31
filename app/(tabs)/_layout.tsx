@@ -131,10 +131,9 @@ export default function TabLayout() {
         headerShown: false,
         tabBarShowLabel: true,
         tabBarLabelStyle: {
-          fontSize: 10,
-          fontFamily: "Inter_600SemiBold",
-          lineHeight: 14,
-          letterSpacing: 0.3,
+          fontSize: 12,
+          fontFamily: "Jost_600SemiBold",
+          lineHeight: 15,
           marginTop: 0,
         },
         tabBarIconStyle: { marginTop: 0 },

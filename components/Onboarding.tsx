@@ -69,7 +69,7 @@ export function Onboarding({ onDone }: Props) {
       <StarField count={110} containerOpacity={0.9} drift={8} />
       <View style={[styles.top, { paddingTop: topPad + 16 }]}>
         <Text style={[styles.brand, { color: colors.mutedForeground }]}>
-          NOURI
+          Nouri
         </Text>
         {!last ? (
           <TouchableOpacity
@@ -141,12 +141,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   brand: {
-    fontSize: 13,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: 4,
+    fontSize: 14,
+    fontFamily: "Jost_600SemiBold",
   },
   skip: { minHeight: 44, minWidth: 44, justifyContent: "center" },
-  skipText: { fontSize: 14, fontFamily: "Inter_500Medium" },
+  skipText: { fontSize: 16, fontFamily: "Jost_500Medium" },
   centre: {
     flex: 1,
     alignItems: "center",
@@ -175,16 +174,15 @@ const styles = StyleSheet.create({
   },
   words: { alignItems: "center", gap: 14, maxWidth: 380 },
   title: {
-    fontSize: 26,
-    lineHeight: 33,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: -0.4,
+    fontSize: 28,
+    lineHeight: 36,
+    fontFamily: "Jost_600SemiBold",
     textAlign: "center",
   },
   body: {
-    fontSize: 17,
-    lineHeight: 26,
-    fontFamily: "Inter_400Regular",
+    fontSize: 18,
+    lineHeight: 28,
+    fontFamily: "Jost_400Regular",
     textAlign: "center",
   },
   bottom: { paddingHorizontal: 24, gap: 22, alignItems: "center" },
@@ -200,5 +198,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  buttonText: { fontSize: 16, fontFamily: "Inter_600SemiBold" },
+  buttonText: { fontSize: 16, fontFamily: "Jost_600SemiBold" },
 });

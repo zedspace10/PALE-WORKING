@@ -261,21 +261,19 @@ const styles = StyleSheet.create({
     gap: 18,
   },
   count: {
-    fontSize: 12,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 1.2,
+    fontSize: 14,
+    fontFamily: "Jost_500Medium",
     marginBottom: 8,
   },
   title: {
     fontSize: 22,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: -0.3,
+    fontFamily: "Jost_600SemiBold",
     marginBottom: 8,
   },
   body: {
-    fontSize: 15,
-    lineHeight: 23,
-    fontFamily: "Inter_400Regular",
+    fontSize: 16,
+    lineHeight: 25,
+    fontFamily: "Jost_400Regular",
   },
   actions: {
     flexDirection: "row",
@@ -283,7 +281,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   skip: { minHeight: 44, minWidth: 44, justifyContent: "center" },
-  skipText: { fontSize: 14, fontFamily: "Inter_500Medium" },
+  skipText: { fontSize: 16, fontFamily: "Jost_500Medium" },
   next: {
     minHeight: 44,
     paddingHorizontal: 24,
@@ -292,5 +290,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  nextText: { fontSize: 15, fontFamily: "Inter_600SemiBold" },
+  nextText: { fontSize: 16, fontFamily: "Jost_600SemiBold" },
 });

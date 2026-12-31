@@ -261,9 +261,8 @@ const styles = StyleSheet.create({
   title: {
     position: "absolute",
     left: 28,
-    fontSize: 32,
-    fontFamily: "Newsreader_500Medium",
-    letterSpacing: -0.4,
+    fontSize: 36,
+    fontFamily: "Jost_600SemiBold",
   },
   page: { paddingHorizontal: 28 },
   form: { gap: 16, marginBottom: 34 },
@@ -275,10 +274,9 @@ const styles = StyleSheet.create({
   },
   input: {
     fontSize: 18,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 1,
+    fontFamily: "Jost_400Regular",
   },
-  errorText: { fontSize: 13, fontFamily: "Inter_400Regular" },
+  errorText: { fontSize: 14, fontFamily: "Jost_400Regular" },
   saveBtn: {
     paddingVertical: 16,
     paddingHorizontal: 20,
@@ -287,11 +285,10 @@ const styles = StyleSheet.create({
   },
   saveBtnText: {
     fontSize: 16,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: 0.2,
+    fontFamily: "Jost_600SemiBold",
   },
-  body: { fontSize: 16, lineHeight: 24, fontFamily: "Inter_400Regular" },
-  strong: { fontFamily: "Inter_600SemiBold" },
+  body: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
+  strong: { fontFamily: "Jost_600SemiBold" },
   moment: {
     borderWidth: 1,
     borderRadius: 20,
@@ -300,8 +297,8 @@ const styles = StyleSheet.create({
     marginBottom: 26,
   },
   momentLabel: {
-    fontSize: 13,
-    fontFamily: "Inter_500Medium",
+    fontSize: 14,
+    fontFamily: "Jost_500Medium",
     marginBottom: 2,
   },
   momentBtn: {
@@ -313,7 +310,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     marginTop: 12,
   },
-  momentBtnText: { fontSize: 15, fontFamily: "Inter_500Medium" },
+  momentBtnText: { fontSize: 16, fontFamily: "Jost_500Medium" },
   linkBtn: {
     alignItems: "center",
     justifyContent: "center",
@@ -322,8 +319,8 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   linkText: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
     textDecorationLine: "underline",
   },
 });

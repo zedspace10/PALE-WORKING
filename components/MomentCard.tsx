@@ -160,20 +160,17 @@ const styles = StyleSheet.create({
     lineHeight: 32,
   },
   primary: {
-    fontSize: 20,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 0.3,
+    fontSize: 22,
+    fontFamily: "Jost_400Regular",
   },
   muted: {
     fontSize: 16,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 0.2,
+    fontFamily: "Jost_400Regular",
   },
   hint: {
     position: "absolute",
     bottom: 60,
-    fontSize: 10,
-    fontFamily: "Inter_400Regular",
-    letterSpacing: 2.5,
+    fontSize: 12,
+    fontFamily: "Jost_400Regular",
   },
 });

@@ -59,7 +59,7 @@ export function ShareBirthday({ birthday, now, today }: Props) {
 
 const styles = StyleSheet.create({
   link: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start" },
-  text: { fontSize: 15, fontFamily: "Inter_500Medium" },
-  problem: { fontSize: 13, lineHeight: 19, fontFamily: "Inter_400Regular" },
+  text: { fontSize: 16, fontFamily: "Jost_500Medium" },
+  problem: { fontSize: 14, lineHeight: 20, fontFamily: "Jost_400Regular" },
   offscreen: { position: "absolute", left: -10_000, top: 0 },
 });

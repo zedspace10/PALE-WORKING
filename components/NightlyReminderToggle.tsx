@@ -143,18 +143,17 @@ const styles = StyleSheet.create({
   },
   labels: { flex: 1, gap: 4 },
   title: {
-    fontSize: 15,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: 0.2,
+    fontSize: 16,
+    fontFamily: "Jost_600SemiBold",
   },
   subtitle: {
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
-    lineHeight: 17,
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
+    lineHeight: 20,
   },
   note: {
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
-    lineHeight: 18,
+    fontSize: 14,
+    fontFamily: "Jost_400Regular",
+    lineHeight: 21,
   },
 });

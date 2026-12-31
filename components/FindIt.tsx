@@ -149,7 +149,7 @@ export function FindIt({ place, where, visible, onClose }: Props) {
                     y={160 + Math.sin(a) * 100 + 5}
                     fill="rgba(245,250,255,0.55)"
                     fontSize={14}
-                    fontFamily="Inter_500Medium"
+                    fontFamily="Jost_500Medium"
                     textAnchor="middle"
                   >
                     {label}
@@ -213,8 +213,8 @@ function capital(text: string) {
 const styles = StyleSheet.create({
   wrap: { flex: 1, alignItems: "center" },
   top: { alignSelf: "stretch", paddingHorizontal: 24, gap: 6 },
-  eyebrow: { fontSize: 13, lineHeight: 18, fontFamily: "Inter_600SemiBold" },
-  hint: { fontSize: 14, lineHeight: 20, fontFamily: "Inter_400Regular" },
+  eyebrow: { fontSize: 14, lineHeight: 19, fontFamily: "Jost_600SemiBold" },
+  hint: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
   dialWrap: { marginTop: 24 },
   bottom: {
     flex: 1,
@@ -225,8 +225,8 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     gap: 10,
   },
-  line: { fontSize: 20, lineHeight: 28, fontFamily: "Inter_600SemiBold" },
-  quiet: { fontSize: 16, lineHeight: 25, fontFamily: "Inter_400Regular" },
+  line: { fontSize: 22, lineHeight: 31, fontFamily: "Jost_600SemiBold" },
+  quiet: { fontSize: 16, lineHeight: 25, fontFamily: "Jost_400Regular" },
   close: {
     alignItems: "center",
     justifyContent: "center",
@@ -235,5 +235,5 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 8,
   },
-  closeText: { fontSize: 15, fontFamily: "Inter_600SemiBold" },
+  closeText: { fontSize: 16, fontFamily: "Jost_600SemiBold" },
 });
