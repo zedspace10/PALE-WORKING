@@ -123,10 +123,10 @@ const styles = StyleSheet.create({
   wrap: { marginBottom: 30 },
   label: { fontSize: 14, lineHeight: 20, fontFamily: "Inter_400Regular" },
   title: {
-    fontSize: 24,
-    lineHeight: 31,
+    fontSize: 30,
+    lineHeight: 36,
     letterSpacing: -0.4,
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "Newsreader_400Regular",
     marginTop: 2,
   },
   line: {

@@ -5,6 +5,10 @@ import {
   Inter_700Bold,
   useFonts,
 } from "@expo-google-fonts/inter";
+import {
+  Newsreader_400Regular,
+  Newsreader_500Medium,
+} from "@expo-google-fonts/newsreader";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { Stack, useRouter } from "expo-router";
@@ -226,6 +230,8 @@ export default function RootLayout() {
     Inter_500Medium,
     Inter_600SemiBold,
     Inter_700Bold,
+    Newsreader_400Regular,
+    Newsreader_500Medium,
   });
 
   const { todayCount, loaded: countLoaded, lastVisitAt } = useOpenCount();

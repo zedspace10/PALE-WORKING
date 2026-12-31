@@ -79,11 +79,11 @@ const styles = StyleSheet.create({
   wrap: { marginTop: 14, marginBottom: 24, minHeight: 174 },
   line: { fontSize: 16, lineHeight: 24, fontFamily: "Inter_400Regular" },
   km: {
-    fontSize: 44,
-    lineHeight: 54,
+    fontSize: 52,
+    lineHeight: 60,
     letterSpacing: -1,
-    fontFamily: "Inter_600SemiBold",
-    fontVariant: ["tabular-nums"],
+    fontFamily: "Newsreader_400Regular",
+    fontVariant: ["lining-nums", "tabular-nums"],
   },
   note: {
     fontSize: 16,

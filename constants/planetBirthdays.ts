@@ -157,17 +157,35 @@ export function birthdayWords(b: PlanetBirthday, now: Date): BirthdayWords {
 export function shareWords(b: PlanetBirthday): BirthdayWords {
   if (b.id === "billion")
     return {
-      title: "Today I am a billion seconds old",
-      line: "Give or take a day. That is about 31 years and 8 months.",
+      title: "Today I am a billion seconds old.",
+      line: "Give or take a day. It takes about 31 years and 8 months.",
     };
   if (b.id === "Earth")
     return {
-      title: `Today I turned ${b.age}`,
+      title: `Today I turned ${b.age}.`,
       line: `That is ${b.age} ${b.age === 1 ? "lap" : "laps"} of the Sun, on Earth.`,
     };
   const world = WORLDS.find((w) => w.name === b.id)!;
   return {
-    title: `Today I turned ${b.age} on ${b.id}`,
-    line: `A year on ${b.id} is ${world.year}.`,
+    title: `Today I turned ${b.age} on ${b.id}.`,
+    line: `A year there is ${world.year}.`,
   };
+}
+
+/**
+ * Every age as one sentence, a line at a time: "I am 31 on Earth," then the rest. Planets someone has
+ * not yet had a birthday on are left out rather than called nought.
+ */
+export function agesInWords(birthday: Date, now: Date): string[] {
+  const home = WORLDS.find((w) => w.name === "Earth")!;
+  const others = WORLDS.filter((w) => w !== home);
+  const had = [home, ...others]
+    .map((w) => ({ name: w.name, age: ageOn(w, birthday, now) }))
+    .filter((w) => w.name === "Earth" || w.age > 0);
+  return had.map(({ name, age }, i) => {
+    const last = i === had.length - 1;
+    const lead = i === 0 ? "I am " : last ? "and " : "";
+    const end = last ? "." : i === had.length - 2 ? "" : ",";
+    return `${lead}${age} on ${name}${end}`;
+  });
 }

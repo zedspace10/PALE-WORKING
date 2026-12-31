@@ -503,9 +503,9 @@ const styles = StyleSheet.create({
   sideLabel: { position: "absolute", width: 120, alignItems: "center" },
   label: {
     color: "#FFFFFF",
-    fontSize: 15,
-    lineHeight: 20,
-    fontFamily: "Inter_600SemiBold",
+    fontSize: 17,
+    lineHeight: 21,
+    fontFamily: "Newsreader_500Medium",
     textShadowColor: "rgba(0,0,0,0.9)",
     textShadowOffset: { width: 0, height: 0 },
     textShadowRadius: 8,

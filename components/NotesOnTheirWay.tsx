@@ -93,10 +93,10 @@ export function NotesOnTheirWay() {
 const styles = StyleSheet.create({
   wrap: { marginBottom: 30 },
   heading: {
-    fontSize: 18,
-    lineHeight: 24,
+    fontSize: 24,
+    lineHeight: 30,
     letterSpacing: -0.2,
-    fontFamily: "Inter_600SemiBold",
+    fontFamily: "Newsreader_400Regular",
     marginBottom: 4,
   },
   note: { borderBottomWidth: 1, paddingVertical: 14, minHeight: 44, gap: 3 },

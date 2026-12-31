@@ -4,9 +4,8 @@ import { Image, StyleSheet, Text, View } from "react-native";
 
 import { MILKY_WAY_CREDIT } from "@/constants/pictureCredits";
 import {
-  ageOn,
+  agesInWords,
   shareWords,
-  WORLDS,
   type PlanetBirthday,
 } from "@/constants/planetBirthdays";
 import { SUN_FROM_CENTRE } from "@/constants/youFacts";
@@ -39,6 +38,7 @@ export const BirthdayCard = forwardRef<View, Props>(function BirthdayCard(
     top: TOP + GALAXY / 2 - r * Math.cos(a),
   };
   const words = today ? shareWords(today) : null;
+  const ages = agesInWords(birthday, now);
 
   return (
     <View
@@ -60,7 +60,7 @@ export const BirthdayCard = forwardRef<View, Props>(function BirthdayCard(
       <View
         style={[
           styles.under,
-          { top: words ? 340 : 290, backgroundColor: colors.background },
+          { top: words ? 340 : 250, backgroundColor: colors.background },
         ]}
       />
       <View style={[styles.here, dot]}>
@@ -74,32 +74,21 @@ export const BirthdayCard = forwardRef<View, Props>(function BirthdayCard(
           <>
             <Text style={[styles.title, { color: colors.foreground }]}>
               {/* Keeps "on Venus" together when the line breaks. */}
-              {words.title.replace(/ on (\w+)$/, " on\u00a0$1")}
+              {words.title.replace(/ on (\w+)\.$/, " on\u00a0$1.")}
             </Text>
-            <Text style={[styles.line, { color: colors.mutedForeground }]}>
+            <Text style={[styles.line, { color: colors.foreground }]}>
               {words.line}
             </Text>
           </>
         ) : (
-          <>
-            <Text style={[styles.title, { color: colors.foreground }]}>
-              My age on six planets
+          ages.map((line) => (
+            <Text
+              key={line}
+              style={[styles.said, { color: colors.foreground }]}
+            >
+              {line}
             </Text>
-            <View style={styles.grid}>
-              {WORLDS.map((w) => (
-                <View key={w.name} style={styles.cell}>
-                  <Text style={[styles.age, { color: colors.foreground }]}>
-                    {ageOn(w, birthday, now)}
-                  </Text>
-                  <Text
-                    style={[styles.world, { color: colors.mutedForeground }]}
-                  >
-                    {w.name}
-                  </Text>
-                </View>
-              ))}
-            </View>
-          </>
+          ))
         )}
         <View style={styles.foot}>
           <Text style={[styles.brand, { color: colors.foreground }]}>
@@ -125,7 +114,7 @@ const styles = StyleSheet.create({
     borderRadius: GALAXY / 2,
   },
   fade: { position: "absolute", left: 0, right: 0, top: 190, height: 150 },
-  fadeHigh: { position: "absolute", left: 0, right: 0, top: 140, height: 150 },
+  fadeHigh: { position: "absolute", left: 0, right: 0, top: 110, height: 140 },
   under: { position: "absolute", left: 0, right: 0, bottom: 0 },
   here: { position: "absolute", width: 0, height: 0 },
   halo: {
@@ -153,41 +142,43 @@ const styles = StyleSheet.create({
     width: 100,
     textAlign: "center",
     color: "#FFFFFF",
-    fontSize: 13,
-    lineHeight: 18,
-    fontFamily: "Inter_600SemiBold",
+    fontSize: 15,
+    lineHeight: 19,
+    fontFamily: "Newsreader_500Medium",
     textShadowColor: "rgba(0,0,0,0.9)",
     textShadowOffset: { width: 0, height: 0 },
     textShadowRadius: 7,
   },
   words: { position: "absolute", left: 28, right: 28, bottom: 24 },
   title: {
-    fontSize: 27,
-    lineHeight: 34,
-    letterSpacing: -0.6,
-    fontFamily: "Inter_600SemiBold",
+    fontSize: 34,
+    lineHeight: 38,
+    letterSpacing: -0.5,
+    fontFamily: "Newsreader_400Regular",
   },
   line: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontFamily: "Inter_400Regular",
-    marginTop: 8,
+    fontSize: 17,
+    lineHeight: 24,
+    fontFamily: "Newsreader_400Regular",
+    marginTop: 10,
+    opacity: 0.78,
   },
-  grid: { flexDirection: "row", flexWrap: "wrap", marginTop: 10, rowGap: 10 },
-  cell: { width: "33.33%" },
-  age: {
-    fontSize: 28,
-    lineHeight: 34,
-    letterSpacing: -0.6,
-    fontFamily: "Inter_600SemiBold",
+  said: {
+    fontSize: 26,
+    lineHeight: 31,
+    letterSpacing: -0.3,
+    fontFamily: "Newsreader_400Regular",
   },
-  world: { fontSize: 13, lineHeight: 18, fontFamily: "Inter_400Regular" },
   foot: {
     flexDirection: "row",
     alignItems: "baseline",
     justifyContent: "space-between",
     marginTop: 24,
   },
-  brand: { fontSize: 15, lineHeight: 20, fontFamily: "Inter_600SemiBold" },
-  credit: { fontSize: 7.5, lineHeight: 11, fontFamily: "Inter_400Regular" },
+  brand: { fontSize: 17, lineHeight: 22, fontFamily: "Newsreader_500Medium" },
+  credit: {
+    fontSize: 8.5,
+    lineHeight: 12,
+    fontFamily: "Newsreader_400Regular",
+  },
 });

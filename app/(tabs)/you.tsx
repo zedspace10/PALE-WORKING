@@ -261,8 +261,8 @@ const styles = StyleSheet.create({
   title: {
     position: "absolute",
     left: 28,
-    fontSize: 26,
-    fontFamily: "Inter_700Bold",
+    fontSize: 32,
+    fontFamily: "Newsreader_500Medium",
     letterSpacing: -0.4,
   },
   page: { paddingHorizontal: 28 },

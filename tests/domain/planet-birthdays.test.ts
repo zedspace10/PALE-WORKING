@@ -11,6 +11,7 @@ import {
 } from "@/constants/birthdayReminders";
 import {
   ageOn,
+  agesInWords,
   birthdayWords,
   calendarDay,
   comingBirthdays,
@@ -191,15 +192,25 @@ describe("Sharing it", () => {
 
   it("speaks as the person sharing, and is right for one and for many", () => {
     expect(shareWords({ id: "Venus", age: 52, day: 0 })).toEqual({
-      title: "Today I turned 52 on Venus",
-      line: "A year on Venus is 225 Earth days.",
+      title: "Today I turned 52 on Venus.",
+      line: "A year there is 225 Earth days.",
     });
     expect(shareWords({ id: "Earth", age: 1, day: 0 }).line).toBe(
       "That is 1 lap of the Sun, on Earth.",
     );
     expect(shareWords({ id: "billion", age: 1, day: 0 }).title).toBe(
-      "Today I am a billion seconds old",
+      "Today I am a billion seconds old.",
     );
+  });
+
+  it("says every age as one sentence, and leaves out planets with no birthday yet", () => {
+    expect(agesInWords(born, now).join(" ")).toBe(
+      "I am 31 on Earth, 130 on Mercury, 51 on Venus, 16 on Mars, 2 on Jupiter and 1 on Saturn.",
+    );
+    expect(agesInWords(new Date(2016, 0, 1), now).join(" ")).toMatch(
+      /^I am 10 on Earth, 45 on Mercury, 17 on Venus and 5 on Mars\.$/,
+    );
+    expect(agesInWords(now, now)).toEqual(["I am 0 on Earth."]);
   });
 
   it("never puts the date of birth on the picture, and credits NASA", () => {
