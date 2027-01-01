@@ -21,7 +21,7 @@ export function ShiftMore({ glide, disabled }: Props) {
     outputRange: [1, 0, 0],
   });
   const ways = [
-    { label: "Wander by yourself", to: "/wander" },
+    { label: "Explore the universe", to: "/universe" },
     { label: "Fall into a black hole", to: "/black-hole" },
   ] as const;
   return (

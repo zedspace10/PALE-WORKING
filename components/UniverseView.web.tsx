@@ -1,0 +1,53 @@
+import { useAssets } from "expo-asset";
+import React, { useEffect, useRef } from "react";
+
+interface Props {
+  paused: boolean;
+  top: number;
+  bottom: number;
+  onMessage: (message: string) => void;
+  onFailed: () => void;
+}
+
+/** The same universe in a browser, which is how it is checked without a phone. */
+export function UniverseView({ paused, top, bottom, onMessage }: Props) {
+  const [assets] = useAssets([require("@/assets/universe/universe.html")]);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const uri = assets?.[0]?.uri;
+
+  useEffect(() => {
+    const heard = (e: MessageEvent) => {
+      if (typeof e.data === "string" && e.data.startsWith("nouri:"))
+        onMessage(e.data.slice(6));
+    };
+    window.addEventListener("message", heard);
+    return () => window.removeEventListener("message", heard);
+  }, [onMessage]);
+
+  useEffect(() => {
+    const w = frame.current?.contentWindow as
+      (Window & { NOURI_PAUSED?: boolean }) | null;
+    if (w) w.NOURI_PAUSED = paused;
+  }, [paused]);
+
+  if (!uri) return null;
+  return (
+    <iframe
+      ref={frame}
+      src={uri}
+      title="Universe"
+      onLoad={() => {
+        const s = frame.current?.contentDocument?.documentElement.style;
+        s?.setProperty("--nouri-top", `${top}px`);
+        s?.setProperty("--nouri-bottom", `${bottom}px`);
+      }}
+      style={{
+        position: "absolute",
+        inset: 0,
+        width: "100%",
+        height: "100%",
+        border: 0,
+      }}
+    />
+  );
+}

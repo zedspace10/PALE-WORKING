@@ -38,7 +38,7 @@ export function photoCreditLine(key: ExploreArtworkKey): string | null {
  * from Solar System Scope, which ask for this credit.
  */
 export const ILLUSTRATION_NOTE =
-  "The Milky Way, on the You tab and in Shift, is an illustration by NASA/JPL-Caltech/R. Hurt (SSC/Caltech). Every other picture is an illustration made for NOURI. The planets, including those in Shift, use maps by Solar System Scope (solarsystemscope.com), CC BY 4.0.";
+  "The Milky Way, on the You tab and in Shift, is an illustration by NASA/JPL-Caltech/R. Hurt (SSC/Caltech). Every other picture is an illustration made for NOURI. The planets, including those in Shift, use maps by Solar System Scope (solarsystemscope.com), CC BY 4.0; in the 3D universe, Saturn's rings and Earth's clouds are adapted from theirs. Its stars come from the Yale Bright Star Catalogue and its nearby galaxies from the Local Volume Database (A. B. Pace, 2024).";
 
 /** The Milky Way on the You tab. Nobody can photograph our galaxy from outside, so it is drawn. */
 export const MILKY_WAY_CREDIT = "NASA/JPL-Caltech/R. Hurt (SSC/Caltech)";

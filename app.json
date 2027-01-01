@@ -3,7 +3,7 @@
     "name": "NOURI",
     "slug": "pale",
     "scheme": "pale",
-    "version": "1.7.0",
+    "version": "1.8.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "dark",
@@ -34,7 +34,10 @@
       "package": "com.stellara.pale",
       "versionCode": 2,
       "backgroundColor": "#000000",
-      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/images/icon.png"
@@ -80,7 +83,8 @@
           "recordAudioAndroid": false
         }
       ],
-      "expo-background-task"
+      "expo-background-task",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true

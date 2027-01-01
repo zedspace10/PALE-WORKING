@@ -190,6 +190,15 @@ function RootLayoutNav({
           }}
         />
         <Stack.Screen
+          name="universe"
+          options={{
+            headerShown: false,
+            presentation: "fullScreenModal",
+            animation: "fade",
+            gestureEnabled: false,
+          }}
+        />
+        <Stack.Screen
           name="wander"
           options={{
             headerShown: false,

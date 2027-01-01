@@ -47,3 +47,7 @@ them together. The Shift music is made by `scripts/audio/shift_piano.py` and is 
 
 Scientific copy cites a source and says where it is uncertain. Reflection is kept apart from fact.
 No content about the death of stars, and no copyrighted quotes.
+
+## The 3D universe
+
+`assets/universe/universe.html` is the website's universe packed into one file, so it works with no internet. It is made in the Stellara repository, in `cosmoscope`, with `pnpm build:app`, and then copied here from `dist/app`. Change it there, not here.
