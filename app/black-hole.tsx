@@ -122,7 +122,7 @@ export default function BlackHoleScreen() {
     }).start();
   }, [ended, endOpacity, still]);
 
-  const leave = () => goBackOr(router, "/(tabs)/shift");
+  const leave = () => goBackOr(router, "/(tabs)/universe");
 
   const again = () => {
     setEnded(false);

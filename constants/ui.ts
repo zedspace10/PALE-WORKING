@@ -60,3 +60,8 @@ export const calmSurface = {
   borderWidth: 1,
   overflow: "hidden",
 } satisfies ViewStyle;
+
+/** The tab bar: compact, and on phones with a home bar tall enough to keep the names clear of it. */
+export function tabBarHeight(bottomInset: number): number {
+  return bottomInset > 0 ? 76 : 58;
+}

@@ -26,6 +26,8 @@ function contrast(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+import { tabBarHeight } from "@/constants/ui";
+
 describe("magical-space visual system", () => {
   it("uses cyan-blue illumination with violet as a secondary accent", () => {
     expect(colors.dark.primary).toBe("#8DEBFF");
@@ -63,19 +65,16 @@ describe("magical-space visual system", () => {
     expect(surfaces).toContain("minHeight: calmSpace.touchTarget");
   });
 
-  it("fills the compact navigation without inset gaps", () => {
+  it("keeps the navigation compact, with the names clear of the home bar", () => {
     const tabs = read("app/(tabs)/_layout.tsx");
-    const shift = read("app/(tabs)/shift.tsx");
 
-    expect(tabs).not.toContain("useSafeAreaInsets");
-    expect(tabs).toContain("height: 58");
-    expect(tabs).toContain("paddingBottom: 0");
+    expect(tabs).toContain("height: tabBarHeight(insets.bottom)");
     expect(tabs).toContain("paddingTop: 0");
     expect(tabs).toContain("borderRadius: 0");
     expect(tabs).toContain("marginHorizontal: 0");
     expect(tabs).toContain("lineHeight: 15");
-    expect(shift).toContain("visibleTabBarStyle");
-    expect(shift).toContain("height: 58");
-    expect(shift).toContain("paddingBottom: 0");
+    // No more than it needs: a phone with no home bar gets no gap at all.
+    expect(tabBarHeight(0)).toBe(58);
+    expect(tabBarHeight(34) - 58).toBeLessThan(22);
   });
 });

@@ -23,8 +23,8 @@ import { useColors } from "@/hooks/useColors";
 import { useGoBack } from "@/hooks/useGoBack";
 import { useSkyContext } from "@/hooks/useSkyContext";
 
-/** Tonight, in one place: one thing to know about, then what is up. It never asks for a location. */
-export default function TonightScreen() {
+/** The Observatory: one story a day, then what is up tonight. It never asks for a location. */
+export default function ObservatoryScreen() {
   const colors = useColors();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -50,12 +50,12 @@ export default function TonightScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.content,
-          { paddingTop: top + 68, paddingBottom: bottom + 40 },
+          { paddingTop: top + 82, paddingBottom: bottom + 40 },
         ]}
         showsVerticalScrollIndicator={false}
       >
         <Text style={[styles.label, { color: colors.mutedForeground }]}>
-          Tonight&apos;s story
+          Today&apos;s story
         </Text>
         <Text
           accessibilityRole="header"
@@ -82,7 +82,7 @@ export default function TonightScreen() {
           accessibilityRole="header"
           style={[styles.heading, { color: colors.foreground }]}
         >
-          In the sky
+          In the sky tonight
         </Text>
         {event ? (
           <View style={[styles.row, { borderColor: colors.border }]}>
@@ -135,6 +135,20 @@ export default function TonightScreen() {
         </TouchableOpacity>
       </ScrollView>
 
+      <View
+        pointerEvents="none"
+        style={[
+          styles.bar,
+          { height: top + 62, backgroundColor: colors.background },
+        ]}
+      >
+        <Text
+          accessibilityRole="header"
+          style={[styles.barTitle, { color: colors.foreground }]}
+        >
+          The Observatory
+        </Text>
+      </View>
       <TouchableOpacity
         onPress={goBack}
         accessibilityRole="button"
@@ -155,6 +169,16 @@ const styles = StyleSheet.create({
     maxWidth: 560,
     paddingHorizontal: 28,
   },
+  bar: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    alignItems: "center",
+    justifyContent: "flex-end",
+    paddingBottom: 14,
+  },
+  barTitle: { fontSize: 18, lineHeight: 25, fontFamily: "Jost_600SemiBold" },
   back: {
     position: "absolute",
     left: 16,

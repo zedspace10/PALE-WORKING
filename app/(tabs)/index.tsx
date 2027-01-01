@@ -64,9 +64,9 @@ export default function HomeScreen() {
           <EclipseCard where={where} now={now} />
 
           <CalmPressable
-            onPress={() => router.push("/tonight")}
+            onPress={() => router.push("/observatory")}
             accessibilityRole="button"
-            accessibilityHint="Opens tonight's story and what is in the sky"
+            accessibilityHint="Opens today's story and what is in the sky tonight"
             style={[
               styles.card,
               { backgroundColor: colors.card, borderColor: colors.border },
@@ -75,15 +75,13 @@ export default function HomeScreen() {
             <CardArtwork name="tonightsSky" />
             <View style={styles.copy}>
               <Text style={[styles.label, { color: colors.mutedForeground }]}>
-                Tonight
+                The Observatory
               </Text>
               <Text style={[styles.title, { color: colors.foreground }]}>
                 {up ?? story.location}
               </Text>
               <Text style={[styles.line, { color: colors.mutedForeground }]}>
-                {up
-                  ? `Tonight's story: ${story.location}`
-                  : story.locationDetail}
+                {up ? `Today's story: ${story.location}` : story.locationDetail}
               </Text>
             </View>
           </CalmPressable>

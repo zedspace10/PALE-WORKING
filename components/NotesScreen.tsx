@@ -198,7 +198,7 @@ export function NotesScreen() {
 
   // Ride along with a note in the 3D universe. It is handed over inside the phone.
   const follow = (note: Note) =>
-    router.push({ pathname: "/universe", params: { note: note.id } });
+    router.push({ pathname: "/follow", params: { note: note.id } });
 
   const tooLong = line.trim().length > MAX_NOTE_LINE;
   const keep = () => {

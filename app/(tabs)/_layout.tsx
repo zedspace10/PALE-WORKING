@@ -4,6 +4,8 @@ import React from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { tabBarHeight } from "@/constants/ui";
 import { useColors } from "@/hooks/useColors";
 
 // Cosmic tab icons
@@ -103,6 +105,7 @@ function NoteIcon({ color }: { color: string }) {
 
 export default function TabLayout() {
   const colors = useColors();
+  const insets = useSafeAreaInsets();
   const isIOS = Platform.OS === "ios";
 
   return (
@@ -125,8 +128,8 @@ export default function TabLayout() {
           borderTopWidth: 1,
           borderTopColor: colors.luminousBorder + "88",
           elevation: 0,
-          height: 58,
-          paddingBottom: 0,
+          height: tabBarHeight(insets.bottom),
+          paddingBottom: tabBarHeight(insets.bottom) - 58,
           paddingTop: 0,
         },
         tabBarItemStyle: {
@@ -159,7 +162,7 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="shift"
+        name="universe"
         options={{
           title: "Universe",
           tabBarIcon: ({ color }) => <ExpandCircleIcon color={color} />,

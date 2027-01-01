@@ -22,10 +22,8 @@ describe("Home hero scene contracts", () => {
   it("gives each home card its own rendered picture, faded behind the text", () => {
     const home = read("app/(tabs)/index.tsx");
     const artwork = read("components/CardArtwork.tsx");
-    const shift = read("app/(tabs)/shift.tsx");
 
     expect(home).toContain('<CardArtwork name="tonightsSky"');
-    expect(shift).toContain("<ShiftEarthButton");
     for (const file of ["tonights-sky"]) {
       expect(artwork).toContain(`assets/images/home/${file}.jpg`);
       expect(fs.existsSync(`assets/images/home/${file}.jpg`)).toBe(true);
@@ -58,38 +56,21 @@ describe("Home hero scene contracts", () => {
     expect(hero).toContain("!reduceMotion ?");
   });
 
-  it("zooms out through nested pictures in Shift, then flies home", () => {
-    const shift = read("app/(tabs)/shift.tsx");
+  it("zooms out through nested pictures on the journey, then flies home", () => {
+    const shift = read("app/journey.tsx");
     const scene = read("components/ShiftZoomScene.tsx");
     expect(shift).toContain("useHomeHeroMotionActive(reduceMotion)");
-    expect(shift).toContain("active={ambientMotionActive}");
     expect(shift).toContain("<ShiftZoomScene");
-    // Earth itself is the way in, the same rendered Earth the journey starts from.
-    expect(shift).toContain("<ShiftEarthButton");
-    expect(read("components/ShiftEarthButton.tsx")).toContain(
-      'testID="shift-entry-earth"',
-    );
-    expect(read("components/ShiftEarthButton.tsx")).toContain("<EarthGlobe");
-    // Tapping Earth glides it to where the journey starts, then the journey fades in around it.
-    expect(read("components/ShiftEarthButton.tsx")).toContain(
-      "measureInWindow",
-    );
-    expect(shift).toContain("onPress={tapEarth}");
-    expect(shift).toContain("duration: GLIDE_MS");
-    expect(shift).toContain("!journeyActive || entering");
-    expect(shift).toContain(
-      "(sceneSize * EARTH_SPHERE_FRACTION) / SHIFT_ENTRY_DIAMETER",
-    );
-    // The stars behind hold still while the journey covers them, and its pictures are always ready.
-    expect(shift).toContain("paused={journeyActive && !entering && !leaving}");
-    expect(shift).toContain("opacity: journeyActive ? screenFade : 0");
+    // It is opened from You, and begins as it opens.
+    expect(read("app/(tabs)/you.tsx")).toContain("<JourneyCard />");
+    expect(read("components/JourneyCard.tsx")).toContain("<EarthGlobe");
+    expect(shift).toContain("duration: ENTRY_FADE_MS");
     // Pictures, not thousands of drawn shapes, which made the journey lag.
     expect(scene).not.toContain("react-native-svg");
     // Each stage pulls the camera back to the next picture; the last stays on everything.
     expect(shift).toContain("Math.min(idx, SHIFT_MAX_ZOOM)");
     // The return flies back to Earth before the welcome.
     expect(shift).toContain("duration: ZOOM_HOME_MS");
-    expect(shift).toContain("accessibilityViewIsModal={journeyActive}");
     expect(shift).toContain("const stageRunId = useRef(0)");
     expect(shift).toContain("runId !== stageRunId.current");
     expect(shift).toContain(

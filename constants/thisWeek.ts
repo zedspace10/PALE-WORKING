@@ -1,7 +1,7 @@
 /**
  * This week's picture from Hubble, Webb or another telescope, chosen and written up on stellaraspace.com and shown
- * at the top of Explore. The app downloads it from the site about once a day and keeps the last
- * copy, so it still shows offline. Nothing about the person is sent.
+ * on Home. The app looks for a new one when it is opened, every few hours at most, and keeps the
+ * last copy, so it still shows offline. Nothing about the person is sent.
  */
 
 export const THIS_WEEK_URL = "https://stellaraspace.com/this-week.json";

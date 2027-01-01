@@ -23,7 +23,7 @@ describe("four tabs, each with one question to answer", () => {
       "_layout.tsx",
       "index.tsx",
       "notes.tsx",
-      "shift.tsx",
+      "universe.tsx",
       "you.tsx",
     ]);
   });
@@ -44,12 +44,20 @@ describe("four tabs, each with one question to answer", () => {
   });
 });
 
-describe("Tonight, in one place", () => {
+describe("the cards on Home", () => {
+  it("gives the weekly picture a frame, so it reaches every edge on a phone", () => {
+    expect(read("components/PictureOfTheWeek.tsx")).toMatch(
+      /<View style=\{StyleSheet\.absoluteFill\}>\s*<Image/,
+    );
+  });
+});
+
+describe("The Observatory", () => {
   it("leads with what is out, as a heading", () => {
     expect(eveningTitle(null, new Date("2027-01-04T12:00:00"))).toBeNull();
     const title = eveningTitle(LONDON, NIGHT);
     expect(title).toBeTruthy();
-    expect(title).not.toMatch(/tonight|\.$/);
+    expect(title).not.toMatch(/\.$/);
   });
 
   it("says where the planets are, the ones up now first", () => {
@@ -64,7 +72,7 @@ describe("Tonight, in one place", () => {
   });
 
   it("never asks for a location by itself", () => {
-    expect(read("app/tonight.tsx")).not.toMatch(
+    expect(read("app/observatory.tsx")).not.toMatch(
       /expo-location|requestForeground/,
     );
   });
@@ -74,7 +82,7 @@ describe("following a note inside the app", () => {
   it("opens the universe rather than the website", () => {
     const notes = read("components/NotesScreen.tsx");
     expect(notes).not.toContain("noteLink");
-    expect(notes).toContain('pathname: "/universe"');
+    expect(notes).toContain('pathname: "/follow"');
   });
 
   it("hands over whatever was written without it being able to break out", () => {

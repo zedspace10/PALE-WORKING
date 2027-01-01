@@ -12,6 +12,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MagicalAction } from "@/components/MagicalSurface";
+import { JourneyCard } from "@/components/JourneyCard";
 import { NextBirthday } from "@/components/NextBirthday";
 import { PlanetAges } from "@/components/PlanetAges";
 import { PictureCredits } from "@/components/PictureCredits";
@@ -124,6 +125,7 @@ export default function YouScreen() {
 
         <View style={styles.page}>
           <SinceYouOpened stop={stop} lat={where?.lat ?? null} lap={lap} />
+          <JourneyCard />
 
           {birthday && lap && metrics ? (
             <>

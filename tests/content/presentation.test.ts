@@ -15,7 +15,7 @@ describe("honest scientific presentation", () => {
   });
 
   it("labels Shift's animated scale without a source disclosure panel", () => {
-    const shift = read("app/(tabs)/shift.tsx");
+    const shift = read("app/journey.tsx");
     expect(shift).toContain("IllustrationDisclosure");
     expect(shift).not.toContain("SourceDisclosure");
     expect(shift).toMatch(/not one physical scale/i);
@@ -24,7 +24,7 @@ describe("honest scientific presentation", () => {
   it("contains none of the remaining audited categorical UI claims", () => {
     const content = [
       read("app/(tabs)/index.tsx"),
-      read("app/(tabs)/shift.tsx"),
+      read("app/journey.tsx"),
       read("app/tonight-sky.tsx"),
       read("constants/cosmicData.ts"),
       read("constants/observatory.ts"),

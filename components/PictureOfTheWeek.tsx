@@ -29,13 +29,16 @@ export function PictureOfTheWeek({
     >
       {pin.image && !imageFailed ? (
         <>
-          <Image
-            source={{ uri: pin.image.src }}
-            style={styles.image}
-            resizeMode="cover"
-            onError={() => setImageFailed(true)}
-            accessible={false}
-          />
+          {/* The frame ignores the card's padding. An image sized straight from the card does not. */}
+          <View style={StyleSheet.absoluteFill}>
+            <Image
+              source={{ uri: pin.image.src }}
+              style={styles.image}
+              resizeMode="cover"
+              onError={() => setImageFailed(true)}
+              accessible={false}
+            />
+          </View>
           <LinearGradient
             colors={["rgba(5,7,12,0.9)", "rgba(5,7,12,0.55)", "rgba(5,7,12,0)"]}
             start={{ x: 0, y: 0.5 }}
@@ -67,7 +70,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     overflow: "hidden",
   },
-  image: { ...StyleSheet.absoluteFillObject, width: "100%", height: "100%" },
+  image: { width: "100%", height: "100%" },
   copy: { maxWidth: "74%", gap: 3 },
   label: { fontSize: 14, lineHeight: 19, fontFamily: "Jost_500Medium" },
   title: { fontSize: 20, lineHeight: 26, fontFamily: "Jost_600SemiBold" },

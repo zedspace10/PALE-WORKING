@@ -29,7 +29,7 @@ describe("The end of the Shift", () => {
 
   it("shows all three lines on the last screen", () => {
     const shift = readFileSync(
-      resolve(__dirname, "../../app/(tabs)/shift.tsx"),
+      resolve(__dirname, "../../app/journey.tsx"),
       "utf8",
     );
     expect(shift).toContain("{WELCOME_TITLE}");

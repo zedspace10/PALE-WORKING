@@ -10,7 +10,7 @@ describe("Back arrows", () => {
     for (const screen of [
       "app/this-week.tsx",
       "app/tonight-sky.tsx",
-      "app/tonight.tsx",
+      "app/observatory.tsx",
       "app/reminders.tsx",
     ]) {
       const source = read(screen);

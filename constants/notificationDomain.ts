@@ -45,7 +45,7 @@ export function buildObservatorySchedule(
     const entry = getEntryForDate(day);
     candidates.push({
       at: crossing.at,
-      title: `Tonight: ${entry.location}`,
+      title: `The Observatory: ${entry.location}`,
       body: `NOURI estimates astronomical darkness is beginning. ${entry.locationDetail}`,
     });
   }

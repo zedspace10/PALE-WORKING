@@ -39,7 +39,7 @@ describe("Shift music", () => {
     expect(hook).toContain("playsInSilentMode: false");
     expect(hook).toContain('interruptionMode: "mixWithOthers"');
     expect(hook).toContain("@pale_shift_sound");
-    const shift = read("app/(tabs)/shift.tsx");
+    const shift = read("app/journey.tsx");
     expect(shift).toContain("useShiftMusic");
     expect(shift).toContain("music.jumpTo(stageRef.current + 1)");
     expect(shift).toMatch(/Turn the music (off|on)/);

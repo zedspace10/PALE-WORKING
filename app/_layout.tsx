@@ -56,7 +56,9 @@ function RootLayoutNav({
       const url = response.notification.request.content.data?.url;
       if (handledResponse.current === id) return;
       if (url === "/this-week") router.push("/this-week");
-      else if (url === "/tonight") router.push("/tonight");
+      // Reminders set by 1.9.0 still say "/tonight".
+      else if (url === "/observatory" || url === "/tonight")
+        router.push("/observatory");
       else if (url === "/you") router.push("/(tabs)/you");
       else if (url === "/notes") {
         const data = response.notification.request.content.data;
@@ -158,15 +160,7 @@ function RootLayoutNav({
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
-          name="shift"
-          options={{
-            headerShown: false,
-            presentation: "fullScreenModal",
-            animation: "fade",
-          }}
-        />
-        <Stack.Screen
-          name="tonight"
+          name="observatory"
           options={{
             headerShown: false,
             animation: "slide_from_right",
@@ -187,7 +181,16 @@ function RootLayoutNav({
           }}
         />
         <Stack.Screen
-          name="universe"
+          name="journey"
+          options={{
+            headerShown: false,
+            presentation: "fullScreenModal",
+            animation: "fade",
+            gestureEnabled: false,
+          }}
+        />
+        <Stack.Screen
+          name="follow"
           options={{
             headerShown: false,
             presentation: "fullScreenModal",

@@ -17,7 +17,6 @@ const CHANNEL_ID = "observatory";
 const DAYS_AHEAD = 30;
 /** Every Observatory reminder is named for its evening, so scheduling one again replaces it. */
 export const OBSERVATORY_ID_PREFIX = "pale-observatory-";
-// What the title began with before 1.9.0, to find reminders an earlier version left behind.
 const OBSERVATORY_TITLE_PREFIX = "The Observatory:";
 
 export function observatoryIdFor(at: Date): string {
@@ -148,7 +147,7 @@ async function rebuildObservatory(now: Date): Promise<number> {
 
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
-      name: "Tonight's story",
+      name: "The Observatory",
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }
@@ -166,7 +165,7 @@ async function rebuildObservatory(now: Date): Promise<number> {
         content: {
           title: candidate.title,
           body: candidate.body,
-          data: { url: "/tonight" },
+          data: { url: "/observatory" },
         },
         trigger: {
           type: Notifications.SchedulableTriggerInputTypes.DATE,

@@ -33,9 +33,9 @@ export function NightlyReminderToggle() {
       const raw = await AsyncStorage.getItem(LOCATION_CACHE_KEY);
       return parseCachedLocation(raw, Date.now()).ok
         ? null
-        : "Open Tonight on Home and tap See where to look once, so NOURI knows when it gets dark where you are.";
+        : "Open The Observatory on Home and tap See where to look once, so NOURI knows when it gets dark where you are.";
     } catch {
-      return "NOURI could not read your saved location. Open Tonight on Home, tap See where to look, and try again.";
+      return "NOURI could not read your saved location. Open The Observatory on Home, tap See where to look, and try again.";
     }
   }
 
@@ -67,10 +67,10 @@ export function NightlyReminderToggle() {
       <View style={styles.row}>
         <View style={styles.labels}>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            Tonight&apos;s story
+            The Observatory
           </Text>
           <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-            A new one each evening, as it gets properly dark
+            A new story each evening, as it gets properly dark
           </Text>
         </View>
         <Switch

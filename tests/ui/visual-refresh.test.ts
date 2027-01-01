@@ -58,8 +58,8 @@ describe("refreshed screen contracts", () => {
 
     for (const screen of [
       "app/(tabs)/index.tsx",
-      "app/(tabs)/shift.tsx",
-      "app/tonight.tsx",
+      "app/journey.tsx",
+      "app/observatory.tsx",
       "app/tonight-sky.tsx",
     ]) {
       expect(read(screen)).not.toContain("SourceDisclosure");

@@ -1005,7 +1005,7 @@ function LocationStateScreen({
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <StarField count={60} containerOpacity={0.3} />
       <TouchableOpacity
-        onPress={() => goBackOr(router, "/tonight")}
+        onPress={() => goBackOr(router, "/observatory")}
         accessibilityRole="button"
         accessibilityLabel="Back"
         style={{
@@ -1138,7 +1138,7 @@ function DaylightScreen({
     <View style={[styles.fullCenter, { backgroundColor: colors.background }]}>
       <StarField count={60} containerOpacity={0.15} />
       <TouchableOpacity
-        onPress={() => goBackOr(router, "/tonight")}
+        onPress={() => goBackOr(router, "/observatory")}
         accessibilityRole="button"
         accessibilityLabel="Back"
         style={{
@@ -1386,7 +1386,7 @@ export default function TonightSkyScreen() {
       <View style={[styles.fullCenter, { backgroundColor: colors.background }]}>
         <StarField count={80} containerOpacity={0.4} />
         <TouchableOpacity
-          onPress={() => goBackOr(router, "/tonight")}
+          onPress={() => goBackOr(router, "/observatory")}
           accessibilityRole="button"
           accessibilityLabel="Back"
           style={{
@@ -1436,7 +1436,7 @@ export default function TonightSkyScreen() {
 
       {/* Back button always visible, outside fade animation */}
       <TouchableOpacity
-        onPress={() => goBackOr(router, "/tonight")}
+        onPress={() => goBackOr(router, "/observatory")}
         accessibilityRole="button"
         accessibilityLabel="Back"
         style={{
