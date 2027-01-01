@@ -572,7 +572,7 @@ export default function ShiftScreen() {
           <TouchableOpacity
             onPress={() => endJourney()}
             accessibilityRole="button"
-            accessibilityLabel="Exit the Shift"
+            accessibilityLabel="Leave the journey"
             style={{
               position: "absolute",
               top: topPad + 12,
@@ -700,7 +700,7 @@ export default function ShiftScreen() {
                 onPress={() => endJourney()}
                 style={styles.returnBtn}
                 accessibilityRole="button"
-                accessibilityLabel="Return to Shift"
+                accessibilityLabel="Return to Earth"
               >
                 <Text style={styles.returnText}>Return</Text>
               </CalmPressable>

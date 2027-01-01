@@ -34,7 +34,6 @@ import {
   ScientificItem,
   ScientificSourceId,
 } from "@/constants/scientificContent";
-import { EXPLORE_ARTWORK } from "@/constants/exploreArtworkAssets";
 import { compassWords } from "@/constants/notes";
 import { getMoonPhase } from "@/constants/starCatalog";
 import { useColors } from "@/hooks/useColors";
@@ -666,7 +665,7 @@ function litPath(phase: number, r: number): string {
 
 // The Moon in NASA's photograph: its width as a share of the picture's width, and the shape of the
 // picture. The Moon is in the middle.
-const MOON_PHOTO = EXPLORE_ARTWORK.moon;
+const MOON_PHOTO = require("@/assets/images/moon.jpg");
 const MOON_SHARE = 790 / 1536;
 const MOON_PHOTO_RATIO = 864 / 1536;
 
@@ -1006,7 +1005,7 @@ function LocationStateScreen({
     <View style={[styles.container, { backgroundColor: colors.background }]}>
       <StarField count={60} containerOpacity={0.3} />
       <TouchableOpacity
-        onPress={() => goBackOr(router, "/(tabs)")}
+        onPress={() => goBackOr(router, "/tonight")}
         accessibilityRole="button"
         accessibilityLabel="Back"
         style={{
@@ -1139,7 +1138,7 @@ function DaylightScreen({
     <View style={[styles.fullCenter, { backgroundColor: colors.background }]}>
       <StarField count={60} containerOpacity={0.15} />
       <TouchableOpacity
-        onPress={() => goBackOr(router, "/(tabs)")}
+        onPress={() => goBackOr(router, "/tonight")}
         accessibilityRole="button"
         accessibilityLabel="Back"
         style={{
@@ -1387,7 +1386,7 @@ export default function TonightSkyScreen() {
       <View style={[styles.fullCenter, { backgroundColor: colors.background }]}>
         <StarField count={80} containerOpacity={0.4} />
         <TouchableOpacity
-          onPress={() => goBackOr(router, "/(tabs)")}
+          onPress={() => goBackOr(router, "/tonight")}
           accessibilityRole="button"
           accessibilityLabel="Back"
           style={{
@@ -1437,7 +1436,7 @@ export default function TonightSkyScreen() {
 
       {/* Back button always visible, outside fade animation */}
       <TouchableOpacity
-        onPress={() => goBackOr(router, "/(tabs)")}
+        onPress={() => goBackOr(router, "/tonight")}
         accessibilityRole="button"
         accessibilityLabel="Back"
         style={{

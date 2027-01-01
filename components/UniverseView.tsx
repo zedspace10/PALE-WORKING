@@ -3,7 +3,14 @@ import React, { useEffect, useRef } from "react";
 import { StyleSheet } from "react-native";
 import { WebView } from "react-native-webview";
 
+import { universeStart } from "@/constants/universeStart";
+import type { Note } from "@/constants/notes";
+
 interface Props {
+  /** Notes that have been sent. They are only handed to the view on this phone. */
+  notes: Note[];
+  /** The one to ride along with, if any. */
+  follow: string | null;
   /** Resting while another screen is in front of it, so it does not use the battery. */
   paused: boolean;
   top: number;
@@ -17,6 +24,8 @@ interface Props {
  * Stellara repository). It opens nothing on the internet, and is not allowed to.
  */
 export function UniverseView({
+  notes,
+  follow,
   paused,
   top,
   bottom,
@@ -38,7 +47,7 @@ export function UniverseView({
   }, [paused]);
 
   if (!uri) return null;
-  const setUp = `(function(){function go(){var s=document.documentElement&&document.documentElement.style;if(!s){setTimeout(go,10);return;}s.setProperty('--nouri-top','${top}px');s.setProperty('--nouri-bottom','${bottom}px');}go();})();true;`;
+  const setUp = `window.NOURI_START=${universeStart(notes, follow)};(function(){function go(){var s=document.documentElement&&document.documentElement.style;if(!s){setTimeout(go,10);return;}s.setProperty('--nouri-top','${top}px');s.setProperty('--nouri-bottom','${bottom}px');}go();})();true;`;
   return (
     <WebView
       ref={view}

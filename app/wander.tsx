@@ -340,7 +340,7 @@ export default function WanderScreen() {
       <TouchableOpacity
         onPress={() => goBackOr(router, "/(tabs)/shift")}
         accessibilityRole="button"
-        accessibilityLabel="Back to Shift"
+        accessibilityLabel="Back"
         style={[styles.back, { top: topPad + 8 }]}
       >
         <Feather name="arrow-left" size={22} color={colors.primary} />

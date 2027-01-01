@@ -1,5 +1,6 @@
 import { Feather } from "@expo/vector-icons";
-import { useFocusEffect, useRouter } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -13,13 +14,17 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StarField } from "@/components/StarField";
 import { UniverseView } from "@/components/UniverseView";
 import { useColors } from "@/hooks/useColors";
+import { NOTES_STORAGE_KEY, parseNotes, type Note } from "@/constants/notes";
 import { goBackOr } from "@/hooks/useGoBack";
 import { useShiftMusic } from "@/hooks/useShiftMusic";
 
 /** If the universe has not appeared by now it is not going to. */
 const GIVE_UP_MS = 15000;
 
-/** The whole universe in 3D, to fly around by hand. */
+/**
+ * The whole universe in 3D, to fly around by hand, with your latest note on its way through it.
+ * Opened with a note, it rides along with that one instead.
+ */
 export default function UniverseScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -28,6 +33,13 @@ export default function UniverseScreen() {
   const { start: startMusic, stop: stopMusic } = music;
   const top = Platform.OS === "web" ? 40 : insets.top;
   const bottom = Platform.OS === "web" ? 10 : insets.bottom;
+  const { note: follow } = useLocalSearchParams<{ note?: string }>();
+  const [notes, setNotes] = useState<Note[] | null>(null);
+  useEffect(() => {
+    AsyncStorage.getItem(NOTES_STORAGE_KEY)
+      .then((raw) => setNotes(parseNotes(raw)))
+      .catch(() => setNotes([]));
+  }, []);
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
   const cover = useRef(new Animated.Value(1)).current;
@@ -44,7 +56,11 @@ export default function UniverseScreen() {
   );
 
   // A phone that cannot show it in 3D gets the same journey as pictures.
-  const showPictures = useCallback(() => router.replace("/wander"), [router]);
+  // There are no pictures of a note, so that goes back to Notes, where its distance is.
+  const giveUp = useCallback(() => {
+    if (follow) goBackOr(router, "/(tabs)/notes");
+    else router.replace("/wander");
+  }, [follow, router]);
 
   useEffect(() => {
     if (ready) {
@@ -56,28 +72,37 @@ export default function UniverseScreen() {
       }).start();
       return;
     }
-    const id = setTimeout(showPictures, GIVE_UP_MS);
+    const id = setTimeout(giveUp, GIVE_UP_MS);
     return () => clearTimeout(id);
-  }, [cover, ready, showPictures]);
+  }, [cover, ready, giveUp]);
 
   const heard = useCallback(
     (message: string) => {
       if (message === "ready") setReady(true);
-      if (message === "no-3d") showPictures();
+      if (message === "no-3d") giveUp();
       if (message === "fall-in") router.push("/black-hole");
+      if (message.startsWith("follow:"))
+        router.push({
+          pathname: "/universe",
+          params: { note: message.slice(7) },
+        });
     },
-    [router, showPictures],
+    [router, giveUp],
   );
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <UniverseView
-        paused={paused}
-        top={top}
-        bottom={bottom}
-        onMessage={heard}
-        onFailed={showPictures}
-      />
+      {notes ? (
+        <UniverseView
+          notes={notes}
+          follow={follow ?? null}
+          paused={paused}
+          top={top}
+          bottom={bottom}
+          onMessage={heard}
+          onFailed={giveUp}
+        />
+      ) : null}
       <Animated.View
         pointerEvents="none"
         style={[
@@ -88,9 +113,11 @@ export default function UniverseScreen() {
         <StarField count={60} containerOpacity={0.55} paused={ready} />
       </Animated.View>
       <TouchableOpacity
-        onPress={() => goBackOr(router, "/(tabs)/shift")}
+        onPress={() =>
+          goBackOr(router, follow ? "/(tabs)/notes" : "/(tabs)/shift")
+        }
         accessibilityRole="button"
-        accessibilityLabel="Back to Shift"
+        accessibilityLabel="Back"
         style={[styles.corner, { top: top + 8, left: 16 }]}
       >
         <Feather name="arrow-left" size={22} color={colors.primary} />

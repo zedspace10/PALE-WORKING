@@ -2,16 +2,15 @@ import { LinearGradient } from "expo-linear-gradient";
 import React from "react";
 import { Image, StyleSheet, View } from "react-native";
 
-type CardArtworkName = "observatory" | "tonightsSky";
+type CardArtworkName = "tonightsSky";
 
 interface CardArtworkProps {
   name: CardArtworkName;
   treatment?: "left" | "center";
 }
 
-/** Rendered for NOURI: a night sky over hills, and an observatory under the Milky Way. */
+/** Rendered for NOURI: a night sky over hills. */
 const CARD_ARTWORK = {
-  observatory: require("@/assets/images/home/observatory.jpg"),
   tonightsSky: require("@/assets/images/home/tonights-sky.jpg"),
 } as const;
 

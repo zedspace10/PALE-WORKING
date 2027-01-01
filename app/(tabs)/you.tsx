@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 import {
   Platform,
@@ -12,15 +13,15 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MagicalAction } from "@/components/MagicalSurface";
 import { NextBirthday } from "@/components/NextBirthday";
-import { NotesOnTheirWay } from "@/components/NotesOnTheirWay";
+import { PlanetAges } from "@/components/PlanetAges";
 import { PictureCredits } from "@/components/PictureCredits";
 import { ShareYourNumbers } from "@/components/ShareYourNumbers";
 import { SinceYouOpened } from "@/components/SinceYouOpened";
 import { StarField } from "@/components/StarField";
 import { TravelBack } from "@/components/TravelBack";
 import { YouAreHere } from "@/components/YouAreHere";
+import { YouRow } from "@/components/YouRow";
 import { refreshBirthdayReminders } from "@/constants/birthdayReminders";
-import { lifeOnCalendar } from "@/constants/cosmicCalendar";
 import {
   getPersonalTravelMetrics,
   parseBirthdayInput,
@@ -33,7 +34,7 @@ import {
 } from "@/constants/youFacts";
 import { useBirthday } from "@/hooks/useBirthday";
 import { useColors } from "@/hooks/useColors";
-import { useExploreContext } from "@/hooks/useExploreContext";
+import { useSkyContext } from "@/hooks/useSkyContext";
 import { useResetScrollOnFocus } from "@/hooks/useResetScrollOnFocus";
 
 // Adds the slashes as someone types a date, so "14061995" becomes "14/06/1995".
@@ -46,6 +47,7 @@ function formatBirthdayTyping(text: string): string {
 
 export default function YouScreen() {
   const colors = useColors();
+  const router = useRouter();
   const insets = useSafeAreaInsets();
   const {
     birthday,
@@ -57,9 +59,10 @@ export default function YouScreen() {
   const [dateInput, setDateInput] = useState("");
   const [error, setError] = useState("");
   const [travelling, setTravelling] = useState(false);
+  const [agesOpen, setAgesOpen] = useState(false);
   const [stop, setStop] = useState<YouStop>(0);
   // Only a location they have already shared for Tonight's Sky. This page never asks for one.
-  const { where } = useExploreContext();
+  const { where } = useSkyContext();
   const scrollRef = useRef<ScrollView>(null);
   useResetScrollOnFocus(scrollRef);
 
@@ -126,40 +129,20 @@ export default function YouScreen() {
             <>
               <NextBirthday birthday={birthday} now={now} />
 
-              <NotesOnTheirWay />
-
-              <View style={[styles.moment, { borderColor: colors.border }]}>
-                <Text
-                  style={[
-                    styles.momentLabel,
-                    { color: colors.mutedForeground },
-                  ]}
-                >
-                  Your moment in time
-                </Text>
-                <Text style={[styles.body, { color: colors.foreground }]}>
-                  If the universe&apos;s whole history were squeezed into one
-                  year, you were born{" "}
-                  <Text style={[styles.strong, { color: colors.primary }]}>
-                    {lifeOnCalendar(birthday, now)}
-                  </Text>{" "}
-                  before midnight on 31 December.
-                </Text>
-                <TouchableOpacity
-                  onPress={() => setTravelling(true)}
-                  accessibilityRole="button"
-                  style={[
-                    styles.momentBtn,
-                    { borderColor: colors.primary + "66" },
-                  ]}
-                >
-                  <Text
-                    style={[styles.momentBtnText, { color: colors.foreground }]}
-                  >
-                    Go back in time
-                  </Text>
-                </TouchableOpacity>
-              </View>
+              <YouRow
+                label="Your age on each planet"
+                open={agesOpen}
+                onPress={() => setAgesOpen((was) => !was)}
+              />
+              {agesOpen ? <PlanetAges birthday={birthday} now={now} /> : null}
+              <YouRow
+                label="Go back in time"
+                onPress={() => setTravelling(true)}
+              />
+              <YouRow
+                label="Reminders"
+                onPress={() => router.push("/reminders")}
+              />
 
               <ShareYourNumbers
                 sunKm={metrics.approximateOrbitDistanceKm}
@@ -237,7 +220,10 @@ export default function YouScreen() {
                   </Text>
                 </MagicalAction>
               </View>
-              <NotesOnTheirWay />
+              <YouRow
+                label="Reminders"
+                onPress={() => router.push("/reminders")}
+              />
             </>
           )}
 
@@ -288,29 +274,6 @@ const styles = StyleSheet.create({
     fontFamily: "Jost_600SemiBold",
   },
   body: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
-  strong: { fontFamily: "Jost_600SemiBold" },
-  moment: {
-    borderWidth: 1,
-    borderRadius: 20,
-    padding: 18,
-    gap: 6,
-    marginBottom: 26,
-  },
-  momentLabel: {
-    fontSize: 14,
-    fontFamily: "Jost_500Medium",
-    marginBottom: 2,
-  },
-  momentBtn: {
-    alignSelf: "flex-start",
-    borderWidth: 1,
-    borderRadius: 22,
-    minHeight: 44,
-    justifyContent: "center",
-    paddingHorizontal: 18,
-    marginTop: 12,
-  },
-  momentBtnText: { fontSize: 16, fontFamily: "Jost_500Medium" },
   linkBtn: {
     alignItems: "center",
     justifyContent: "center",

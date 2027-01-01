@@ -10,7 +10,8 @@ describe("Back arrows", () => {
     for (const screen of [
       "app/this-week.tsx",
       "app/tonight-sky.tsx",
-      "app/location/[id].tsx",
+      "app/tonight.tsx",
+      "app/reminders.tsx",
     ]) {
       const source = read(screen);
       expect(source, screen).not.toContain("router.back()");

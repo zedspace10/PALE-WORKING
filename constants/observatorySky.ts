@@ -3,7 +3,7 @@
  * find with their own eyes or ordinary binoculars; for the rest there is nothing honest to point at,
  * so nothing is said.
  */
-import { fixedSky } from "@/constants/exploreSky";
+import { fixedSky } from "@/constants/skyTonight";
 import type { Coordinates } from "@/constants/location";
 import { getPlanetSkyPlacement, type PlanetId } from "@/constants/planets";
 

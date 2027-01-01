@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { COSMIC_EVENTS, LOCATIONS, SHIFT_STAGES } from "@/constants/cosmicData";
+import { COSMIC_EVENTS, SHIFT_STAGES } from "@/constants/cosmicData";
 import { OBSERVATORY_ENTRIES } from "@/constants/observatory";
 import {
   CanonicalClaim,
@@ -12,7 +12,6 @@ import { STAR_CATALOG } from "@/constants/starCatalog";
 import { FIXED_NOW } from "@/tests/fixtures";
 
 const COLLECTIONS: [string, readonly ScientificItem[]][] = [
-  ["locations", LOCATIONS],
   ["cosmic-events", COSMIC_EVENTS],
   ["shift-stages", SHIFT_STAGES],
   ["observatory", OBSERVATORY_ENTRIES],
@@ -20,12 +19,6 @@ const COLLECTIONS: [string, readonly ScientificItem[]][] = [
 ];
 
 const CANONICAL_CLAIMS: CanonicalClaim[] = [
-  {
-    itemId: "locations:andromeda",
-    subject: "andromeda",
-    property: "relationship-to-milky-way",
-    value: "nearest-major-galaxy",
-  },
   {
     itemId: "observatory:andromeda",
     subject: "andromeda",
@@ -91,13 +84,14 @@ describe("scientific content provenance", () => {
   });
 
   it("reports contradictory duplicate-subject values", () => {
+    const claim = CANONICAL_CLAIMS[0];
     expect(
       validateCanonicalClaims([
-        CANONICAL_CLAIMS[0],
-        { ...CANONICAL_CLAIMS[1], value: "nearest-galaxy" },
+        claim,
+        { ...claim, itemId: "tonight:andromeda", value: "nearest-galaxy" },
       ]),
     ).toEqual([
-      "observatory:andromeda contradicts locations:andromeda for andromeda:relationship-to-milky-way: nearest-galaxy != nearest-major-galaxy",
+      "tonight:andromeda contradicts observatory:andromeda for andromeda:relationship-to-milky-way: nearest-galaxy != nearest-major-galaxy",
     ]);
   });
 });

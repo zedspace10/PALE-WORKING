@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { getMoonIllumination } from "@/constants/astronomy";
-import { LOCATIONS } from "@/constants/cosmicData";
-import { skyFor } from "@/constants/exploreSky";
+import { fixedSky } from "@/constants/skyTonight";
 import { DESTINATIONS } from "@/constants/notes";
 import { OBSERVATORY_ENTRIES } from "@/constants/observatory";
 import { getPlanetPosition } from "@/constants/planets";
@@ -45,14 +44,14 @@ describe("December 2026 fact check", () => {
   });
 
   it("says a far northern place never rises for someone far enough south", () => {
-    const andromeda = LOCATIONS.find((l) => l.id === "andromeda")!;
-    const sky = skyFor(
-      andromeda,
+    const sky = fixedSky(
+      10.68,
+      41.27,
       { lat: -55, lng: -68 },
       new Date("2026-10-15T01:00:00Z"),
     );
-    expect(sky.chip).toBe("Never rises here");
-    expect(sky.line).toMatch(/further north/);
+    expect(sky.tone).toBe("not");
+    expect(sky.line).toMatch(/never rises.*further north/);
   });
 
   it("keeps the corrected lines", () => {

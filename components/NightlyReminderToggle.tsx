@@ -9,15 +9,7 @@ import {
 import { LOCATION_CACHE_KEY, parseCachedLocation } from "@/constants/location";
 import { useColors } from "@/hooks/useColors";
 
-type Props = {
-  /**
-   * "card" is the standalone version for a settings list.
-   * "row" drops the border and padding for use inside another card.
-   */
-  variant?: "card" | "row";
-};
-
-export function NightlyReminderToggle({ variant = "card" }: Props) {
+export function NightlyReminderToggle() {
   const colors = useColors();
   const [on, setOn] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -41,9 +33,9 @@ export function NightlyReminderToggle({ variant = "card" }: Props) {
       const raw = await AsyncStorage.getItem(LOCATION_CACHE_KEY);
       return parseCachedLocation(raw, Date.now()).ok
         ? null
-        : "Open Tonight's Sky once, so NOURI knows when it gets dark where you are.";
+        : "Open Tonight on Home and tap See where to look once, so NOURI knows when it gets dark where you are.";
     } catch {
-      return "NOURI could not read your saved location. Open Tonight's Sky and try again.";
+      return "NOURI could not read your saved location. Open Tonight on Home, tap See where to look, and try again.";
     }
   }
 
@@ -75,10 +67,10 @@ export function NightlyReminderToggle({ variant = "card" }: Props) {
       <View style={styles.row}>
         <View style={styles.labels}>
           <Text style={[styles.title, { color: colors.foreground }]}>
-            Observatory reminder
+            Tonight&apos;s story
           </Text>
           <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-            Tonight&apos;s entry, as it gets properly dark
+            A new one each evening, as it gets properly dark
           </Text>
         </View>
         <Switch
@@ -98,18 +90,6 @@ export function NightlyReminderToggle({ variant = "card" }: Props) {
     </>
   );
 
-  // Claims the touch so a parent TouchableOpacity does not also fire.
-  if (variant === "row") {
-    return (
-      <View
-        style={[styles.rowWrap, { borderTopColor: colors.border }]}
-        onStartShouldSetResponder={() => true}
-      >
-        {body}
-      </View>
-    );
-  }
-
   return (
     <View
       style={[
@@ -128,12 +108,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: 20,
     gap: 12,
-  },
-  rowWrap: {
-    gap: 10,
-    borderTopWidth: 1,
-    paddingTop: 16,
-    marginTop: 4,
   },
   row: {
     flexDirection: "row",

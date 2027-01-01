@@ -1,17 +1,13 @@
 import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import {
-  allPictureCredits,
-  ILLUSTRATION_NOTE,
-} from "@/constants/pictureCredits";
+import { ILLUSTRATION_NOTE, PHOTO_CREDITS } from "@/constants/pictureCredits";
 import { useColors } from "@/hooks/useColors";
 
 /** At the foot of the You tab: who took each real photograph in NOURI, and where the rest come from. */
 export function PictureCredits() {
   const colors = useColors();
   const [open, setOpen] = useState(false);
-  const credits = allPictureCredits();
   return (
     <View style={styles.wrap}>
       <TouchableOpacity
@@ -26,7 +22,7 @@ export function PictureCredits() {
       </TouchableOpacity>
       {open ? (
         <>
-          {credits.map((c) => (
+          {PHOTO_CREDITS.map((c) => (
             <Text
               key={c.title}
               style={[styles.line, { color: colors.mutedForeground }]}

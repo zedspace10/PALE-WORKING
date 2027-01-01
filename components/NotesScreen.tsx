@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Location from "expo-location";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Linking,
@@ -15,7 +15,6 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { LightSignal } from "@/components/LightSignal";
-import { NoteMilestonesToggle } from "@/components/NoteMilestonesToggle";
 import {
   JOURNAL_STORAGE_KEY,
   KEPT_LINE,
@@ -51,7 +50,6 @@ import {
   LET_GO_DONE,
   MAX_NOTE_LINE,
   newNote,
-  noteLink,
   NOTES_STORAGE_KEY,
   parseNotes,
   progressWords,
@@ -116,6 +114,7 @@ function sentHeading(sentAt: number, now: number): string {
  * Send a note to the universe: the Notes tab.
  */
 export function NotesScreen() {
+  const router = useRouter();
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const topPad = Platform.OS === "web" ? 24 : insets.top;
@@ -125,7 +124,7 @@ export function NotesScreen() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [line, setLine] = useState("");
   const [to, setTo] = useState(DEFAULT_DESTINATION);
-  // Which kind of place the picker shows; follows the chosen place (Explore can choose one).
+  // Which kind of place the picker shows; follows the chosen place.
   const kindOf = (id: string): DestinationKind =>
     DESTINATIONS.find((d) => d.id === id)?.kind ?? "star";
   const [kind, setKind] = useState<DestinationKind>(
@@ -139,22 +138,11 @@ export function NotesScreen() {
 
   const scrollRef = useRef<ScrollView>(null);
 
-  // Explore can open Notes with a star already chosen ("Send a note here"), and a milestone
-  // notification opens the note it is about.
+  // A milestone notification opens the note it is about.
   const params = useLocalSearchParams<{
-    to?: string;
     note?: string;
     opened?: string;
   }>();
-  useEffect(() => {
-    const wanted = typeof params.to === "string" ? params.to : undefined;
-    if (wanted && DESTINATIONS.some((d) => d.id === wanted)) {
-      setTo(wanted);
-      setCurrent(null);
-      setStage("compose");
-      scrollRef.current?.scrollTo({ y: 0, animated: false });
-    }
-  }, [params.to]);
   useResetScrollOnFocus(scrollRef);
 
   const [journal, setJournal] = useState<JournalEntry[]>([]);
@@ -207,6 +195,10 @@ export function NotesScreen() {
   const turnOnMilestones = async () => {
     setMilestonesOn(await setNoteMilestones(true).catch(() => false));
   };
+
+  // Ride along with a note in the 3D universe. It is handed over inside the phone.
+  const follow = (note: Note) =>
+    router.push({ pathname: "/universe", params: { note: note.id } });
 
   const tooLong = line.trim().length > MAX_NOTE_LINE;
   const keep = () => {
@@ -667,16 +659,14 @@ export function NotesScreen() {
                     </Text>
                   )}
                   <TouchableOpacity
-                    onPress={() =>
-                      Linking.openURL(noteLink(current)).catch(() => undefined)
-                    }
-                    accessibilityRole="link"
+                    onPress={() => follow(current)}
+                    accessibilityRole="button"
                     style={button}
                   >
                     <Text
                       style={[styles.primaryText, { color: colors.foreground }]}
                     >
-                      Follow it on the website
+                      Follow it
                     </Text>
                   </TouchableOpacity>
                   <TouchableOpacity
@@ -827,10 +817,8 @@ export function NotesScreen() {
                   </Text>
                   <View style={styles.letGoRow}>
                     <TouchableOpacity
-                      onPress={() =>
-                        Linking.openURL(noteLink(n)).catch(() => undefined)
-                      }
-                      accessibilityRole="link"
+                      onPress={() => follow(n)}
+                      accessibilityRole="button"
                       style={styles.letGoButton}
                     >
                       <Text style={[styles.link, { color: colors.primary }]}>
@@ -844,14 +832,6 @@ export function NotesScreen() {
               );
             })}
           </View>
-        )}
-
-        {stage !== "aim" && stage !== "light" && (
-          // Keyed so it shows the right state after the offer under a sent note is accepted.
-          <NoteMilestonesToggle
-            key={String(milestonesOn)}
-            onChange={setMilestonesOn}
-          />
         )}
       </ScrollView>
     </View>

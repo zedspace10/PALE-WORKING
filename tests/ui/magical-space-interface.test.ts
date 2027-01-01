@@ -63,7 +63,7 @@ describe("magical-space visual system", () => {
     expect(surfaces).toContain("minHeight: calmSpace.touchTarget");
   });
 
-  it("fills the compact five-tab navigation without inset gaps", () => {
+  it("fills the compact navigation without inset gaps", () => {
     const tabs = read("app/(tabs)/_layout.tsx");
     const shift = read("app/(tabs)/shift.tsx");
 
@@ -77,23 +77,5 @@ describe("magical-space visual system", () => {
     expect(shift).toContain("visibleTabBarStyle");
     expect(shift).toContain("height: 58");
     expect(shift).toContain("paddingBottom: 0");
-  });
-});
-
-describe("protected Explore composition", () => {
-  it("keeps the outward list with artwork rows and the detail cover", () => {
-    const explore = read("app/(tabs)/explore.tsx");
-    const card = read("components/LocationCard.tsx");
-    const detail = read("app/location/[id].tsx");
-
-    expect(explore).toContain("<LocationCard");
-    expect(explore).not.toContain("numColumns");
-    expect(card).toContain("EXPLORE_ARTWORK[location.artworkKey]");
-    expect(card).toContain("location.jump");
-    expect(detail).toContain("EXPLORE_ARTWORK[location.artworkKey]");
-    expect(detail).toContain("bounces={false}");
-    expect(detail).toContain('overScrollMode="never"');
-    expect(detail).toContain("Next: {next.name}");
-    expect(detail).toContain("Illustration");
   });
 });

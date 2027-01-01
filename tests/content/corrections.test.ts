@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { LOCATIONS } from "@/constants/cosmicData";
 import { OBSERVATORY_ENTRIES } from "@/constants/observatory";
 import {
   getSourceAccessibilityLabel,
@@ -41,13 +40,7 @@ describe("audited scientific corrections", () => {
     );
   });
 
-  it("corrects audited location and Tonight's Sky copy", () => {
-    const andromeda = LOCATIONS.find((location) => location.id === "andromeda");
-    expect(andromeda?.subtitle).toMatch(/nearest major/i);
-    expect(textFor(andromeda)).not.toMatch(
-      /will collide|collision is certain/i,
-    );
-
+  it("corrects audited Tonight's Sky copy", () => {
     const tonightSource = fs.readFileSync(
       path.resolve(process.cwd(), "app/tonight-sky.tsx"),
       "utf8",
@@ -63,18 +56,6 @@ describe("audited scientific corrections", () => {
   it("builds an accessible source label", () => {
     expect(getSourceAccessibilityLabel(SCIENTIFIC_SOURCES.nasaBigBang)).toBe(
       "Open source: Big Bang Q&A, NASA Science",
-    );
-  });
-});
-
-describe("Voyager 1's light day", () => {
-  it("speaks of 18 November 2026 in the right tense", async () => {
-    const { voyagerDayWords } = await import("@/constants/exploreSky");
-    expect(voyagerDayWords(new Date("2026-11-07T12:00:00Z"))).toBe(
-      "On 18 November 2026 it will reach a full light day from Earth, the first spacecraft ever to do so.",
-    );
-    expect(voyagerDayWords(new Date("2026-12-01T12:00:00Z"))).toBe(
-      "On 18 November 2026 it became the first spacecraft ever to reach a full light day from Earth.",
     );
   });
 });

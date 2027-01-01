@@ -63,3 +63,11 @@ export function eveningLine(
   }
   return "A dark night is a good night to look up.";
 }
+
+/** The same, as a heading under the word "Tonight": "Jupiter is out". */
+export function eveningTitle(
+  where: Coordinates | null,
+  now: Date,
+): string | null {
+  return eveningLine(where, now)?.replace(/( tonight)?\.$/, "") ?? null;
+}

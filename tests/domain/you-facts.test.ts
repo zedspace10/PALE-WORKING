@@ -79,13 +79,14 @@ describe("The You tab", () => {
   const facts = read("constants/youFacts.ts");
   const card = read("components/ShareYourNumbers.tsx");
 
-  it("opens on the galaxy, then how far you have moved, your next birthday, your notes and your moment", () => {
+  it("opens on the galaxy, then how far you have moved, your next birthday, and three things to open", () => {
     const order = [
       "<YouAreHere",
       "<SinceYouOpened",
       "<NextBirthday",
-      "<NotesOnTheirWay",
-      "Your moment in time",
+      "Your age on each planet",
+      "Go back in time",
+      "Reminders",
     ].map((part) =>
       you.indexOf(
         part,
@@ -119,14 +120,22 @@ describe("The You tab", () => {
     );
   });
 
-  it("keeps the notification switches by the things they are about", () => {
-    const you = read("app/(tabs)/you.tsx");
-    expect(you).not.toMatch(/Toggle/);
-    expect(read("app/(tabs)/index.tsx")).toContain("<NightlyReminderToggle");
-    expect(read("components/NotesScreen.tsx")).toContain(
+  it("keeps every reminder switch in one place", () => {
+    const page = read("app/reminders.tsx");
+    for (const part of [
+      "<NightlyReminderToggle",
+      "<ThisWeekToggle",
+      "areBirthdayRemindersOn",
       "<NoteMilestonesToggle",
-    );
-    expect(read("app/this-week.tsx")).toContain("<ThisWeekToggle />");
+    ])
+      expect(page).toContain(part);
+    for (const screen of [
+      "app/(tabs)/you.tsx",
+      "app/(tabs)/index.tsx",
+      "components/NotesScreen.tsx",
+      "app/this-week.tsx",
+    ])
+      expect(read(screen), screen).not.toMatch(/<\w*Toggle/);
   });
 
   it("is measurement, never astrology", () => {
@@ -189,7 +198,7 @@ describe("Falling in: the Milky Way, the Sun, Earth", () => {
   it("puts Earth somewhere sensible without a birthday, and never asks for a location", () => {
     expect(yearFraction(new Date(2026, 6, 2, 12))).toBeCloseTo(0.5, 2);
     const you = read("app/(tabs)/you.tsx");
-    expect(you).toContain("useExploreContext()");
+    expect(you).toContain("useSkyContext()");
     expect(you).not.toMatch(/expo-location|requestForeground/);
   });
 });

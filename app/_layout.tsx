@@ -14,8 +14,6 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { MomentCard } from "@/components/MomentCard";
 import { ONBOARDED_KEY, Onboarding } from "@/components/Onboarding";
-import { TabGuide } from "@/components/TabGuide";
-import { GUIDE_SEEN_KEY } from "@/constants/tabGuide";
 import { useNotificationSchedule } from "@/hooks/useNotificationSchedule";
 import { useOpenCount } from "@/hooks/useOpenCount";
 import { LOCATION_CACHE_KEY, parseCachedLocation } from "@/constants/location";
@@ -58,6 +56,7 @@ function RootLayoutNav({
       const url = response.notification.request.content.data?.url;
       if (handledResponse.current === id) return;
       if (url === "/this-week") router.push("/this-week");
+      else if (url === "/tonight") router.push("/tonight");
       else if (url === "/you") router.push("/(tabs)/you");
       else if (url === "/notes") {
         const data = response.notification.request.content.data;
@@ -89,12 +88,6 @@ function RootLayoutNav({
   // The three opening screens, shown once. Someone already using NOURI (anything saved from an
   // earlier version) goes straight in.
   const [onboarded, setOnboarded] = useState<boolean | undefined>(undefined);
-  // The guide to the five tabs: once, after the opening screens.
-  const [guideSeen, setGuideSeen] = useState<boolean | undefined>(undefined);
-  const finishGuide = () => {
-    AsyncStorage.setItem(GUIDE_SEEN_KEY, "1").catch(() => undefined);
-    setGuideSeen(true);
-  };
   useEffect(() => {
     let active = true;
     (async () => {
@@ -114,10 +107,7 @@ function RootLayoutNav({
       if (seen && !keys.includes(ONBOARDED_KEY)) {
         AsyncStorage.setItem(ONBOARDED_KEY, "1").catch(() => undefined);
       }
-      if (active) {
-        setOnboarded(seen);
-        setGuideSeen(keys.includes(GUIDE_SEEN_KEY));
-      }
+      if (active) setOnboarded(seen);
     })();
     return () => {
       active = false;
@@ -176,7 +166,14 @@ function RootLayoutNav({
           }}
         />
         <Stack.Screen
-          name="location/[id]"
+          name="tonight"
+          options={{
+            headerShown: false,
+            animation: "slide_from_right",
+          }}
+        />
+        <Stack.Screen
+          name="reminders"
           options={{
             headerShown: false,
             animation: "slide_from_right",
@@ -235,10 +232,6 @@ function RootLayoutNav({
           solarState={momentSolarState}
           onDismiss={() => setDismissed(true)}
         />
-      )}
-
-      {onboarded === true && dismissed && guideSeen === false && (
-        <TabGuide onDone={finishGuide} />
       )}
     </>
   );

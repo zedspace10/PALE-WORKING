@@ -24,10 +24,9 @@ describe("Home hero scene contracts", () => {
     const artwork = read("components/CardArtwork.tsx");
     const shift = read("app/(tabs)/shift.tsx");
 
-    expect(home).toContain('<CardArtwork name="observatory"');
     expect(home).toContain('<CardArtwork name="tonightsSky"');
     expect(shift).toContain("<ShiftEarthButton");
-    for (const file of ["observatory", "tonights-sky"]) {
+    for (const file of ["tonights-sky"]) {
       expect(artwork).toContain(`assets/images/home/${file}.jpg`);
       expect(fs.existsSync(`assets/images/home/${file}.jpg`)).toBe(true);
     }

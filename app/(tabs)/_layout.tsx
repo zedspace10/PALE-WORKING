@@ -101,24 +101,6 @@ function NoteIcon({ color }: { color: string }) {
   );
 }
 
-function ExploreIcon({ color }: { color: string }) {
-  return (
-    <Svg width={22} height={22} viewBox="0 0 22 22">
-      <Circle
-        cx={11}
-        cy={11}
-        r={8}
-        stroke={color}
-        strokeWidth={1.2}
-        fill="none"
-        opacity={0.9}
-      />
-      <Path d="M13.8 8.2 12.2 12.2 8.2 13.8 9.8 9.8 13.8 8.2Z" fill={color} />
-      <Circle cx={17.5} cy={4.5} r={1} fill={color} opacity={0.65} />
-    </Svg>
-  );
-}
-
 export default function TabLayout() {
   const colors = useColors();
   const isIOS = Platform.OS === "ios";
@@ -179,7 +161,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="shift"
         options={{
-          title: "Shift",
+          title: "Universe",
           tabBarIcon: ({ color }) => <ExpandCircleIcon color={color} />,
         }}
       />
@@ -197,14 +179,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <NoteIcon color={color} />,
         }}
       />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: "Explore",
-          tabBarIcon: ({ color }) => <ExploreIcon color={color} />,
-        }}
-      />
-      {/* Reached from the home screen rather than the tab bar */}
     </Tabs>
   );
 }

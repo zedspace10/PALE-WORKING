@@ -16,7 +16,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StarField } from "@/components/StarField";
 import { dateWords } from "@/constants/thisWeek";
 import { markThisWeekSeen } from "@/constants/thisWeekNotification";
-import { ThisWeekToggle } from "@/components/ThisWeekToggle";
 import { useColors } from "@/hooks/useColors";
 import { useGoBack } from "@/hooks/useGoBack";
 import { useThisWeek } from "@/hooks/useThisWeek";
@@ -26,7 +25,7 @@ const WARM = "#F3DDB0";
 /** This week's picture from Hubble, Webb or another telescope: the picture, a short plain write-up, and its credit. */
 export default function ThisWeekScreen() {
   const colors = useColors();
-  const goBack = useGoBack("/(tabs)/explore");
+  const goBack = useGoBack("/(tabs)");
   const insets = useSafeAreaInsets();
   const { height, width } = useWindowDimensions();
   const pin = useThisWeek();
@@ -65,7 +64,7 @@ export default function ThisWeekScreen() {
         {pin ? (
           <>
             <Text style={[styles.label, { color: WARM }]}>
-              This week · {dateWords(pin.date)}
+              Picture of the week, {dateWords(pin.date)}
             </Text>
             <Text
               style={[styles.title, { color: colors.foreground }]}
@@ -180,10 +179,6 @@ export default function ThisWeekScreen() {
             This week's picture will appear here once NOURI has been online.
           </Text>
         )}
-
-        <View style={styles.notify}>
-          <ThisWeekToggle />
-        </View>
       </ScrollView>
 
       <TouchableOpacity
@@ -194,7 +189,7 @@ export default function ThisWeekScreen() {
         ]}
         hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
         accessibilityRole="button"
-        accessibilityLabel="Back to Explore"
+        accessibilityLabel="Back"
       >
         <Feather name="arrow-left" size={20} color={colors.foreground} />
       </TouchableOpacity>
@@ -203,7 +198,6 @@ export default function ThisWeekScreen() {
 }
 
 const styles = StyleSheet.create({
-  notify: { marginTop: 28 },
   container: { flex: 1 },
   content: {
     alignSelf: "center",

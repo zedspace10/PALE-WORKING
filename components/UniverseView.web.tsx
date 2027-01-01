@@ -1,7 +1,14 @@
 import { useAssets } from "expo-asset";
 import React, { useEffect, useRef } from "react";
 
+import { universeStart } from "@/constants/universeStart";
+import type { Note } from "@/constants/notes";
+
 interface Props {
+  /** Notes that have been sent. They are only handed to the view on this phone. */
+  notes: Note[];
+  /** The one to ride along with, if any. */
+  follow: string | null;
   paused: boolean;
   top: number;
   bottom: number;
@@ -10,7 +17,14 @@ interface Props {
 }
 
 /** The same universe in a browser, which is how it is checked without a phone. */
-export function UniverseView({ paused, top, bottom, onMessage }: Props) {
+export function UniverseView({
+  notes,
+  follow,
+  paused,
+  top,
+  bottom,
+  onMessage,
+}: Props) {
   const [assets] = useAssets([require("@/assets/universe/universe.html")]);
   const frame = useRef<HTMLIFrameElement>(null);
   const uri = assets?.[0]?.uri;
@@ -36,6 +50,7 @@ export function UniverseView({ paused, top, bottom, onMessage }: Props) {
       ref={frame}
       src={uri}
       title="Universe"
+      name={universeStart(notes, follow)}
       onLoad={() => {
         const s = frame.current?.contentDocument?.documentElement.style;
         s?.setProperty("--nouri-top", `${top}px`);

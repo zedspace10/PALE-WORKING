@@ -146,7 +146,7 @@ describe("your moment in time, on You", () => {
 
   it("lives in You, with the journey back in time", () => {
     const you = read("app/(tabs)/you.tsx");
-    expect(you).toContain("Your moment in time");
+    expect(you).toContain("Go back in time");
     expect(you).toContain("<TravelBack");
     expect(read("components/TravelBack.tsx")).not.toContain("Time Machine");
   });

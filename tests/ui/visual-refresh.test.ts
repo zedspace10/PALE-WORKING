@@ -3,11 +3,6 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import colors from "@/constants/colors";
-import { LOCATIONS } from "@/constants/cosmicData";
-import {
-  EXPLORE_ARTWORK_KEYS,
-  isExploreArtworkKey,
-} from "@/constants/exploreArtwork";
 import { motionDuration, motionStartValue } from "@/constants/motion";
 
 function read(file: string): string {
@@ -55,48 +50,6 @@ describe("calm-space visual foundation", () => {
   });
 });
 
-describe("Explore artwork coverage", () => {
-  it("maps all nine destinations to unique, bundled JPEG artwork", () => {
-    expect(LOCATIONS).toHaveLength(9);
-    expect(new Set(LOCATIONS.map((location) => location.id)).size).toBe(9);
-    expect(new Set(LOCATIONS.map((location) => location.artworkKey))).toEqual(
-      new Set(EXPLORE_ARTWORK_KEYS),
-    );
-
-    for (const key of EXPLORE_ARTWORK_KEYS) {
-      const file = path.resolve(
-        process.cwd(),
-        "assets",
-        "images",
-        "explore",
-        `${key}.jpg`,
-      );
-      const bytes = fs.readFileSync(file);
-      expect(bytes.byteLength).toBeGreaterThan(20_000);
-      expect([...bytes.subarray(0, 2)]).toEqual([0xff, 0xd8]);
-      expect([...bytes.subarray(-2)]).toEqual([0xff, 0xd9]);
-    }
-  });
-
-  it("rejects an unavailable artwork key and keeps a shared card fallback", () => {
-    expect(isExploreArtworkKey("missing-image")).toBe(false);
-    const card = read("components/LocationCard.tsx");
-    expect(card).toContain("imageFailed");
-    expect(card).toContain("setImageFailed(true)");
-    expect(card).toContain(
-      "backgroundColor: pressed ? colors.cardPressed : colors.card",
-    );
-  });
-
-  it("reuses Explore artwork as the detail cover over a dark scroll surface", () => {
-    const detail = read("app/location/[id].tsx");
-    expect(detail).toContain("EXPLORE_ARTWORK[location.artworkKey]");
-    expect(detail).toContain("bounces={false}");
-    expect(detail).toContain('overScrollMode="never"');
-    expect(detail).toContain("backgroundColor: colors.background");
-  });
-});
-
 describe("refreshed screen contracts", () => {
   it("keeps compact visual qualification and removes source panels", () => {
     const illustration = read("components/IllustrationDisclosure.tsx");
@@ -106,18 +59,11 @@ describe("refreshed screen contracts", () => {
     for (const screen of [
       "app/(tabs)/index.tsx",
       "app/(tabs)/shift.tsx",
-      "app/location/[id].tsx",
+      "app/tonight.tsx",
       "app/tonight-sky.tsx",
     ]) {
       expect(read(screen)).not.toContain("SourceDisclosure");
     }
-  });
-
-  it("registers an explicit discovery icon for Explore", () => {
-    const tabs = read("app/(tabs)/_layout.tsx");
-    expect(tabs).toContain('name="explore"');
-    expect(tabs).toContain("ExploreIcon");
-    expect(tabs).toContain('title: "Explore"');
   });
 
   it("provides daylight, twilight, and darkness celestial variants", () => {
@@ -153,7 +99,7 @@ describe("refreshed screen contracts", () => {
     );
     expect(hero).toContain("Add your birthday to see your part of it");
     expect(home).toContain('alignItems: "center"');
-    expect(home).toContain('textAlign: "center"');
+    expect(hero).toContain('textAlign: "center"');
     expect(home).not.toContain("SCREEN_H");
   });
 
@@ -164,11 +110,7 @@ describe("refreshed screen contracts", () => {
     expect(resetHook).toContain("scrollTo?.({ x: 0, y: 0");
     expect(resetHook).toContain("window.scrollTo({ top: 0");
 
-    for (const screen of [
-      "app/(tabs)/index.tsx",
-      "app/(tabs)/you.tsx",
-      "app/(tabs)/explore.tsx",
-    ]) {
+    for (const screen of ["app/(tabs)/index.tsx", "app/(tabs)/you.tsx"]) {
       const source = read(screen);
       expect(source).toContain("useResetScrollOnFocus(scrollRef)");
       expect(source).toContain("ref={scrollRef}");

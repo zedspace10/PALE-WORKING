@@ -31,7 +31,7 @@ const good = {
   universeUrl: "https://stellaraspace.com/?pin=cats-head-nebula",
 };
 
-describe("This week on Explore", () => {
+describe("The picture of the week", () => {
   it("reads the weekly picture from the site", () => {
     const pin = parseThisWeek(good);
     expect(pin?.object).toBe("Cat's Head Nebula");
@@ -80,9 +80,9 @@ describe("This week on Explore", () => {
     expect(saved?.pin.title).toBe("A cat in the dust");
   });
 
-  it("sits at the top of Explore and opens its own page", () => {
-    const explore = fs.readFileSync("app/(tabs)/explore.tsx", "utf8");
-    expect(explore).toContain("<ThisWeekRow");
+  it("sits on Home and opens its own page", () => {
+    const home = fs.readFileSync("app/(tabs)/index.tsx", "utf8");
+    expect(home).toContain("<PictureOfTheWeek");
     expect(fs.existsSync("app/this-week.tsx")).toBe(true);
   });
 });

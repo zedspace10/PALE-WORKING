@@ -121,7 +121,7 @@ export function ShiftEarthButton({
         onPress={press}
         disabled={leaving}
         accessibilityRole="button"
-        accessibilityLabel="Begin the Shift"
+        accessibilityLabel="Begin the journey"
         accessibilityHint="About a minute, from Earth to everything we can see"
         pressedScale={reduceMotion ? 1 : 0.98}
         style={styles.earthArea}
@@ -161,19 +161,19 @@ export function ShiftEarthButton({
 
       <Animated.Text
         style={[
-          styles.youAreHere,
+          styles.hint,
           { color: colors.foreground, opacity: wordsOpacity },
         ]}
       >
-        You are here.
+        Tap Earth to begin
       </Animated.Text>
       <Animated.Text
         style={[
-          styles.hint,
+          styles.line,
           { color: colors.mutedForeground, opacity: wordsOpacity },
         ]}
       >
-        Tap Earth to begin
+        {"One minute, from here to\neverything we can see"}
       </Animated.Text>
     </View>
   );
@@ -194,14 +194,17 @@ const styles = StyleSheet.create({
     borderRadius: DIAMETER / 2,
     borderWidth: 1.5,
   },
-  youAreHere: {
-    fontSize: 14,
-    fontFamily: "Jost_400Regular",
-    marginTop: 18,
-  },
   hint: {
+    fontSize: 24,
+    lineHeight: 30,
+    fontFamily: "Jost_600SemiBold",
+    marginTop: 20,
+  },
+  line: {
     fontSize: 16,
-    fontFamily: "Jost_500Medium",
-    marginTop: 14,
+    lineHeight: 24,
+    fontFamily: "Jost_400Regular",
+    textAlign: "center",
+    marginTop: 6,
   },
 });

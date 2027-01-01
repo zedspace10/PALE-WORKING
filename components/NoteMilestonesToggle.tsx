@@ -7,7 +7,7 @@ import {
   setNoteMilestones,
 } from "@/constants/noteMilestones";
 
-/** On the Notes and You tabs: a notification as each note passes a milestone. */
+/** On the Reminders page: a notification as each note passes a milestone. */
 export function NoteMilestonesToggle({
   onChange,
 }: {
