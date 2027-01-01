@@ -46,7 +46,7 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "The black hole at the centre of the Milky Way",
     distance: "26,000 light years",
     reflection:
-      "A black hole about four million times the mass of the Sun. The stars closest to it circle it in a few years. The Sun is far too far out to feel it much: it circles the whole galaxy instead, once every 230 million years or so.",
+      "A black hole about four million times the mass of the Sun. One star close to it goes all the way round in about four years. The Sun is far too far out to feel it much: it circles the whole galaxy instead, once every 230 million years or so.",
   },
   {
     id: "proxima",
@@ -108,7 +108,7 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     id: "olympus-mons",
     location: "Olympus Mons",
     locationDetail: "The tallest volcano known in the Solar System",
-    distance: "On Mars, about 225 million kilometres away on average",
+    distance: "On Mars, between 55 and 401 million kilometres from Earth",
     reflection:
       "It stands about 22 km high, two and a half times the height of Everest. Its base is about 600 km wide, roughly the area of the British Isles.",
   },
@@ -134,7 +134,7 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "The galaxy whose black hole was first photographed",
     distance: "55 million light years",
     reflection:
-      "In 2019, observatories all over the world worked together as one telescope the size of Earth. They captured the dark shadow of the black hole at the centre of this galaxy, against the glowing gas around it.",
+      "In 2017, radio telescopes across the world looked at this galaxy together, as if they were one telescope the size of Earth. The picture came out in 2019: the dark shadow of its central black hole, ringed by glowing gas.",
   },
   {
     id: "barnards-star",
@@ -174,7 +174,7 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "A proposed giant structure, still disputed",
     distance: "10 billion light years",
     reflection:
-      "A cluster of gamma ray bursts in one part of the sky has been read as a structure billions of light years long. Many astronomers doubt it is one real object.",
+      "A cluster of gamma ray bursts in one part of the sky has been read as a structure billions of light years long. Astronomers still disagree about whether it is one real object.",
   },
   {
     id: "tau-ceti",
@@ -235,10 +235,10 @@ const FIRST_ENTRIES: ObservatoryEntryBase[] = [
   {
     id: "eridanus-void",
     location: "The Eridanus Supervoid",
-    locationDetail: "A possible giant void, still debated",
-    distance: "About 3 billion light years",
+    locationDetail: "A huge region with few galaxies",
+    distance: "About 2 billion light years",
     reflection:
-      "Surveys have found fewer galaxies than expected in the direction of a cold patch in the oldest light. How big this region is, and whether it explains the cold patch, is still argued over.",
+      "This region lies in the same direction as a cold patch in the oldest light. Astronomers confirmed it in 2021, but it seems to explain only a small part of the cold patch. The rest is still a puzzle.",
   },
   {
     id: "edge-observable",
@@ -266,13 +266,13 @@ const SECOND_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "Saturn's small, bright white moon",
     distance: "About 1.4 billion kilometres",
     reflection:
-      "Only about 500 km across. Cracks near its south pole spray water into space from a salty ocean under the ice. Most of it falls back as snow, which helps keep Enceladus the whitest world in the Solar System.",
+      "Only about 500 km across. Cracks near its south pole spray water into space from a salty ocean under the ice. Some falls back as snow, which helps keep Enceladus so white, and some escapes to form one of Saturn's rings.",
   },
   {
     id: "horsehead-nebula",
     location: "The Horsehead Nebula",
     locationDetail: "A dark cloud in Orion",
-    distance: "About 1,500 light years",
+    distance: "About 1,300 to 1,500 light years",
     reflection:
       "A cloud of dark dust, shaped by chance like a horse's head against glowing gas. The Scottish astronomer Williamina Fleming discovered it in 1888.",
   },
@@ -386,7 +386,7 @@ const SECOND_ENTRIES: ObservatoryEntryBase[] = [
     locationDetail: "An asteroid we have samples of",
     distance: "On an orbit close to Earth's",
     reflection:
-      "In 2023 a capsule brought 121.6 grams of Bennu back to Earth. In the dust were 14 of the 20 amino acids that life here uses to build proteins. It is not a sign of life, but it is some of what life is made from.",
+      "In 2023 a capsule brought 121.6 grams of Bennu back to Earth. In the dust were at least 14 of the 20 amino acids that life here uses to build proteins. It is not a sign of life, but it is some of what life is made from.",
   },
   {
     id: "large-magellanic-cloud",
@@ -416,7 +416,7 @@ const SECOND_ENTRIES: ObservatoryEntryBase[] = [
     id: "valles-marineris",
     location: "Valles Marineris",
     locationDetail: "The great canyon of Mars",
-    distance: "On Mars, about 225 million kilometres away on average",
+    distance: "On Mars, between 55 and 401 million kilometres from Earth",
     reflection:
       "It is about 4,000 km long and up to 7 km deep, and it stretches a fifth of the way round the planet. The Grand Canyon is about 450 km long.",
   },
@@ -448,7 +448,7 @@ const SECOND_ENTRIES: ObservatoryEntryBase[] = [
     id: "phobos",
     location: "Phobos",
     locationDetail: "The larger of Mars's two small moons",
-    distance: "At Mars, about 225 million kilometres away on average",
+    distance: "At Mars, between 55 and 401 million kilometres from Earth",
     reflection:
       "Phobos goes round Mars three times a day, faster than Mars turns. Seen from the ground, it would rise in the west and set in the east.",
   },
@@ -516,7 +516,7 @@ const OBSERVATORY_SOURCE_BY_ID: Partial<
   voyager: ["nasaVoyager"],
   "pale-blue-dot": ["nasaVoyager"],
   pillars: ["nasaNebulae"],
-  "sagittarius-a": ["nasaBlackHoles"],
+  "sagittarius-a": ["nasaBlackHoles", "s4716Study"],
   proxima: ["nasaProxima"],
   betelgeuse: ["nasaBetelgeuse"],
   "bootes-void": ["nasaGalaxies"],
@@ -526,24 +526,24 @@ const OBSERVATORY_SOURCE_BY_ID: Partial<
   "olympus-mons": ["nasaSolarSystem"],
   "kepler-442b": ["nasaKepler442b"],
   europa: ["nasaEuropa"],
-  "messier-87": ["nasaGalaxies", "nasaBlackHoles"],
+  "messier-87": ["ehtM87", "nasaBlackHoles"],
   "barnards-star": ["nasaBarnard"],
   "whirlpool-galaxy": ["nasaGalaxies"],
   vega: ["nasaStars", "esaGaia"],
   "lagoon-nebula": ["nasaNebulae"],
-  "hercules-corona-borealis": ["greatWallPaper"],
+  "hercules-corona-borealis": ["greatWallPaper", "greatWall2025"],
   "tau-ceti": ["nasaStars", "nasaExoplanets"],
   "great-red-spot": ["nasaSolarSystem"],
   "carina-nebula": ["nasaNebulae"],
   "perseus-cluster": ["nasaGalaxies"],
   pleiades: ["nasaStars"],
-  "eridanus-void": ["eridanusStudy"],
+  "eridanus-void": ["eridanusDes", "eridanusStudy"],
   "edge-observable": ["nasaUniverseOverview"],
   "alpha-centauri": ["nasaAlphaCentauri"],
   "galactic-center": ["nasaMilkyWay", "nasaBlackHoles"],
   "cosmic-web": ["nasaGalaxies"],
   enceladus: ["nasaEnceladus"],
-  "horsehead-nebula": ["nasaHorsehead"],
+  "horsehead-nebula": ["nasaHorsehead", "esaHorsehead"],
   venus: ["nasaVenus"],
   "trappist-1": ["nasaTrappist"],
   io: ["nasaIo", "nasaActiveMoons"],

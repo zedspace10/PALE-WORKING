@@ -189,6 +189,38 @@ export const SCIENTIFIC_SOURCES = {
     url: "https://academic.oup.com/mnras/article/450/1/288/992031",
     publisher: "Monthly Notices of the Royal Astronomical Society",
   },
+  eridanusDes: {
+    id: "eridanus-dark-energy-survey",
+    title: "The DES view of the Eridanus supervoid and the CMB Cold Spot",
+    url: "https://arxiv.org/abs/2112.07699",
+    publisher: "Dark Energy Survey Collaboration",
+  },
+  ehtM87: {
+    id: "eht-m87-imaging",
+    title:
+      "First M87 Event Horizon Telescope Results. IV. Imaging the Central Supermassive Black Hole",
+    url: "https://arxiv.org/abs/1906.11241",
+    publisher: "Event Horizon Telescope Collaboration",
+  },
+  s4716Study: {
+    id: "s4716-four-year-orbit",
+    title: "Observation of S4716, a Star with a 4 yr Orbit around Sgr A*",
+    url: "https://arxiv.org/abs/2207.02142",
+    publisher: "The Astrophysical Journal",
+  },
+  greatWall2025: {
+    id: "great-wall-2025",
+    title:
+      "Scanning the Universe for Large-Scale Structures using Gamma-Ray Bursts",
+    url: "https://arxiv.org/abs/2504.05354",
+    publisher: "arXiv",
+  },
+  esaHorsehead: {
+    id: "esa-webb-horsehead",
+    title: "Webb captures iconic Horsehead Nebula in unprecedented detail",
+    url: "https://www.esa.int/ESA_Multimedia/Images/2024/04/Webb_captures_iconic_Horsehead_Nebula_in_unprecedented_detail",
+    publisher: "European Space Agency",
+  },
   noaaTwilight: {
     id: "noaa-twilight",
     title: "Solar Calculation Glossary",
