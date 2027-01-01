@@ -4,7 +4,6 @@ import {
   Image,
   StyleSheet,
   Text,
-  View,
   type ImageSourcePropType,
 } from "react-native";
 
@@ -13,6 +12,7 @@ import {
   shiftFrame,
   shiftZoomSamples,
   SHIFT_LAYER_COUNT,
+  type Fall,
 } from "@/constants/shiftZoom";
 
 export const EARTH_SPHERE_FRACTION = 0.36;
@@ -75,6 +75,11 @@ interface Props {
   /** A gentle pulse on the "you are here" ring, for the closing line. */
   pulse?: boolean;
   testID?: string;
+  /** Turns the whole scene about its centre, in degrees. Names and labels stay level. */
+  spin?: Animated.Value;
+  /** Falling in from a galaxy drawn elsewhere: 0 to 1, and the moves from fallToEarth. */
+  arrive?: Animated.Value;
+  fall?: Fall;
 }
 
 export function ShiftZoomScene({
@@ -85,6 +90,9 @@ export function ShiftZoomScene({
   ambientMotion,
   pulse = false,
   testID,
+  spin,
+  arrive,
+  fall,
 }: Props) {
   const samples = useMemo(() => shiftZoomSamples(), []);
   const frames = useMemo(
@@ -155,15 +163,42 @@ export function ShiftZoomScene({
     return () => loop.stop();
   }, [ambientMotion, pulse, pulseValue]);
 
-  const box = {
-    left: centerX - size / 2,
-    top: centerY - size / 2,
-    width: size,
-    height: size,
-  };
+  const box = { left: 0, top: 0, width: size, height: size };
+  const along = (values: number[]) =>
+    arrive!.interpolate({ inputRange: fall!.input, outputRange: values });
+  const moved =
+    arrive && fall
+      ? [
+          { translateX: along(fall.x) },
+          { translateY: along(fall.y) },
+          { scale: along(fall.scale) },
+        ]
+      : [];
+  const turned = (way: 1 | -1) =>
+    spin
+      ? [
+          {
+            rotate: spin.interpolate({
+              inputRange: [-360, 360],
+              outputRange: [`${-360 * way}deg`, `${360 * way}deg`],
+            }),
+          },
+        ]
+      : [];
 
   return (
-    <View pointerEvents="none" style={StyleSheet.absoluteFill} testID={testID}>
+    <Animated.View
+      pointerEvents="none"
+      testID={testID}
+      style={{
+        position: "absolute",
+        left: centerX - size / 2,
+        top: centerY - size / 2,
+        width: size,
+        height: size,
+        transform: [...moved, ...turned(1)],
+      }}
+    >
       {/* Largest first, so each smaller picture sits on top of the one it lives in */}
       <Animated.View style={[styles.layer, box, layerStyles[4]]}>
         <Picture source={UNIVERSE} size={size} />
@@ -189,8 +224,11 @@ export function ShiftZoomScene({
       <Animated.View
         style={[
           styles.marker,
-          { left: centerX - 60, top: centerY - 9 },
-          marker.ring,
+          { left: size / 2 - 60, top: size / 2 - 42 },
+          {
+            opacity: marker.ring.opacity,
+            transform: [...marker.ring.transform, ...turned(-1)],
+          },
         ]}
       >
         <Animated.View
@@ -212,11 +250,26 @@ export function ShiftZoomScene({
             },
           ]}
         />
-        <Animated.View style={{ opacity: marker.label }}>
-          <Text style={styles.markerLabel}>You are here</Text>
+        <Animated.View style={[styles.markerText, { opacity: marker.label }]}>
+          {/* Not while falling in: the galaxy on You has just said it. */}
+          <Animated.Text
+            style={[
+              styles.markerLabel,
+              arrive
+                ? {
+                    opacity: arrive.interpolate({
+                      inputRange: [0, 0.9, 1],
+                      outputRange: [0, 0, 1],
+                    }),
+                  }
+                : null,
+            ]}
+          >
+            You are here
+          </Animated.Text>
         </Animated.View>
       </Animated.View>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -226,8 +279,11 @@ const styles = StyleSheet.create({
   marker: {
     position: "absolute",
     width: 120,
+    height: 84,
     alignItems: "center",
+    justifyContent: "center",
   },
+  markerText: { position: "absolute", top: 57 },
   galaxyName: {
     position: "absolute",
     width: 120,
@@ -249,6 +305,5 @@ const styles = StyleSheet.create({
     textShadowRadius: 6,
     fontSize: 12,
     fontFamily: "Jost_500Medium",
-    marginTop: 6,
   },
 });

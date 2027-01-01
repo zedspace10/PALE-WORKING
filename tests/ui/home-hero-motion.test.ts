@@ -62,9 +62,8 @@ describe("Home hero scene contracts", () => {
     expect(shift).toContain("useHomeHeroMotionActive(reduceMotion)");
     expect(shift).toContain("<ShiftZoomScene");
     // It is opened from You, and begins as it opens.
-    expect(read("app/(tabs)/you.tsx")).toContain("<JourneyCard />");
-    expect(read("components/JourneyCard.tsx")).toContain("<EarthGlobe");
-    expect(shift).toContain("duration: ENTRY_FADE_MS");
+    expect(read("app/(tabs)/you.tsx")).toContain("Begin your journey");
+    expect(shift).toContain("duration: FALL_IN_MS");
     // Pictures, not thousands of drawn shapes, which made the journey lag.
     expect(scene).not.toContain("react-native-svg");
     // Each stage pulls the camera back to the next picture; the last stays on everything.

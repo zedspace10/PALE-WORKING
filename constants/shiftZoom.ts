@@ -33,6 +33,18 @@ export const CHILD_OFFSETS: readonly (readonly [number, number])[] = [
   [0, 0],
 ];
 
+/** The Milky Way's place in the zoom. */
+export const MILKY_WAY_LEVEL = 2;
+/** The galaxy on You is the same picture: this is the part of it, side for side, drawn here. */
+export const GALAXY_CROP = 1130 / 1290;
+/** Which way the Sun lies from the middle of the galaxy here, in degrees clockwise from straight up. */
+export const GALAXY_SUN_DEG = 235;
+
+/** The shortest way round from one direction to another, from -180 to 180. */
+export function shortestTurn(from: number, to: number): number {
+  return ((((to - from) % 360) + 540) % 360) - 180;
+}
+
 export interface LayerFrame {
   scale: number;
   x: number;
@@ -110,4 +122,43 @@ export function shiftZoomSamples(step = 0.02): number[] {
   return Array.from({ length: count + 1 }, (_, i) =>
     Number((i * step).toFixed(4)),
   );
+}
+
+export interface Fall {
+  /** How far through the fall, 0 to 1. */
+  input: number[];
+  x: number[];
+  y: number[];
+  scale: number[];
+}
+
+/**
+ * Falling from a galaxy drawn somewhere else on the screen, in to Earth. The zoom goes from the
+ * Milky Way to Earth and any turn unwinds, both evenly with the fall. These are the moves of the
+ * whole scene that keep "you" in sight: the dot only ever drifts from where it was to the middle.
+ * `from` is measured from the scene's own centre.
+ */
+export function fallToEarth(
+  size: number,
+  from: { x: number; y: number; scale: number },
+  turn: number,
+  steps = 120,
+): Fall {
+  const out: Fall = { input: [], x: [], y: [], scale: [] };
+  let start = { x: 0, y: 0 };
+  for (let i = 0; i <= steps; i++) {
+    const p = i / steps;
+    const scale = from.scale + (1 - from.scale) * p;
+    const a = (turn * (1 - p) * Math.PI) / 180;
+    const { you } = shiftFrame(MILKY_WAY_LEVEL * (1 - p), size);
+    const x = (you.x * Math.cos(a) - you.y * Math.sin(a)) * scale;
+    const y = (you.x * Math.sin(a) + you.y * Math.cos(a)) * scale;
+    if (i === 0) start = { x: from.x + x, y: from.y + y };
+    const left = 1 - smooth(clamp01(p / 0.7));
+    out.input.push(p);
+    out.x.push(start.x * left - x);
+    out.y.push(start.y * left - y);
+    out.scale.push(scale);
+  }
+  return out;
 }

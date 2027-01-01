@@ -13,14 +13,13 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MagicalAction } from "@/components/MagicalSurface";
 import { BirthdayToday } from "@/components/BirthdayToday";
-import { JourneyCard } from "@/components/JourneyCard";
 import { PlanetAges } from "@/components/PlanetAges";
 import { PictureCredits } from "@/components/PictureCredits";
 import { ShareYourNumbers } from "@/components/ShareYourNumbers";
 import { SinceYouOpened } from "@/components/SinceYouOpened";
 import { StarField } from "@/components/StarField";
 import { TravelBack } from "@/components/TravelBack";
-import { YouAreHere } from "@/components/YouAreHere";
+import { YouAreHere, type GalaxyNow } from "@/components/YouAreHere";
 import { YouRow } from "@/components/YouRow";
 import { refreshBirthdayReminders } from "@/constants/birthdayReminders";
 import {
@@ -32,15 +31,9 @@ import {
   comingWords,
   whenWords,
 } from "@/constants/planetBirthdays";
-import {
-  currentLap,
-  galaxyDistanceKm,
-  yearFraction,
-  type YouStop,
-} from "@/constants/youFacts";
+import { galaxyDistanceKm } from "@/constants/youFacts";
 import { useBirthday } from "@/hooks/useBirthday";
 import { useColors } from "@/hooks/useColors";
-import { useSkyContext } from "@/hooks/useSkyContext";
 import { useResetScrollOnFocus } from "@/hooks/useResetScrollOnFocus";
 
 // Adds the slashes as someone types a date, so "14061995" becomes "14/06/1995".
@@ -66,9 +59,23 @@ export default function YouScreen() {
   const [error, setError] = useState("");
   const [travelling, setTravelling] = useState(false);
   const [agesOpen, setAgesOpen] = useState(false);
-  const [stop, setStop] = useState<YouStop>(0);
-  // Only a location they have already shared for Tonight's Sky. This page never asks for one.
-  const { where } = useSkyContext();
+  // The journey begins from the galaxy exactly as it stands when they tap.
+  const holdGalaxy = useRef<((then: (g: GalaxyNow) => void) => void) | null>(
+    null,
+  );
+  const scrolled = useRef(0);
+  const beginJourney = () =>
+    holdGalaxy.current?.((g) =>
+      router.push({
+        pathname: "/journey",
+        params: {
+          x: g.x.toFixed(1),
+          y: (g.y - scrolled.current).toFixed(1),
+          size: g.size.toFixed(1),
+          angle: g.angle.toFixed(2),
+        },
+      }),
+    );
   const scrollRef = useRef<ScrollView>(null);
   useResetScrollOnFocus(scrollRef);
 
@@ -103,7 +110,6 @@ export default function YouScreen() {
   }
 
   const metrics = birthday ? getPersonalTravelMetrics(birthday, now) : null;
-  const lap = birthday ? currentLap(birthday, now) : null;
   const next = birthday ? comingBirthdays(birthday, now, 1)[0] : null;
   const today = next !== null && whenWords(next.day, now) === "today";
 
@@ -116,14 +122,12 @@ export default function YouScreen() {
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
         showsVerticalScrollIndicator={false}
+        scrollEventThrottle={16}
+        onScroll={(e) => {
+          scrolled.current = e.nativeEvent.contentOffset.y;
+        }}
       >
-        <YouAreHere
-          topPad={topPad}
-          stop={stop}
-          onStop={setStop}
-          orbit={lap ? lap.fraction : yearFraction(now)}
-          lap={lap !== null}
-        />
+        <YouAreHere topPad={topPad} hold={holdGalaxy} onPress={beginJourney} />
         <Text
           style={[styles.title, { color: colors.foreground, top: topPad + 20 }]}
         >
@@ -131,10 +135,20 @@ export default function YouScreen() {
         </Text>
 
         <View style={styles.page}>
-          <SinceYouOpened stop={stop} lat={where?.lat ?? null} lap={lap} />
-          <JourneyCard />
+          <SinceYouOpened />
+          <MagicalAction
+            onPress={beginJourney}
+            accessibilityRole="button"
+            accessibilityHint="About a minute, from here to everything we can see"
+            contentStyle={styles.saveBtn}
+            style={styles.begin}
+          >
+            <Text style={[styles.beginText, { color: colors.foreground }]}>
+              Begin your journey
+            </Text>
+          </MagicalAction>
 
-          {birthday && lap && metrics && next ? (
+          {birthday && metrics && next ? (
             <>
               {today ? (
                 <BirthdayToday birthday={birthday} next={next} now={now} />
@@ -156,7 +170,6 @@ export default function YouScreen() {
                 ) : null}
                 <YouRow
                   label="Go back in time"
-                  detail="Hold to travel 13.8 billion years"
                   onPress={() => setTravelling(true)}
                 />
                 <ShareYourNumbers
@@ -271,7 +284,9 @@ const styles = StyleSheet.create({
     fontFamily: "Jost_600SemiBold",
   },
   page: { paddingHorizontal: 24 },
-  rows: { marginTop: 6 },
+  rows: { marginTop: 10 },
+  begin: { marginBottom: 16 },
+  beginText: { fontSize: 18, lineHeight: 25, fontFamily: "Jost_600SemiBold" },
   form: { gap: 16, marginBottom: 34 },
   inputWrap: {
     borderWidth: 1,

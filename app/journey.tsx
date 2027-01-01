@@ -1,6 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import React, {
   useCallback,
   useEffect,
@@ -28,11 +28,21 @@ import { personalJourneyLines } from "@/constants/personalJourney";
 import {
   ENTRY_FADE_MS,
   FADE_MS,
+  FALL_IN_MS,
+  FALL_WAIT_MS,
   STAGE_DURATIONS_MS,
+  STAGE_TURNS,
   ZOOM_HOME_MS,
   ZOOM_OUT_MS,
 } from "@/constants/shiftTiming";
-import { SHIFT_MAX_ZOOM } from "@/constants/shiftZoom";
+import {
+  fallToEarth,
+  GALAXY_CROP,
+  GALAXY_SUN_DEG,
+  MILKY_WAY_LEVEL,
+  SHIFT_MAX_ZOOM,
+  shortestTurn,
+} from "@/constants/shiftZoom";
 import { getTonightsEvent } from "@/constants/skyEvents";
 import { calmSpace, calmTypography } from "@/constants/ui";
 import { useBirthday, useShiftCount } from "@/hooks/useBirthday";
@@ -63,7 +73,10 @@ function readTonight(): string | null {
 
 type CompletionPhase = "contracting" | "welcomeBack" | "welcomeSub" | "done";
 
-/** One minute, from Earth out to everything we can see and home again. Opened from You. */
+/**
+ * About a minute: in from the turning galaxy on You to Earth, out to everything we can see, and
+ * home again. It opens on the same galaxy, in the same place and turned the same way.
+ */
 export default function JourneyScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -95,6 +108,32 @@ export default function JourneyScreen() {
   );
   const stageTextTop = topPad + 56;
 
+  // Where the galaxy was on You. Without it, the journey starts from the scene's own galaxy.
+  const params = useLocalSearchParams<{
+    x?: string;
+    y?: string;
+    size?: string;
+    angle?: string;
+  }>();
+  const [opening] = useState(() => {
+    const [x, y, size, angle] = [
+      params.x,
+      params.y,
+      params.size,
+      params.angle,
+    ].map((v) => Number(v ?? Number.NaN));
+    const known = [x, y, size, angle].every(Number.isFinite) && size > 0;
+    const from = known
+      ? {
+          x: x - viewportWidth / 2,
+          y: y - sceneCenterY,
+          scale: (size * GALAXY_CROP) / sceneSize,
+        }
+      : { x: 0, y: 0, scale: 1 };
+    const turn = known ? shortestTurn(GALAXY_SUN_DEG, angle) : 0;
+    return { turn, fall: fallToEarth(sceneSize, from, turn) };
+  });
+
   const journeyStartedAt = useRef(0);
   const [awayLine, setAwayLine] = useState<string | null>(null);
   const [stage, setStage] = useState(0);
@@ -108,11 +147,14 @@ export default function JourneyScreen() {
 
   const stageOpacity = useRef(new Animated.Value(0)).current;
   // 0 is Earth, 1 the solar system, 2 the Milky Way, 3 the Local Group, 4 everything we can see.
-  const zoom = useRef(new Animated.Value(0)).current;
+  const zoom = useRef(new Animated.Value(MILKY_WAY_LEVEL)).current;
+  const spin = useRef(new Animated.Value(opening.turn)).current;
+  const arrive = useRef(new Animated.Value(0)).current;
+  const [arrived, setArrived] = useState(false);
   const welcomeBackOpacity = useRef(new Animated.Value(0)).current;
   const welcomeSubOpacity = useRef(new Animated.Value(0)).current;
   const welcomeAwayOpacity = useRef(new Animated.Value(0)).current;
-  const screenFade = useRef(new Animated.Value(0)).current;
+  const screenFade = useRef(new Animated.Value(1)).current;
   const endButtonsOpacity = useRef(new Animated.Value(0)).current;
 
   const stageTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -152,6 +194,12 @@ export default function JourneyScreen() {
       return;
     }
 
+    Animated.timing(spin, {
+      toValue: 0,
+      duration: ZOOM_HOME_MS,
+      easing: easeInOut,
+      useNativeDriver: true,
+    }).start();
     Animated.timing(zoom, {
       toValue: 0,
       duration: ZOOM_HOME_MS,
@@ -200,6 +248,7 @@ export default function JourneyScreen() {
   }, [
     endButtonsOpacity,
     reduceMotion,
+    spin,
     welcomeAwayOpacity,
     welcomeBackOpacity,
     welcomeSubOpacity,
@@ -240,6 +289,14 @@ export default function JourneyScreen() {
         return;
       }
 
+      if (idx > 0)
+        Animated.timing(spin, {
+          toValue: STAGE_TURNS[idx] ?? 0,
+          duration: ZOOM_OUT_MS + (STAGE_DURATIONS_MS[idx] ?? 0),
+          easing: easeInOut,
+          useNativeDriver: true,
+        }).start();
+
       Animated.parallel([
         Animated.timing(stageOpacity, {
           toValue: 0,
@@ -269,7 +326,7 @@ export default function JourneyScreen() {
         });
       });
     },
-    [incrementCount, reduceMotion, runReturnSequence, stageOpacity, zoom],
+    [incrementCount, reduceMotion, runReturnSequence, spin, stageOpacity, zoom],
   );
 
   const skipStage = () => {
@@ -284,32 +341,45 @@ export default function JourneyScreen() {
     runStage(stageRef.current + 1);
   };
 
-  // It begins as the screen opens: Earth comes up out of the dark, then the camera leaves.
+  // It begins as the screen opens: the galaxy from You, falling in to Earth, then the way out.
   const begun = useRef(false);
+  const leavingRef = useRef(false);
   const startMusic = music.start;
   useEffect(() => {
     if (begun.current) return;
     begun.current = true;
-    startMusic();
     journeyStartedAt.current = Date.now();
     setTonight(readTonight());
     if (reduceMotion) {
-      screenFade.setValue(1);
+      arrive.setValue(1);
+      spin.setValue(0);
+      setArrived(true);
+      startMusic();
       runStage(0);
       return;
     }
-    Animated.timing(screenFade, {
-      toValue: 1,
-      duration: ENTRY_FADE_MS,
-      easing: easeInOut,
-      useNativeDriver: true,
-    }).start(({ finished }) => {
-      if (finished) runStage(0);
-    });
-  }, [reduceMotion, runStage, screenFade, startMusic]);
+    const fall = (value: Animated.Value, toValue: number) =>
+      Animated.timing(value, {
+        toValue,
+        duration: FALL_IN_MS,
+        delay: FALL_WAIT_MS,
+        easing: easeInOut,
+        useNativeDriver: true,
+      });
+    stageTimer.current = setTimeout(
+      startMusic,
+      FALL_WAIT_MS + FALL_IN_MS - ENTRY_FADE_MS,
+    );
+    Animated.parallel([fall(zoom, 0), fall(spin, 0), fall(arrive, 1)]).start(
+      ({ finished }) => {
+        if (!finished || leavingRef.current) return;
+        setArrived(true);
+        runStage(0);
+      },
+    );
+  }, [arrive, reduceMotion, runStage, spin, startMusic, zoom]);
 
   // Leaving fades it away, with the music a little slower, and then closes the screen.
-  const leavingRef = useRef(false);
   const endJourney = (lookUp = false) => {
     if (leavingRef.current) return;
     leavingRef.current = true;
@@ -365,6 +435,9 @@ export default function JourneyScreen() {
           centerY={sceneCenterY}
           ambientMotion={ambientMotionActive}
           pulse={!completed && lastStage}
+          spin={spin}
+          arrive={arrive}
+          fall={opening.fall}
           testID="shift-zoom-scene"
         />
       </Animated.View>
@@ -408,7 +481,7 @@ export default function JourneyScreen() {
           />
         </TouchableOpacity>
 
-        {!completed && (count > 0 || reduceMotion) && (
+        {arrived && !completed && (count > 0 || reduceMotion) && (
           <TouchableOpacity
             onPress={skipStage}
             style={[styles.skipBtn, { bottom: bottomPad + 28 }]}
