@@ -1,7 +1,13 @@
 import { Feather } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useFocusEffect, useRouter } from "expo-router";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   Animated,
   Platform,
@@ -18,6 +24,7 @@ import { IllustrationDisclosure } from "@/components/IllustrationDisclosure";
 import { ShiftZoomScene } from "@/components/ShiftZoomScene";
 import { StarField } from "@/components/StarField";
 import { SHIFT_STAGES } from "@/constants/cosmicData";
+import { personalJourneyLines } from "@/constants/personalJourney";
 import {
   ENTRY_FADE_MS,
   FADE_MS,
@@ -28,7 +35,7 @@ import {
 import { SHIFT_MAX_ZOOM } from "@/constants/shiftZoom";
 import { getTonightsEvent } from "@/constants/skyEvents";
 import { calmSpace, calmTypography } from "@/constants/ui";
-import { useShiftCount } from "@/hooks/useBirthday";
+import { useBirthday, useShiftCount } from "@/hooks/useBirthday";
 import {
   travelledWhileAway,
   WELCOME_LINE,
@@ -64,6 +71,12 @@ export default function JourneyScreen() {
     useWindowDimensions();
   const router = useRouter();
   const { count, incrementCount } = useShiftCount();
+  const { birthday } = useBirthday();
+  // Worked out once, so nothing changes on the way, even past midnight.
+  const ownLines = useMemo(
+    () => (birthday ? personalJourneyLines(birthday, new Date()) : null),
+    [birthday],
+  );
   const reduceMotion = useReducedMotion();
   const ambientMotionActive = useHomeHeroMotionActive(reduceMotion);
   const music = useShiftMusic();
@@ -323,6 +336,7 @@ export default function JourneyScreen() {
   };
 
   const currentStage = SHIFT_STAGES[stage];
+  const stageLine = ownLines?.[stage] ?? currentStage?.subtitle;
   const lastStage = stage === SHIFT_STAGES.length - 1;
 
   return (
@@ -416,14 +430,14 @@ export default function JourneyScreen() {
             <Text style={[styles.stageTitle, { color: colors.foreground }]}>
               {currentStage.title}
             </Text>
-            {currentStage.subtitle ? (
+            {stageLine ? (
               <Text
                 style={[
                   styles.stageSubtitle,
                   { color: colors.mutedForeground },
                 ]}
               >
-                {currentStage.subtitle}
+                {stageLine}
               </Text>
             ) : null}
             <IllustrationDisclosure explanation="Sizes and distances are squeezed so each step fits on screen, not one physical scale." />
