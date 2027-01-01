@@ -44,7 +44,6 @@ import {
 } from "@/constants/location";
 import {
   aimAt,
-  DEFAULT_DESTINATION,
   destinationOf,
   LET_GO_DONE,
   MAX_NOTE_LINE,
@@ -139,7 +138,7 @@ export function NotesScreen() {
     whole: boolean;
     from: Stage;
   } | null>(null);
-  const [to, setTo] = useState(DEFAULT_DESTINATION);
+  const [to, setTo] = useState<string | null>(null);
   const [aim, setAim] = useState<Aim | null | "none">(null);
 
   useEffect(() => {
@@ -292,7 +291,7 @@ export function NotesScreen() {
     show("line");
   };
   const send = () => {
-    if (!sending) return;
+    if (!sending || !to) return;
     const sent = newNote(sending.words, to);
     saveNotes([sent, ...notes]);
     if (sending.whole) {
@@ -300,6 +299,7 @@ export function NotesScreen() {
       else saveDraft("");
     }
     setSending(null);
+    setTo(null);
     setEntry(null);
     setNote(sent);
     setNow(Date.now());

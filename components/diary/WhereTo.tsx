@@ -14,7 +14,8 @@ import { useColors } from "@/hooks/useColors";
 
 interface Props {
   words: string;
-  to: string;
+  /** Nothing is chosen until the person taps a place. */
+  to: string | null;
   onTo: (id: string) => void;
   now: number;
   topPad: number;
@@ -61,8 +62,8 @@ export function WhereTo({
         <Text
           style={[diary.small, styles.order, { color: colors.mutedForeground }]}
         >
-          Nearest first, and how long the light takes. Stars, nebulae, black
-          holes and galaxies are further down.
+          Nearest first, with how long the light takes. The stars and galaxies
+          are further down.
         </Text>
         {outward.map(({ place: d, time }) => {
           const on = d.id === to;
@@ -111,10 +112,16 @@ export function WhereTo({
           style={styles.fade}
         />
         <View style={[diary.column, styles.bar, { paddingBottom: bottomPad }]}>
-          <SolidButton
-            label={`Send it to ${chosen?.short ?? "the stars"}`}
-            onPress={onSend}
-          />
+          {chosen ? (
+            <SolidButton
+              label={`Send it to ${chosen.short}`}
+              onPress={onSend}
+            />
+          ) : (
+            <Text style={[diary.link, { color: colors.mutedForeground }]}>
+              Tap the place you want.
+            </Text>
+          )}
         </View>
       </View>
     </View>
@@ -137,5 +144,5 @@ const styles = StyleSheet.create({
   },
   name: { flexShrink: 1 },
   fade: { position: "absolute", left: 0, right: 0, top: -56, height: 56 },
-  bar: { paddingTop: 12 },
+  bar: { paddingTop: 12, minHeight: 60, justifyContent: "center" },
 });
