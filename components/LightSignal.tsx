@@ -249,22 +249,22 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 22,
     lineHeight: 28,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   body: {
     fontSize: 16,
     lineHeight: 25,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   small: {
     fontSize: 14,
     lineHeight: 21,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   signal: {
     fontSize: 22,
     lineHeight: 29,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   primary: {
     alignItems: "center",
@@ -273,7 +273,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     minHeight: 54,
   },
-  primaryText: { fontSize: 16, fontFamily: "YsabeauOffice_700Bold" },
+  primaryText: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
   secondary: { alignItems: "center", justifyContent: "center", minHeight: 44 },
-  secondaryText: { fontSize: 16, fontFamily: "YsabeauOffice_600SemiBold" },
+  secondaryText: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
 });

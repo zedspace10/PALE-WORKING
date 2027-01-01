@@ -128,8 +128,8 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     lineHeight: 19,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
-  title: { fontSize: 26, lineHeight: 32, fontFamily: "YsabeauOffice_700Bold" },
-  line: { fontSize: 16, lineHeight: 23, fontFamily: "YsabeauOffice_500Medium" },
+  title: { fontSize: 26, lineHeight: 32, fontFamily: "Marcellus_400Regular" },
+  line: { fontSize: 16, lineHeight: 23, fontFamily: "Marcellus_400Regular" },
 });

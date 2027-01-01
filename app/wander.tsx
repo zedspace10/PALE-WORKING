@@ -376,13 +376,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     lineHeight: 34,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   line: {
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   titleSmall: { fontSize: 24, lineHeight: 30 },
@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
   hint: {
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
   card: {
     width: "88%",
@@ -426,12 +426,12 @@ const styles = StyleSheet.create({
   cardName: {
     fontSize: 18,
     lineHeight: 25,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   cardLine: {
     fontSize: 16,
     lineHeight: 23,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   fall: {
     minHeight: calmSpace.touchTarget,

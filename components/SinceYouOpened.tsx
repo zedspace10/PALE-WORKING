@@ -27,20 +27,19 @@ export function SinceYouOpened() {
       accessibilityLabel="You have been moving around the Milky Way since you opened this page."
     >
       <Text style={[styles.line, { color: colors.foreground }]}>
-        Since you opened this page, the Sun has carried you {kmSinceOpening(ms)}{" "}
-        km around the Milky Way.
+        {`Since you opened this page,\nyou have come ${kmSinceOpening(ms)} km\naround the Milky Way.`}
       </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  // Always three lines tall, so nothing below moves as the number grows.
+  // Three set lines, so neither the words nor the page move as the number grows.
   wrap: { marginTop: 14, marginBottom: 20, minHeight: 102 },
   line: {
-    fontSize: 25,
+    fontSize: 24,
     lineHeight: 34,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     fontVariant: ["lining-nums", "tabular-nums"],
   },
 });

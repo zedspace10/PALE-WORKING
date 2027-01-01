@@ -117,7 +117,7 @@ export default function TabLayout() {
         tabBarShowLabel: true,
         tabBarLabelStyle: {
           fontSize: 12,
-          fontFamily: "YsabeauOffice_700Bold",
+          fontFamily: "Marcellus_400Regular",
           lineHeight: 15,
           marginTop: 0,
         },

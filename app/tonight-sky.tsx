@@ -622,8 +622,8 @@ function CompassIndicator({
                   color: index === activeDir ? color : "rgba(167,182,198,0.35)",
                   fontFamily:
                     index === activeDir
-                      ? "YsabeauOffice_700Bold"
-                      : "YsabeauOffice_500Medium",
+                      ? "Marcellus_400Regular"
+                      : "Marcellus_400Regular",
                 },
               ]}
             >
@@ -1571,18 +1571,18 @@ const styles = StyleSheet.create({
   screenTitle: {
     color: WARM_WHITE,
     fontSize: 28,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   guidanceStatus: {
     color: "rgba(245,250,255,0.65)",
     fontSize: 12,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   twilightNote: {
     color: "rgba(167,182,198,0.78)",
     fontSize: 12,
     lineHeight: 19,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   compassPanel: {
     backgroundColor: "rgba(11,18,28,0.72)",
@@ -1601,12 +1601,12 @@ const styles = StyleSheet.create({
   },
   compassCaption: {
     color: "rgba(167,182,198,0.62)",
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 12,
   },
   compassReadout: {
     color: WARM_WHITE,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 12,
   },
   compassRow: {
@@ -1622,7 +1622,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   compassDir: {
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
     borderRadius: 6,
     fontSize: 12,
     minWidth: 24,
@@ -1671,12 +1671,12 @@ const styles = StyleSheet.create({
   objectName: {
     color: GOLD,
     fontSize: 16,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   moonNote: {
     color: "rgba(141,235,255,0.6)",
     fontSize: 14,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   truthSection: {
     gap: 16,
@@ -1685,19 +1685,19 @@ const styles = StyleSheet.create({
   midnightNote: {
     color: BLUE_GREY,
     fontSize: 14,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   truth: {
     color: WARM_WHITE,
     fontSize: 16,
     lineHeight: 28,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   wonder: {
     color: "rgba(245,250,255,0.55)",
     fontSize: 14,
     lineHeight: 24,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   inviteSection: {
     gap: 12,
@@ -1712,19 +1712,19 @@ const styles = StyleSheet.create({
   direction: {
     color: "rgba(141,235,255,0.7)",
     fontSize: 14,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
   instruction: {
     color: "rgba(245,250,255,0.65)",
     fontSize: 16,
     lineHeight: 25,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   conditionNote: {
     color: "rgba(245,250,255,0.5)",
     fontSize: 12,
     lineHeight: 19,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   chips: { gap: 8, paddingVertical: 2, paddingRight: 24 },
   chip: {
@@ -1734,11 +1734,11 @@ const styles = StyleSheet.create({
     minHeight: 36,
     paddingHorizontal: 14,
   },
-  chipText: { fontSize: 14, fontFamily: "YsabeauOffice_700Bold" },
+  chipText: { fontSize: 14, fontFamily: "Marcellus_400Regular" },
   loadingText: {
     color: "rgba(141,235,255,0.5)",
     fontSize: 14,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   deniedContent: {
     paddingHorizontal: 36,
@@ -1750,7 +1750,7 @@ const styles = StyleSheet.create({
     color: WARM_WHITE,
     fontSize: 16,
     lineHeight: 22,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     textTransform: "capitalize",
   },
   skyHeaderIcon: { alignItems: "center", marginBottom: -2 },
@@ -1758,14 +1758,14 @@ const styles = StyleSheet.create({
     color: WARM_WHITE,
     fontSize: 18,
     lineHeight: 28,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   deniedSub: {
     color: "rgba(245,250,255,0.55)",
     fontSize: 16,
     lineHeight: 27,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   everywhereContent: {
@@ -1778,7 +1778,7 @@ const styles = StyleSheet.create({
   everywhereTitle: {
     color: WARM_WHITE,
     fontSize: 28,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   everywhereMoon: { flexDirection: "row", alignItems: "center", gap: 20 },
   everywhereSection: { gap: 10 },
@@ -1786,31 +1786,31 @@ const styles = StyleSheet.create({
   everywhereLabel: {
     color: "rgba(245,250,255,0.55)",
     fontSize: 14,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   everywhereHeading: {
     color: WARM_WHITE,
     fontSize: 18,
     lineHeight: 24,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   everywhereRow: { gap: 2 },
   everywhereName: {
     color: WARM_WHITE,
     fontSize: 16,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   everywhereLine: {
     color: "rgba(245,250,255,0.7)",
     fontSize: 16,
     lineHeight: 25,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   everywhereFaint: {
     color: "rgba(245,250,255,0.45)",
     fontSize: 14,
     lineHeight: 22,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   retryButton: {
     borderWidth: 1,
@@ -1822,25 +1822,25 @@ const styles = StyleSheet.create({
   retryText: {
     color: GOLD,
     fontSize: 16,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   timeText: {
     color: GOLD,
     fontSize: 36,
     lineHeight: 42,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   endText: {
     color: WARM_WHITE,
     fontSize: 22,
     lineHeight: 35,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
   endSub: {
     color: "rgba(245,250,255,0.5)",
     fontSize: 16,
     lineHeight: 27,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     marginTop: 8,
   },
 });

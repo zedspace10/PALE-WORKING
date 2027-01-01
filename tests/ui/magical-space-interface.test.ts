@@ -47,10 +47,10 @@ describe("magical-space visual system", () => {
   });
 
   it("provides bold hierarchy, generous geometry, and accessible targets", () => {
-    expect(calmTypography.display.fontFamily).toBe("YsabeauOffice_700Bold");
+    expect(calmTypography.display.fontFamily).toBe("Marcellus_400Regular");
     expect(calmTypography.display.fontSize).toBeGreaterThanOrEqual(36);
-    expect(calmTypography.cardTitle.fontFamily).toBe("YsabeauOffice_700Bold");
-    expect(calmTypography.button.fontFamily).toBe("YsabeauOffice_700Bold");
+    expect(calmTypography.cardTitle.fontFamily).toBe("Marcellus_400Regular");
+    expect(calmTypography.button.fontFamily).toBe("Marcellus_400Regular");
     expect(calmSpace.radius.large).toBeGreaterThanOrEqual(26);
     expect(calmSpace.touchTarget).toBeGreaterThanOrEqual(44);
   });

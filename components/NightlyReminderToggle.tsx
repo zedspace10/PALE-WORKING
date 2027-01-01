@@ -118,16 +118,16 @@ const styles = StyleSheet.create({
   labels: { flex: 1, gap: 4 },
   title: {
     fontSize: 16,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   subtitle: {
     fontSize: 14,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     lineHeight: 20,
   },
   note: {
     fontSize: 14,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     lineHeight: 21,
   },
 });

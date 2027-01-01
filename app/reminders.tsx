@@ -90,11 +90,11 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     backgroundColor: "rgba(5,7,12,0.85)",
   },
-  title: { fontSize: 36, lineHeight: 42, fontFamily: "YsabeauOffice_700Bold" },
+  title: { fontSize: 36, lineHeight: 42, fontFamily: "Marcellus_400Regular" },
   line: {
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     marginTop: -8,
     marginBottom: 10,
   },

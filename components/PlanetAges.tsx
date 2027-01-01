@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   next: {
     fontSize: 16,
     lineHeight: 23,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     marginBottom: 8,
   },
   age: {
@@ -57,11 +57,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingVertical: 8,
   },
-  name: { fontSize: 16, lineHeight: 22, fontFamily: "YsabeauOffice_500Medium" },
+  name: { fontSize: 16, lineHeight: 22, fontFamily: "Marcellus_400Regular" },
   number: {
     fontSize: 16,
     lineHeight: 22,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     fontVariant: ["tabular-nums"],
   },
 });

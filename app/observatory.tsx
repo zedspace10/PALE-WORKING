@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   barTitle: {
     fontSize: 18,
     lineHeight: 25,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   back: {
     position: "absolute",
@@ -193,27 +193,27 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     lineHeight: 22,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
   title: {
     fontSize: 36,
     lineHeight: 42,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     marginTop: 2,
   },
-  body: { fontSize: 16, lineHeight: 24, fontFamily: "YsabeauOffice_500Medium" },
+  body: { fontSize: 16, lineHeight: 24, fontFamily: "Marcellus_400Regular" },
   story: { fontSize: 18, lineHeight: 28, marginTop: 18 },
   small: {
     fontSize: 14,
     lineHeight: 20,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     marginTop: 12,
     marginBottom: 8,
   },
   heading: {
     fontSize: 22,
     lineHeight: 28,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     marginTop: 36,
     marginBottom: 12,
   },
@@ -221,7 +221,7 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 18,
     lineHeight: 25,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
   button: {
     minHeight: 54,
@@ -238,5 +238,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  linkText: { fontSize: 16, fontFamily: "YsabeauOffice_600SemiBold" },
+  linkText: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
 });

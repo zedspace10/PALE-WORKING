@@ -46,13 +46,13 @@ export function EclipseCard({ where, now }: Props) {
 
 const styles = StyleSheet.create({
   card: { ...calmSurface, padding: 20, gap: 6 },
-  label: { fontSize: 14, fontFamily: "YsabeauOffice_600SemiBold" },
-  title: { fontSize: 22, lineHeight: 28, fontFamily: "YsabeauOffice_700Bold" },
-  line: { fontSize: 16, lineHeight: 24, fontFamily: "YsabeauOffice_500Medium" },
+  label: { fontSize: 14, fontFamily: "Marcellus_400Regular" },
+  title: { fontSize: 22, lineHeight: 28, fontFamily: "Marcellus_400Regular" },
+  line: { fontSize: 16, lineHeight: 24, fontFamily: "Marcellus_400Regular" },
   safety: {
     fontSize: 14,
     lineHeight: 21,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     marginTop: 4,
   },
 });

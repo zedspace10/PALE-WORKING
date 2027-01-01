@@ -46,6 +46,6 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 17,
     lineHeight: 23,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
 });

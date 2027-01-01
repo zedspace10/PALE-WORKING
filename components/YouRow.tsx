@@ -37,11 +37,11 @@ const styles = StyleSheet.create({
   detail: {
     fontSize: 16,
     lineHeight: 22,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   label: {
     fontSize: 20,
     lineHeight: 28,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
 });

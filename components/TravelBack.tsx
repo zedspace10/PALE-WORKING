@@ -356,14 +356,14 @@ const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 14,
     lineHeight: 19,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   centre: { marginTop: 12, alignItems: "center", justifyContent: "center" },
   readout: { alignItems: "center", gap: 6, paddingHorizontal: 40 },
   when: {
     fontSize: 28,
     lineHeight: 34,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
     fontVariant: ["tabular-nums"],
   },
@@ -371,19 +371,19 @@ const styles = StyleSheet.create({
   passed: {
     fontSize: 16,
     lineHeight: 22,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   trailItem: {
     fontSize: 14,
     lineHeight: 19,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   rate: {
     fontSize: 14,
     lineHeight: 20,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
     marginTop: 6,
   },
@@ -399,12 +399,12 @@ const styles = StyleSheet.create({
   summary: {
     fontSize: 18,
     lineHeight: 29,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   hint: {
     fontSize: 16,
     lineHeight: 23,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   gauge: { position: "absolute", right: 18, width: 14, alignItems: "center" },
@@ -426,5 +426,5 @@ const styles = StyleSheet.create({
     borderRadius: 26,
     borderWidth: 1,
   },
-  buttonText: { fontSize: 16, fontFamily: "YsabeauOffice_700Bold" },
+  buttonText: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
 });

@@ -269,10 +269,10 @@ const styles = StyleSheet.create({
   },
   input: {
     fontSize: 18,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
-  errorText: { fontSize: 14, fontFamily: "YsabeauOffice_500Medium" },
-  body: { fontSize: 16, lineHeight: 24, fontFamily: "YsabeauOffice_500Medium" },
+  errorText: { fontSize: 14, fontFamily: "Marcellus_400Regular" },
+  body: { fontSize: 16, lineHeight: 24, fontFamily: "Marcellus_400Regular" },
   linkBtn: {
     alignItems: "center",
     justifyContent: "center",
@@ -281,7 +281,7 @@ const styles = StyleSheet.create({
   },
   linkText: {
     fontSize: 14,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     textDecorationLine: "underline",
   },
 });

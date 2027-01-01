@@ -134,11 +134,11 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 20,
     lineHeight: 28,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   problem: {
     fontSize: 14,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     marginTop: 4,
   },
   offscreen: { position: "absolute", left: -10_000, top: 0 },
@@ -151,7 +151,7 @@ const styles = StyleSheet.create({
   },
   brand: {
     fontSize: 12,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
   dotWrap: {
     marginTop: 52,
@@ -171,24 +171,24 @@ const styles = StyleSheet.create({
   since: {
     marginTop: 28,
     fontSize: 12,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
   big: {
     marginTop: 12,
     fontSize: 28,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   second: { marginTop: 22 },
   label: {
     marginTop: 4,
     fontSize: 16,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   trips: {
     position: "absolute",
     left: 30,
     bottom: 28,
     fontSize: 14,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
 });

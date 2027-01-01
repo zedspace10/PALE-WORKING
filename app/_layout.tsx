@@ -1,7 +1,5 @@
-import { YsabeauOffice_500Medium } from "@expo-google-fonts/ysabeau-office/500Medium";
-import { YsabeauOffice_600SemiBold } from "@expo-google-fonts/ysabeau-office/600SemiBold";
-import { YsabeauOffice_700Bold } from "@expo-google-fonts/ysabeau-office/700Bold";
-import { useFonts } from "@expo-google-fonts/ysabeau-office/useFonts";
+import { Marcellus_400Regular } from "@expo-google-fonts/marcellus/400Regular";
+import { useFonts } from "@expo-google-fonts/marcellus/useFonts";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { Stack, useRouter } from "expo-router";
@@ -242,9 +240,7 @@ function RootLayoutNav({
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    YsabeauOffice_500Medium,
-    YsabeauOffice_600SemiBold,
-    YsabeauOffice_700Bold,
+    Marcellus_400Regular,
   });
 
   const { todayCount, loaded: countLoaded, lastVisitAt } = useOpenCount();

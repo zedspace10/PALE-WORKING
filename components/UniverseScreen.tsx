@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   flatText: {
     fontSize: 18,
     lineHeight: 27,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
     maxWidth: 300,
   },

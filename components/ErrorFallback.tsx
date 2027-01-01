@@ -186,12 +186,12 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 28,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
     lineHeight: 40,
   },
   message: {
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 16,
     textAlign: "center",
     lineHeight: 24,
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   buttonText: {
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
     fontSize: 16,
   },
@@ -248,7 +248,7 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 22,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   closeButton: {
     width: 44,
@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   errorText: {
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 14,
     lineHeight: 21,
     width: "100%",

@@ -24,32 +24,32 @@ export const calmSpace = {
 
 export const calmTypography = {
   display: {
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 36,
     lineHeight: 42,
   } satisfies TextStyle,
   title: {
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 28,
     lineHeight: 34,
   } satisfies TextStyle,
   cardTitle: {
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 18,
     lineHeight: 23,
   } satisfies TextStyle,
   body: {
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 16,
     lineHeight: 25,
   } satisfies TextStyle,
   button: {
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 16,
     lineHeight: 22,
   } satisfies TextStyle,
   meta: {
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     fontSize: 12,
     lineHeight: 17,
   } satisfies TextStyle,

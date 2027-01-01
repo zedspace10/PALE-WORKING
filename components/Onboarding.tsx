@@ -142,10 +142,10 @@ const styles = StyleSheet.create({
   },
   brand: {
     fontSize: 14,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
   },
   skip: { minHeight: 44, minWidth: 44, justifyContent: "center" },
-  skipText: { fontSize: 16, fontFamily: "YsabeauOffice_600SemiBold" },
+  skipText: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
   centre: {
     flex: 1,
     alignItems: "center",
@@ -176,13 +176,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     lineHeight: 36,
-    fontFamily: "YsabeauOffice_700Bold",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   body: {
     fontSize: 18,
     lineHeight: 28,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
     textAlign: "center",
   },
   bottom: { paddingHorizontal: 24, gap: 22, alignItems: "center" },
@@ -198,5 +198,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  buttonText: { fontSize: 16, fontFamily: "YsabeauOffice_700Bold" },
+  buttonText: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
 });

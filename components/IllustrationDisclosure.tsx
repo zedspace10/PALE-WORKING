@@ -29,6 +29,6 @@ const styles = StyleSheet.create({
   words: {
     fontSize: 12,
     lineHeight: 16,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
 });

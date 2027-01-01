@@ -605,7 +605,7 @@ const styles = StyleSheet.create({
   stageWords: {
     fontSize: 23,
     lineHeight: 32,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   disclosure: { position: "absolute", left: 28 },
   completeWrap: {
@@ -618,17 +618,17 @@ const styles = StyleSheet.create({
   welcomeBack: {
     fontSize: 32,
     lineHeight: 42,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
   welcomeSub: {
     fontSize: 20,
     lineHeight: 29,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   welcomeAway: {
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   skipBtn: {
     position: "absolute",
@@ -640,14 +640,14 @@ const styles = StyleSheet.create({
   skipText: {
     color: "rgba(245,250,255,0.75)",
     fontSize: 16,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   tonightLine: {
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: "YsabeauOffice_500Medium",
+    fontFamily: "Marcellus_400Regular",
   },
   endActions: { position: "absolute", left: 28, right: 28, gap: 12 },
   lookUp: { minHeight: calmSpace.touchTarget, justifyContent: "center" },
-  lookUpText: { fontSize: 17, fontFamily: "YsabeauOffice_600SemiBold" },
+  lookUpText: { fontSize: 17, fontFamily: "Marcellus_400Regular" },
 });

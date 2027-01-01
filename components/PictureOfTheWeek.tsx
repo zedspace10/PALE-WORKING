@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     lineHeight: 19,
-    fontFamily: "YsabeauOffice_600SemiBold",
+    fontFamily: "Marcellus_400Regular",
   },
-  title: { fontSize: 20, lineHeight: 26, fontFamily: "YsabeauOffice_700Bold" },
+  title: { fontSize: 20, lineHeight: 26, fontFamily: "Marcellus_400Regular" },
 });
