@@ -93,9 +93,15 @@ describe("first open and the Journal", () => {
     expect(
       fs.existsSync(path.resolve(process.cwd(), "app/(tabs)/journal.tsx")),
     ).toBe(false);
-    const notes = read("components/NotesScreen.tsx");
+    const notes = read("components/diary/WritingPage.tsx");
     expect(notes).toContain("Keep it");
     expect(notes).toContain("Send it");
+  });
+
+  it("saves today's page as it is typed, so closing the app never loses it", () => {
+    const notes = read("components/NotesScreen.tsx");
+    expect(notes).toContain("AsyncStorage.setItem(DRAFT_STORAGE_KEY, words)");
+    expect(notes).toContain("onWords={entry ? setChanged : saveDraft}");
   });
 });
 

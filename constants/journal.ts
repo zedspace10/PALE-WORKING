@@ -3,7 +3,11 @@
  * unless the person chooses to send an entry out, when it becomes a note like any other.
  */
 
+import { bigKmWords, galaxyDistanceKm } from "@/constants/youFacts";
+
 export const JOURNAL_STORAGE_KEY = "@pale_journal";
+/** What is half written on today's page, kept as it is typed so closing the app never loses it. */
+export const DRAFT_STORAGE_KEY = "@pale_journal_draft";
 /** Kept entries can run longer than a note, which travels as one line. */
 export const MAX_JOURNAL_ENTRY = 2000;
 
@@ -69,11 +73,13 @@ export function parseJournal(raw: string | null): JournalEntry[] {
   }
 }
 
-/** "Today", "Yesterday", "3 November", "3 November 2025". */
-export function keptOnWords(at: number, now = Date.now()): string {
-  const day = (t: number) => new Date(t).toDateString();
-  if (day(at) === day(now)) return "Today";
-  if (day(at) === day(now - 86_400_000)) return "Yesterday";
+/** "Friday": the small line over the date. */
+export function weekdayOf(at: number): string {
+  return new Date(at).toLocaleDateString("en-GB", { weekday: "long" });
+}
+
+/** "1 January", and the year as well once it is not this one. */
+export function dayOf(at: number, now: number): string {
   const when = new Date(at);
   return when.toLocaleDateString("en-GB", {
     day: "numeric",
@@ -84,17 +90,80 @@ export function keptOnWords(at: number, now = Date.now()): string {
   });
 }
 
-/** "Friday 1 January": the top of today's page. */
-export function pageDate(now: number): string {
-  const d = new Date(now);
-  const weekday = d.toLocaleDateString("en-GB", { weekday: "long" });
-  const date = d.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
-  return `${weekday} ${date}`;
+/** "21:40" */
+export function timeOf(at: number): string {
+  return new Date(at).toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+export interface DiaryDay<T> {
+  key: string;
+  /** "28" */
+  date: string;
+  /** "Mon" */
+  weekday: string;
+  pages: T[];
+}
+export interface DiaryMonth<T> {
+  /** "January", or "December 2026" once it is not this year. */
+  name: string;
+  days: DiaryDay<T>[];
+}
+
+/** Lays pages out the way a diary does: by month, then by day, newest first. */
+export function diaryMonths<T extends { at: number }>(
+  pages: T[],
+  now: number,
+): DiaryMonth<T>[] {
+  const thisYear = new Date(now).getFullYear();
+  const months: DiaryMonth<T>[] = [];
+  for (const page of [...pages].sort((a, b) => b.at - a.at)) {
+    const when = new Date(page.at);
+    const name = when.toLocaleDateString("en-GB", {
+      month: "long",
+      ...(when.getFullYear() !== thisYear ? { year: "numeric" } : {}),
+    });
+    let month = months.at(-1);
+    if (month?.name !== name) months.push((month = { name, days: [] }));
+    const key = when.toDateString();
+    let day = month.days.at(-1);
+    if (day?.key !== key) {
+      day = {
+        key,
+        date: String(when.getDate()),
+        weekday: when.toLocaleDateString("en-GB", { weekday: "short" }),
+        pages: [],
+      };
+      month.days.push(day);
+    }
+    day.pages.push(page);
+  }
+  return months;
+}
+
+/** How far the Sun has carried the person around the galaxy since a page was written. */
+export function carriedSince(at: number, now: number): string | null {
+  if (now - at < 2 * 3_600_000) return null;
+  const km = galaxyDistanceKm(new Date(at), new Date(now));
+  return `Since you wrote this, you have come ${bigKmWords(km)} km around the Milky Way.`;
+}
+
+/** The sentences on a page that are short enough to travel as a note. */
+export function linesToSend(text: string, max: number): string[] {
+  const lines = text
+    .split(/(?<=[.!?…]["'’”)]*)\s+|\n+/u)
+    .map((s) => s.trim())
+    .filter((s) => /[\p{L}\p{N}]/u.test(s));
+  return [...new Set(lines)].filter((s) => s.length <= max);
 }
 
 export const KEPT_LINE =
-  "It stays on this phone, unless you send it to the stars.";
+  "What you write stays on this phone, unless you send it to the stars.";
 export const LET_GO_KEPT_ASK =
   "Let this go? It will be deleted from your phone for good.";
+export const CHOOSE_A_LINE =
+  "A note to the stars is one short line. The page itself stays in your diary.";
 export const TOO_LONG_TO_SEND = (max: number) =>
-  `You can keep this, but it is too long to send. A note to the stars travels as one line of ${max} characters.`;
+  `Every sentence here is longer than ${max} characters, which is as much as a note can carry. Write a shorter line and send that.`;

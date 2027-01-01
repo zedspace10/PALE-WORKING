@@ -464,6 +464,15 @@ export function arrivalWords(dest: Destination): string {
   return `arrives in ${years} years${months ? ` ${months} ${months === 1 ? "month" : "months"}` : ""}`;
 }
 
+/** "8 years 7 months", "12 minutes": how long the light takes to get there. */
+export function journeyWords(dest: Destination): string {
+  return arrivalWords(dest).replace(/^arrives in (about )?/, "");
+}
+
+export function hasArrived(note: Note, now: number): boolean {
+  return (now - note.sentAt) / 1000 >= travelSeconds(destinationOf(note));
+}
+
 export function formatKm(km: number): string {
   if (km < 1e9) return `${Math.round(km).toLocaleString("en-GB")} km`;
   if (km < 1e12) return `${(km / 1e9).toFixed(1)} billion km`;

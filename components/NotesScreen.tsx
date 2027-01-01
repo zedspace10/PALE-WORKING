@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Location from "expo-location";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Keyboard,
@@ -9,29 +9,33 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { LightSignal } from "@/components/LightSignal";
+import { ChooseLine } from "@/components/diary/ChooseLine";
+import { DiaryPages } from "@/components/diary/DiaryPages";
+import { DiaryTop } from "@/components/diary/DiaryTop";
+import { KeptPage } from "@/components/diary/KeptPage";
+import { AimLight, SentNote } from "@/components/diary/SentNote";
+import { diary } from "@/components/diary/styles";
+import type { Written } from "@/components/diary/types";
+import { WhereTo } from "@/components/diary/WhereTo";
+import { WritingPage } from "@/components/diary/WritingPage";
 import { SolidButton } from "@/components/SolidButton";
+import { StarField } from "@/components/StarField";
 import {
+  dayOf,
+  DRAFT_STORAGE_KEY,
   JOURNAL_STORAGE_KEY,
   KEPT_LINE,
-  keptOnWords,
-  LET_GO_KEPT_ASK,
-  MAX_JOURNAL_ENTRY,
   newEntry,
-  pageDate,
   parseJournal,
-  TOO_LONG_TO_SEND,
+  weekdayOf,
   withoutEntry,
   withWords,
   type JournalEntry,
 } from "@/constants/journal";
-import { StarField } from "@/components/StarField";
 import {
   LOCATION_CACHE_KEY,
   parseCachedLocation,
@@ -40,23 +44,13 @@ import {
 } from "@/constants/location";
 import {
   aimAt,
-  CATEGORIES,
-  resolveDestination,
-  type DestinationKind,
-  arrivalWords,
   DEFAULT_DESTINATION,
-  DESTINATIONS,
   destinationOf,
-  formatKm,
-  heightWords,
-  kmTravelled,
-  LET_GO_ASK,
   LET_GO_DONE,
   MAX_NOTE_LINE,
   newNote,
   NOTES_STORAGE_KEY,
   parseNotes,
-  progressWords,
   withoutNote,
   type Aim,
   type Note,
@@ -99,100 +93,233 @@ async function findWhere(): Promise<Coordinates | null> {
   }
 }
 
-type Written = { id: string; at: number; entry?: JournalEntry; note?: Note };
-
-// Write first, then keep it or send it. Choosing where only comes after "Send it".
-type Stage = "compose" | "where" | "sent" | "aim" | "light";
-
-const capitalise = (text: string) =>
-  text.charAt(0).toUpperCase() + text.slice(1);
-
-/** "It has left Earth." just after sending; after that, when it was sent, so it is clear which. */
-function sentHeading(sentAt: number, now: number): string {
-  if (now - sentAt < 10 * 60_000) return "It has left Earth.";
-  const when = keptOnWords(sentAt, now);
-  return when === "Today" || when === "Yesterday"
-    ? `You sent it ${when.toLowerCase()}.`
-    : `You sent it on ${when}.`;
-}
+/**
+ * One thing on the screen at a time: the diary, a page being written, a page being read, a line
+ * being chosen, a place being chosen, or a page that was sent and its light.
+ */
+type Stage = "diary" | "write" | "page" | "line" | "where" | "sent" | "aim";
 
 /**
- * Send a note to the universe: the Notes tab.
+ * The Notes tab: a diary. Each page stays on the phone, or goes out to the stars.
  */
 export function NotesScreen() {
   const router = useRouter();
+  const navigation = useNavigation();
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const topPad = Platform.OS === "web" ? 24 : insets.top;
-  // Room for the tab bar under the last note
+  const topPad = (Platform.OS === "web" ? 24 : insets.top) + 12;
+  // Room for the tab bar under the last thing on the screen
   const bottomPad = (Platform.OS === "web" ? 34 : insets.bottom) + 70;
 
-  const [notes, setNotes] = useState<Note[]>([]);
-  const [line, setLine] = useState("");
-  const [to, setTo] = useState(DEFAULT_DESTINATION);
-  // Which kind of place the picker shows; follows the chosen place.
-  const kindOf = (id: string): DestinationKind =>
-    DESTINATIONS.find((d) => d.id === id)?.kind ?? "star";
-  const [kind, setKind] = useState<DestinationKind>(
-    kindOf(DEFAULT_DESTINATION),
-  );
-  useEffect(() => setKind(kindOf(to)), [to]);
-  const [stage, setStage] = useState<Stage>("compose");
-  const [current, setCurrent] = useState<Note | null>(null);
-  const [aim, setAim] = useState<Aim | null | "none">(null);
+  const [stage, setStage] = useState<Stage>("diary");
   const [now, setNow] = useState(Date.now());
-
   const scrollRef = useRef<ScrollView>(null);
-
-  // A milestone notification opens the note it is about.
-  const params = useLocalSearchParams<{
-    note?: string;
-    opened?: string;
-  }>();
   useResetScrollOnFocus(scrollRef);
 
   const [journal, setJournal] = useState<JournalEntry[]>([]);
-  // The page from the diary that is open for changing or sending. Null is today's new page.
-  const [turnedTo, setTurnedTo] = useState<JournalEntry | null>(null);
-  // Anything half written on today's page waits here while an older page is open.
-  const halfWritten = useRef("");
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  // Today's page while it is being written. It is saved as it is typed.
+  const [draft, setDraft] = useState("");
+  const saveDraft = (words: string) => {
+    setDraft(words);
+    (words
+      ? AsyncStorage.setItem(DRAFT_STORAGE_KEY, words)
+      : AsyncStorage.removeItem(DRAFT_STORAGE_KEY)
+    ).catch(() => undefined);
+  };
+  // The kept page or the sent one that is open. Neither means today's page.
+  const [entry, setEntry] = useState<JournalEntry | null>(null);
+  const [note, setNote] = useState<Note | null>(null);
+  // An older page's words while they are being changed.
+  const [changed, setChanged] = useState("");
+  // What is about to be sent: the whole page, or one line of a page that stays.
+  const [sending, setSending] = useState<{
+    words: string;
+    whole: boolean;
+    from: Stage;
+  } | null>(null);
+  const [to, setTo] = useState(DEFAULT_DESTINATION);
+  const [aim, setAim] = useState<Aim | null | "none">(null);
+
+  useEffect(() => {
+    Promise.all(
+      [NOTES_STORAGE_KEY, JOURNAL_STORAGE_KEY, DRAFT_STORAGE_KEY].map((key) =>
+        AsyncStorage.getItem(key).catch(() => null),
+      ),
+    ).then(([sent, kept, half]) => {
+      setNotes(parseNotes(sent));
+      setJournal(parseJournal(kept));
+      setDraft((typed) => typed || (half ?? ""));
+      setLoaded(true);
+    });
+  }, []);
+
+  // The distance of an open note counts up; everywhere else the time only needs to be about right.
+  useEffect(() => {
+    setNow(Date.now());
+    const id = setInterval(
+      () => setNow(Date.now()),
+      stage === "sent" ? 1000 : 30_000,
+    );
+    return () => clearInterval(id);
+  }, [stage]);
+
+  const show = (next: Stage) => {
+    Keyboard.dismiss();
+    setStage(next);
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
+  const toDiary = () => {
+    setEntry(null);
+    setNote(null);
+    setSending(null);
+    show("diary");
+  };
+
+  // A milestone notification opens the note it is about, once, after the notes have loaded.
+  const params = useLocalSearchParams<{ note?: string; opened?: string }>();
+  const openedFrom = useRef<string | null>(null);
+  useEffect(() => {
+    const wanted = typeof params.note === "string" ? params.note : undefined;
+    const key = `${params.opened ?? ""}:${wanted ?? ""}`;
+    if (!wanted || openedFrom.current === key) return;
+    const found = notes.find((n) => n.id === wanted);
+    if (!found) return;
+    openedFrom.current = key;
+    setEntry(null);
+    setNote(found);
+    setStage("sent");
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [params.note, params.opened, notes]);
+
   const saveJournal = (next: JournalEntry[]) => {
     setJournal(next);
     AsyncStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(next)).catch(
       () => undefined,
     );
   };
-
-  useEffect(() => {
-    AsyncStorage.getItem(NOTES_STORAGE_KEY)
-      .then((raw) => setNotes(parseNotes(raw)))
-      .catch(() => undefined);
-    AsyncStorage.getItem(JOURNAL_STORAGE_KEY)
-      .then((raw) => setJournal(parseJournal(raw)))
-      .catch(() => undefined);
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  // Each notification is opened once, after the notes have loaded.
-  const openedFrom = useRef<string | null>(null);
-  useEffect(() => {
-    const wanted = typeof params.note === "string" ? params.note : undefined;
-    const key = `${params.opened ?? ""}:${wanted ?? ""}`;
-    if (!wanted || openedFrom.current === key) return;
-    const note = notes.find((n) => n.id === wanted);
-    if (!note) return;
-    openedFrom.current = key;
-    setCurrent(note);
-    setStage("sent");
-    scrollRef.current?.scrollTo({ y: 0, animated: false });
-  }, [params.note, params.opened, notes]);
-
-  const save = (next: Note[]) => {
+  const saveNotes = (next: Note[]) => {
     setNotes(next);
     AsyncStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(next))
       .then(() => refreshNoteMilestones())
       .catch(() => undefined);
+  };
+
+  // Every page, newest first: the order they are read in and turned in.
+  const pages = useMemo<Written[]>(
+    () =>
+      [
+        ...journal.map((e) => ({ id: e.id, at: e.at, text: e.text, entry: e })),
+        ...notes.map((n) => ({
+          id: n.id,
+          at: n.sentAt,
+          text: n.text,
+          note: n,
+        })),
+      ].sort((a, b) => b.at - a.at),
+    [journal, notes],
+  );
+  const today = new Date(now).toDateString();
+  const writtenToday = pages.some(
+    (p) => new Date(p.at).toDateString() === today,
+  );
+  const open = (page: Written) => {
+    setEntry(page.entry ?? null);
+    setNote(page.note ?? null);
+    show(page.entry ? "page" : "sent");
+  };
+  const openIndex = pages.findIndex((p) => p.id === (entry?.id ?? note?.id));
+  const turn = (by: number) => {
+    const page = openIndex < 0 ? undefined : pages[openIndex + by];
+    return page ? () => open(page) : undefined;
+  };
+
+  // ── Writing ───────────────────────────────────────────────────────────────
+  const words = entry ? changed : draft;
+  /** Puts what is being written in the diary, and returns the page it became. */
+  const keepWords = (): JournalEntry => {
+    if (entry) {
+      const next = withWords(journal, entry.id, changed);
+      saveJournal(next);
+      return next.find((e) => e.id === entry.id) ?? entry;
+    }
+    const page = newEntry(draft);
+    saveJournal([page, ...journal]);
+    saveDraft("");
+    return page;
+  };
+  const keep = () => {
+    if (!words.trim()) return;
+    const page = keepWords();
+    if (entry) {
+      setEntry(page);
+      show("page");
+    } else toDiary();
+  };
+  /** Going back never loses words: today's are saved already, an older page keeps its changes. */
+  const leaveWriting = () => {
+    if (!entry) return toDiary();
+    if (changed.trim()) keep();
+    else show("page");
+  };
+
+  // Tapping Notes again while a page is open goes back to the diary.
+  const onTab = useRef(toDiary);
+  useEffect(() => {
+    onTab.current = () => {
+      if (stage === "write" && entry && changed.trim()) keepWords();
+      toDiary();
+    };
+  });
+  useEffect(
+    () =>
+      navigation.addListener("tabPress" as never, () => {
+        if (navigation.isFocused()) onTab.current();
+      }),
+    [navigation],
+  );
+
+  // ── Sending ───────────────────────────────────────────────────────────────
+  /** A short page goes as it is. A longer one is kept, and one line of it goes. */
+  const sendPage = (text: string, from: Stage) => {
+    if (text.trim().length <= MAX_NOTE_LINE) {
+      setSending({ words: text.trim(), whole: true, from });
+      show("where");
+      return;
+    }
+    if (from === "write") setEntry(keepWords());
+    show("line");
+  };
+  const send = () => {
+    if (!sending) return;
+    const sent = newNote(sending.words, to);
+    saveNotes([sent, ...notes]);
+    if (sending.whole) {
+      if (entry) saveJournal(withoutEntry(journal, entry.id));
+      else saveDraft("");
+    }
+    setSending(null);
+    setEntry(null);
+    setNote(sent);
+    setNow(Date.now());
+    show("sent");
+  };
+
+  const startAim = async () => {
+    if (!note) return;
+    show("aim");
+    setAim(null);
+    const where = await findWhere();
+    setAim(where ? aimAt(destinationOf(note), where, new Date()) : "none");
+  };
+  const lightDone = (sent: boolean) => {
+    if (sent && note) {
+      const marked = { ...note, light: true };
+      setNote(marked);
+      saveNotes(notes.map((n) => (n.id === marked.id ? marked : n)));
+    }
+    show("sent");
   };
 
   // Whether NOURI will say when each note passes a milestone; offered once a note is sent.
@@ -204,639 +331,209 @@ export function NotesScreen() {
     setMilestonesOn(await setNoteMilestones(true).catch(() => false));
   };
 
-  // Ride along with a note in the 3D universe. It is handed over inside the phone.
-  const follow = (note: Note) =>
-    router.push({ pathname: "/follow", params: { note: note.id } });
-
-  const tooLong = line.trim().length > MAX_NOTE_LINE;
-  // The one in the diary that is open, showing all of it and what can be done with it.
-  const [openId, setOpenId] = useState<string | null>(null);
-
-  const toTop = () => scrollRef.current?.scrollTo({ y: 0, animated: true });
-  /** Back to today's page, with whatever was half written on it. */
-  const backToToday = () => {
-    setLine(halfWritten.current);
-    halfWritten.current = "";
-    setTurnedTo(null);
-    setCurrent(null);
-    setStage("compose");
-  };
-  const keep = () => {
-    if (!line.trim()) return;
-    saveJournal(
-      turnedTo
-        ? withWords(journal, turnedTo.id, line)
-        : [newEntry(line), ...journal],
-    );
-    Keyboard.dismiss();
-    setOpenId(null);
-    backToToday();
-  };
-  const turnTo = (entry: JournalEntry, next: Stage) => {
-    if (!turnedTo && stage !== "sent") halfWritten.current = line;
-    setTurnedTo(entry);
-    setLine(entry.text);
-    setCurrent(null);
-    setStage(next);
-    toTop();
-  };
-  const chooseWhere = () => {
-    if (tooLong) return;
-    setStage("where");
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
-  };
-  const sendOut = (entry: JournalEntry) =>
-    turnTo(entry, entry.text.length > MAX_NOTE_LINE ? "compose" : "where");
-
-  const send = () => {
-    const text = line.trim() || "Hello from Earth.";
-    const note = newNote(text, to);
-    save([note, ...notes]);
-    if (turnedTo) saveJournal(withoutEntry(journal, turnedTo.id));
-    setTurnedTo(null);
-    setLine("");
-    setCurrent(note);
-    setStage("sent");
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
-  };
-
-  const startAim = async () => {
-    setStage("aim");
-    setAim(null);
-    const where = await findWhere();
-    if (!where || !current) {
-      setAim("none");
-      return;
-    }
-    setAim(aimAt(destinationOf(current), where, new Date()));
-  };
-
-  const lightDone = (sent: boolean) => {
-    if (sent && current) {
-      const marked = { ...current, light: true };
-      setCurrent(marked);
-      save(notes.map((n) => (n.id === marked.id ? marked : n)));
-    }
-    setStage("sent");
-  };
-
-  // Letting a note go asks once, in place, then removes it from the phone.
-  const [letGoId, setLetGoId] = useState<string | null>(null);
-  // Where to say it has gone: at the top after letting go of the note just sent, or in the list.
-  const [letGone, setLetGone] = useState<"top" | "list" | null>(null);
+  // ── Letting go ────────────────────────────────────────────────────────────
+  const [letGone, setLetGone] = useState(false);
   useEffect(() => {
     if (!letGone) return;
-    const id = setTimeout(() => setLetGone(null), 6000);
+    const id = setTimeout(() => setLetGone(false), 6000);
     return () => clearTimeout(id);
   }, [letGone]);
-  const letGo = (id: string) => {
-    if (journal.some((e) => e.id === id)) {
-      saveJournal(withoutEntry(journal, id));
-      setLetGoId(null);
-      if (turnedTo?.id === id) backToToday();
-      return;
-    }
-    save(withoutNote(notes, id));
-    setLetGoId(null);
-    setLetGone(current?.id === id ? "top" : "list");
-    if (current?.id === id) {
-      backToToday();
-      scrollRef.current?.scrollTo({ y: 0, animated: true });
-    }
-  };
 
-  const letGoControls = (id: string) =>
-    letGoId === id ? (
-      <View
-        style={[
-          styles.letGoAsk,
-          { borderColor: colors.border, backgroundColor: colors.card },
-        ]}
-      >
-        <Text style={[styles.noteMeta, { color: colors.foreground }]}>
-          {journal.some((e) => e.id === id) ? LET_GO_KEPT_ASK : LET_GO_ASK}
-        </Text>
-        <View style={styles.letGoRow}>
-          <TouchableOpacity
-            onPress={() => letGo(id)}
-            accessibilityRole="button"
-            style={styles.letGoButton}
-          >
-            <Text style={[styles.link, { color: colors.primary }]}>
-              Let it go
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => setLetGoId(null)}
-            accessibilityRole="button"
-            style={styles.letGoButton}
-          >
-            <Text style={[styles.link, { color: colors.mutedForeground }]}>
-              Keep it
-            </Text>
-          </TouchableOpacity>
-        </View>
+  const container = [styles.container, { backgroundColor: colors.background }];
+  const sky = <StarField count={70} containerOpacity={0.35} />;
+
+  if (stage === "write")
+    return (
+      <View style={container}>
+        {sky}
+        <WritingPage
+          at={entry?.at ?? now}
+          now={now}
+          words={words}
+          onWords={entry ? setChanged : saveDraft}
+          older={!!entry}
+          topPad={topPad}
+          bottomPad={bottomPad}
+          onKeep={keep}
+          onSend={() => sendPage(words, "write")}
+          onLeave={leaveWriting}
+        />
       </View>
-    ) : (
-      <TouchableOpacity
-        onPress={() => setLetGoId(id)}
-        accessibilityRole="button"
-        accessibilityHint="Removes this note from your phone"
-        style={styles.letGoButton}
-      >
-        <Text style={[styles.link, { color: colors.mutedForeground }]}>
-          Let it go
-        </Text>
-      </TouchableOpacity>
     );
 
-  const dest = current ? destinationOf(current) : null;
-  const chosen = DESTINATIONS.find((d) => d.id === to) ?? null;
-  // One diary: what was kept and what was sent, newest first, under the day it was written.
-  const days = useMemo(() => {
-    const all: Written[] = [
-      ...journal
-        .filter((e) => e.id !== turnedTo?.id)
-        .map((entry) => ({ id: entry.id, at: entry.at, entry })),
-      ...notes
-        .filter((n) => n.id !== current?.id)
-        .map((note) => ({ id: note.id, at: note.sentAt, note })),
-    ].sort((a, b) => b.at - a.at);
-    const out: { day: string; written: Written[] }[] = [];
-    for (const w of all) {
-      const day = keptOnWords(w.at, now);
-      const last = out.at(-1);
-      if (last?.day === day) last.written.push(w);
-      else out.push({ day, written: [w] });
-    }
-    return out;
-  }, [journal, notes, current, turnedTo, now]);
+  if (stage === "where" && sending)
+    return (
+      <View style={container}>
+        {sky}
+        <WhereTo
+          words={sending.words}
+          to={to}
+          onTo={setTo}
+          now={now}
+          topPad={topPad}
+          bottomPad={bottomPad}
+          onSend={send}
+          onBack={() => show(sending.from)}
+        />
+      </View>
+    );
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <StarField count={70} containerOpacity={0.35} />
+    <View style={container}>
+      {sky}
       <ScrollView
         ref={scrollRef}
         contentContainerStyle={[
-          styles.content,
-          { paddingTop: topPad + 12, paddingBottom: bottomPad + 48 },
+          diary.column,
+          { paddingTop: topPad, paddingBottom: bottomPad + 48 },
         ]}
-        keyboardShouldPersistTaps="handled"
       >
-        {letGone === "top" && (
-          <Text
-            accessibilityLiveRegion="polite"
-            style={[styles.body, { color: colors.primary }]}
-          >
-            {LET_GO_DONE}
-          </Text>
-        )}
-        {stage === "compose" && (
-          <View>
-            <Text style={[styles.date, { color: colors.mutedForeground }]}>
-              {turnedTo ? keptOnWords(turnedTo.at, now) : pageDate(now)}
-            </Text>
-            <TextInput
-              value={line}
-              onChangeText={setLine}
-              maxLength={MAX_JOURNAL_ENTRY}
-              multiline
-              scrollEnabled={false}
-              textAlignVertical="top"
-              placeholder="Write about today, or anything on your mind"
-              placeholderTextColor={colors.mutedForeground + "99"}
-              selectionColor={colors.primary}
-              accessibilityLabel={turnedTo ? "This page" : "Today's page"}
-              style={[
-                styles.page,
-                // No outline around the page in a browser; the cursor is enough.
-                Platform.OS === "web"
-                  ? ({ outlineStyle: "none" } as object)
-                  : null,
-                { color: colors.foreground },
-              ]}
-            />
-            {line.trim() || turnedTo ? (
-              <>
-                {tooLong && (
-                  <Text
-                    style={[styles.small, { color: colors.mutedForeground }]}
-                  >
-                    {TOO_LONG_TO_SEND(MAX_NOTE_LINE)}
-                  </Text>
-                )}
-                <View style={styles.choice}>
-                  <SolidButton
-                    label="Keep it"
-                    onPress={keep}
-                    disabled={!line.trim()}
-                    accessibilityHint="Saves it in your diary, on this phone only"
-                  />
-                  {!tooLong && (
-                    <TouchableOpacity
-                      onPress={chooseWhere}
-                      accessibilityRole="button"
-                      accessibilityHint="Choose where it travels"
-                      style={styles.textButton}
-                    >
-                      <Text
-                        style={[
-                          styles.textButtonWords,
-                          { color: colors.foreground },
-                        ]}
-                      >
-                        Send it to the stars
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-                  {turnedTo && (
-                    <TouchableOpacity
-                      onPress={backToToday}
-                      accessibilityRole="button"
-                      accessibilityHint="Leaves this page as it was"
-                      style={styles.textButton}
-                    >
-                      <Text
-                        style={[
-                          styles.textButtonWords,
-                          { color: colors.mutedForeground },
-                        ]}
-                      >
-                        Leave it
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-                </View>
-              </>
-            ) : (
-              <Text style={[styles.small, { color: colors.mutedForeground }]}>
-                {KEPT_LINE}
-              </Text>
-            )}
-          </View>
-        )}
-
-        {stage === "where" && (
-          <View style={styles.section}>
-            <Text style={[styles.title, { color: colors.foreground }]}>
-              Where should it go?
-            </Text>
-            <Text style={[styles.quote, { color: colors.foreground }]}>
-              {line.trim() || "Hello from Earth."}
-            </Text>
-            <Text style={[styles.label, { color: colors.mutedForeground }]}>
-              Follow it towards
-            </Text>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.kinds}
-              accessibilityRole="tablist"
-            >
-              {CATEGORIES.map((c) => {
-                const on = c.kind === kind;
-                return (
-                  <TouchableOpacity
-                    key={c.kind}
-                    onPress={() => setKind(c.kind)}
-                    accessibilityRole="tab"
-                    accessibilityState={{ selected: on }}
-                    style={[
-                      styles.kind,
-                      {
-                        borderColor: on ? colors.primary : colors.border,
-                        backgroundColor: on
-                          ? colors.glassStrong
-                          : "transparent",
-                      },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.kindText,
-                        {
-                          color: on
-                            ? colors.foreground
-                            : colors.mutedForeground,
-                        },
-                      ]}
-                    >
-                      {c.label}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
-            <View style={styles.stars}>
-              {DESTINATIONS.filter((d) => d.kind === kind).map((d) => {
-                const on = d.id === to;
-                return (
-                  <TouchableOpacity
-                    key={d.id}
-                    onPress={() => setTo(d.id)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`${d.name}, ${arrivalWords(resolveDestination(d, now))}`}
-                    accessibilityState={{ selected: on }}
-                    style={[
-                      styles.star,
-                      {
-                        borderColor: on ? colors.primary : colors.border,
-                        backgroundColor: on
-                          ? colors.glassStrong
-                          : "transparent",
-                      },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.starName,
-                        {
-                          color: on
-                            ? colors.foreground
-                            : colors.mutedForeground,
-                        },
-                      ]}
-                    >
-                      {d.short}
-                    </Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-            {chosen && (
-              <View
-                style={[
-                  styles.chosen,
-                  { borderColor: colors.border, backgroundColor: colors.card },
-                ]}
-              >
-                <Text style={[styles.chosenName, { color: colors.foreground }]}>
-                  {chosen.name}
-                </Text>
-                <Text
-                  style={[styles.chosenLine, { color: colors.mutedForeground }]}
-                >
-                  {chosen.line}{" "}
-                  {capitalise(arrivalWords(resolveDestination(chosen, now)))}.
-                </Text>
-              </View>
-            )}
-            <SolidButton
-              label={`Send it to ${chosen?.short ?? "the stars"}`}
-              onPress={send}
-            />
-            <TouchableOpacity
-              onPress={() => setStage("compose")}
-              accessibilityRole="button"
-              style={styles.secondary}
-            >
+        {stage === "diary" && loaded && (
+          <>
+            {letGone && (
               <Text
+                accessibilityLiveRegion="polite"
                 style={[
-                  styles.secondaryText,
+                  diary.body,
+                  styles.gone,
                   { color: colors.mutedForeground },
                 ]}
               >
-                Back
+                {LET_GO_DONE}
               </Text>
-            </TouchableOpacity>
-          </View>
+            )}
+            <Pressable
+              onPress={() => show("write")}
+              accessibilityRole="button"
+              accessibilityLabel="Today's page"
+              accessibilityHint="Opens it to write"
+              style={styles.today}
+            >
+              <Text style={[diary.weekday, { color: colors.mutedForeground }]}>
+                {weekdayOf(now)}
+              </Text>
+              <Text
+                accessibilityRole="header"
+                style={[diary.date, { color: colors.foreground }]}
+              >
+                {dayOf(now, now)}
+              </Text>
+              <Text
+                numberOfLines={6}
+                style={[
+                  diary.words,
+                  styles.prompt,
+                  {
+                    color: draft.trim()
+                      ? colors.foreground
+                      : colors.mutedForeground,
+                  },
+                ]}
+              >
+                {draft.trim() || "How was today? What is on your mind?"}
+              </Text>
+            </Pressable>
+            <SolidButton
+              label={
+                draft.trim()
+                  ? "Carry on writing"
+                  : writtenToday
+                    ? "Write some more"
+                    : "Write today’s page"
+              }
+              onPress={() => show("write")}
+            />
+            {pages.length === 0 && (
+              <Text
+                style={[
+                  diary.small,
+                  styles.kept,
+                  { color: colors.mutedForeground },
+                ]}
+              >
+                {KEPT_LINE}
+              </Text>
+            )}
+            <DiaryPages pages={pages} now={now} onOpen={open} />
+          </>
         )}
 
-        {current &&
-          dest &&
-          (stage === "sent" || stage === "aim" || stage === "light") && (
-            <View style={styles.section}>
-              <Text style={[styles.title, { color: colors.foreground }]}>
-                {sentHeading(current.sentAt, now)}
-              </Text>
-              <Text style={[styles.pageText, { color: colors.foreground }]}>
-                {current.text}
-              </Text>
-              <Text style={[styles.far, { color: colors.foreground }]}>
-                It is {formatKm(kmTravelled(current.sentAt, now))} away,{" "}
-                {progressWords(current, now)}, on its way to {dest.name}.
-              </Text>
-              <Text style={[styles.body, { color: colors.mutedForeground }]}>
-                It travels at the speed of light, and {arrivalWords(dest)}.
-              </Text>
-
-              {stage === "sent" && (
-                <View style={styles.actions}>
-                  <SolidButton
-                    label="Follow it"
-                    onPress={() => follow(current)}
-                  />
-                  {!current.light && (
-                    <TouchableOpacity
-                      onPress={startAim}
-                      accessibilityRole="button"
-                      style={styles.textButton}
-                    >
-                      <Text
-                        style={[
-                          styles.textButtonWords,
-                          { color: colors.foreground },
-                        ]}
-                      >
-                        Send it with real light too
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-                  {current.light && (
-                    <Text style={[styles.body, { color: colors.primary }]}>
-                      You also sent it as real light from your phone.
-                    </Text>
-                  )}
-                  {milestonesOn === false && (
-                    <TouchableOpacity
-                      onPress={turnOnMilestones}
-                      accessibilityRole="button"
-                      style={styles.textButton}
-                    >
-                      <Text
-                        style={[
-                          styles.textButtonWords,
-                          { color: colors.foreground },
-                        ]}
-                      >
-                        Tell me as it passes each milestone
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-                  {milestonesOn === true && (
-                    <Text
-                      style={[styles.body, { color: colors.mutedForeground }]}
-                    >
-                      {dest.planet
-                        ? "NOURI will tell you when it arrives."
-                        : `NOURI will tell you as it passes each milestone, and each year it travels${dest.ly <= 100 ? ", until it arrives" : ""}.`}
-                    </Text>
-                  )}
-                  <TouchableOpacity
-                    onPress={backToToday}
-                    accessibilityRole="button"
-                    style={styles.textButton}
-                  >
-                    <Text
-                      style={[
-                        styles.textButtonWords,
-                        { color: colors.foreground },
-                      ]}
-                    >
-                      Write more
-                    </Text>
-                  </TouchableOpacity>
-                  {letGoControls(current.id)}
-                </View>
-              )}
-
-              {stage === "aim" && (
-                <View style={styles.actions}>
-                  {aim === null && (
-                    <Text
-                      style={[styles.body, { color: colors.mutedForeground }]}
-                    >
-                      Finding {dest.name} in your sky…
-                    </Text>
-                  )}
-                  {aim !== null && aim !== "none" && aim.kind === "up" && (
-                    <Text style={[styles.aim, { color: colors.foreground }]}>
-                      Face {aim.direction}, and point the phone{" "}
-                      {heightWords(aim.alt)}. {dest.name} is there, whether or
-                      not you can see it.
-                    </Text>
-                  )}
-                  {aim !== null && aim !== "none" && aim.kind === "below" && (
-                    <Text style={[styles.aim, { color: colors.foreground }]}>
-                      {dest.name} is below your horizon right now
-                      {aim.risesAt
-                        ? `, and rises at about ${aim.risesAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
-                        : ""}
-                      . You can send the light then, or point it straight up
-                      now, and it will travel out among the stars all the same.
-                    </Text>
-                  )}
-                  {aim === "none" && (
-                    <Text style={[styles.aim, { color: colors.foreground }]}>
-                      Without your location NOURI cannot tell where {dest.name}{" "}
-                      is tonight. Point the phone straight up instead; the light
-                      will travel out among the stars all the same.
-                    </Text>
-                  )}
-                  {aim !== null && (
-                    <LightSignal line={current.text} onDone={lightDone} />
-                  )}
-                  <TouchableOpacity
-                    onPress={() => setStage("sent")}
-                    accessibilityRole="button"
-                    style={styles.secondary}
-                  >
-                    <Text
-                      style={[
-                        styles.secondaryText,
-                        { color: colors.mutedForeground },
-                      ]}
-                    >
-                      Not now
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              )}
-            </View>
-          )}
-
-        {letGone === "list" && (
-          <Text
-            accessibilityLiveRegion="polite"
-            style={[styles.body, { color: colors.primary }]}
-          >
-            {LET_GO_DONE}
-          </Text>
+        {stage === "page" && entry && (
+          <>
+            <DiaryTop
+              onBack={toDiary}
+              turns={pages.length > 1}
+              onEarlier={turn(1)}
+              onLater={turn(-1)}
+            />
+            <KeptPage
+              entry={entry}
+              now={now}
+              onChange={() => {
+                setChanged(entry.text);
+                show("write");
+              }}
+              onSend={() => sendPage(entry.text, "page")}
+              onLetGo={() => {
+                saveJournal(withoutEntry(journal, entry.id));
+                toDiary();
+              }}
+            />
+          </>
         )}
 
-        {stage !== "aim" &&
-          stage !== "where" &&
-          days.map(({ day, written }) => (
-            <View key={day} style={styles.day}>
-              <Text style={[styles.date, { color: colors.mutedForeground }]}>
-                {day}
-              </Text>
-              {written.map((w) => {
-                const text = w.entry?.text ?? w.note!.text;
-                const open = openId === w.id;
-                const d = w.note ? destinationOf(w.note) : null;
-                return (
-                  <View key={w.id} style={styles.written}>
-                    <Pressable
-                      onPress={() => {
-                        setOpenId(open ? null : w.id);
-                        setLetGoId(null);
-                      }}
-                      accessibilityRole="button"
-                      accessibilityState={{ expanded: open }}
-                      accessibilityHint="Shows what you can do with it"
-                    >
-                      <Text
-                        numberOfLines={open ? undefined : 6}
-                        style={[styles.entry, { color: colors.foreground }]}
-                      >
-                        {text}
-                      </Text>
-                    </Pressable>
-                    {w.note && d ? (
-                      <Text
-                        style={[
-                          styles.small,
-                          { color: colors.mutedForeground },
-                        ]}
-                      >
-                        On its way to {d.name},{" "}
-                        {formatKm(kmTravelled(w.note.sentAt, now))} out.{" "}
-                        <Text
-                          onPress={() => follow(w.note!)}
-                          accessibilityRole="button"
-                          style={{ color: colors.primary }}
-                        >
-                          Follow it
-                        </Text>
-                      </Text>
-                    ) : null}
-                    {open && (
-                      <View style={styles.choice}>
-                        {w.entry && letGoId !== w.id && (
-                          <TouchableOpacity
-                            onPress={() => turnTo(w.entry!, "compose")}
-                            accessibilityRole="button"
-                            style={styles.letGoButton}
-                          >
-                            <Text
-                              style={[styles.link, { color: colors.primary }]}
-                            >
-                              Change it
-                            </Text>
-                          </TouchableOpacity>
-                        )}
-                        {w.entry && letGoId !== w.id && (
-                          <TouchableOpacity
-                            onPress={() => sendOut(w.entry!)}
-                            accessibilityRole="button"
-                            style={styles.letGoButton}
-                          >
-                            <Text
-                              style={[styles.link, { color: colors.primary }]}
-                            >
-                              Send it to the stars
-                            </Text>
-                          </TouchableOpacity>
-                        )}
-                        {letGoControls(w.id)}
-                      </View>
-                    )}
-                  </View>
-                );
-              })}
-            </View>
-          ))}
+        {stage === "line" && entry && (
+          <>
+            <DiaryTop
+              onBack={() => show("page")}
+              backLabel="Back to this page"
+            />
+            <ChooseLine
+              text={entry.text}
+              onChoose={(line) => {
+                setSending({ words: line, whole: false, from: "line" });
+                show("where");
+              }}
+            />
+          </>
+        )}
+
+        {stage === "sent" && note && (
+          <>
+            <DiaryTop
+              onBack={toDiary}
+              turns={pages.length > 1}
+              onEarlier={turn(1)}
+              onLater={turn(-1)}
+            />
+            <SentNote
+              note={note}
+              now={now}
+              milestonesOn={milestonesOn}
+              onMilestones={turnOnMilestones}
+              // Ride along with it in the 3D universe. It is handed over inside the phone.
+              onFollow={() =>
+                router.push({ pathname: "/follow", params: { note: note.id } })
+              }
+              onLight={startAim}
+              onLetGo={() => {
+                saveNotes(withoutNote(notes, note.id));
+                setLetGone(true);
+                toDiary();
+              }}
+            />
+          </>
+        )}
+
+        {stage === "aim" && note && (
+          <>
+            <DiaryTop
+              onBack={() => show("sent")}
+              backLabel="Back to this page"
+            />
+            <AimLight note={note} aim={aim} onDone={lightDone} />
+          </>
+        )}
       </ScrollView>
     </View>
   );
@@ -844,116 +541,8 @@ export function NotesScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  content: {
-    alignSelf: "center",
-    gap: 28,
-    maxWidth: 620,
-    paddingHorizontal: 24,
-    width: "100%",
-  },
-  section: { gap: 14 },
-  actions: { gap: 12, marginTop: 8 },
-  title: {
-    fontSize: 28,
-    lineHeight: 34,
-    fontFamily: "Marcellus_400Regular",
-  },
-  body: { fontSize: 16, lineHeight: 25, fontFamily: "Marcellus_400Regular" },
-  aim: {
-    fontSize: 18,
-    lineHeight: 28,
-    fontFamily: "Marcellus_400Regular",
-  },
-  quote: {
-    fontSize: 18,
-    lineHeight: 28,
-    fontFamily: "Marcellus_400Regular",
-  },
-  label: { fontSize: 14, fontFamily: "Marcellus_400Regular" },
-  kinds: { gap: 8, paddingVertical: 2 },
-  kind: {
-    borderRadius: 18,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 36,
-    paddingHorizontal: 14,
-  },
-  kindText: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
-  stars: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  star: {
-    alignItems: "center",
-    borderRadius: 22,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 44,
-    paddingHorizontal: 16,
-  },
-  starName: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
-  chosen: { borderRadius: 16, borderWidth: 1, gap: 4, padding: 16 },
-  chosenName: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
-  chosenLine: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontFamily: "Marcellus_400Regular",
-  },
-  secondary: { justifyContent: "center", minHeight: 44 },
-  secondaryText: { fontSize: 16, fontFamily: "Marcellus_400Regular" },
-  noteMeta: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontFamily: "Marcellus_400Regular",
-  },
-  letGoRow: { flexDirection: "row", gap: 20, alignItems: "center" },
-  letGoButton: { minHeight: 44, justifyContent: "center" },
-  letGoAsk: { borderRadius: 14, borderWidth: 1, gap: 4, padding: 14 },
-  link: {
-    fontSize: 16,
-    lineHeight: 23,
-    fontFamily: "Marcellus_400Regular",
-  },
-  // The diary: the date, then the page, with nothing drawn around it.
-  date: { fontSize: 16, lineHeight: 23, fontFamily: "Marcellus_400Regular" },
-  page: {
-    fontSize: 23,
-    lineHeight: 33,
-    fontFamily: "Marcellus_400Regular",
-    minHeight: 150,
-    paddingHorizontal: 0,
-    paddingTop: 10,
-    paddingBottom: 14,
-  },
-  pageText: {
-    fontSize: 23,
-    lineHeight: 33,
-    fontFamily: "Marcellus_400Regular",
-  },
-  far: {
-    fontSize: 18,
-    lineHeight: 27,
-    fontFamily: "Marcellus_400Regular",
-    fontVariant: ["tabular-nums"],
-    marginTop: 8,
-  },
-  small: {
-    fontSize: 15,
-    lineHeight: 22,
-    fontFamily: "Marcellus_400Regular",
-  },
-  choice: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-    columnGap: 22,
-    rowGap: 4,
-    marginTop: 8,
-  },
-  textButton: { minHeight: 44, justifyContent: "center" },
-  textButtonWords: { fontSize: 17, fontFamily: "Marcellus_400Regular" },
-  day: { gap: 14, marginTop: 14 },
-  written: { gap: 10, marginBottom: 14 },
-  entry: {
-    fontSize: 18,
-    lineHeight: 27,
-    fontFamily: "Marcellus_400Regular",
-  },
+  gone: { marginBottom: 20 },
+  today: { paddingTop: 8, paddingBottom: 24 },
+  kept: { marginTop: 20 },
+  prompt: { marginTop: 16 },
 });
