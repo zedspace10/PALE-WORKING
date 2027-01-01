@@ -79,13 +79,15 @@ describe("The You tab", () => {
   const facts = read("constants/youFacts.ts");
   const card = read("components/ShareYourNumbers.tsx");
 
-  it("opens on the galaxy, then how far you have moved, your next birthday, and three things to open", () => {
+  it("opens on the galaxy, then how far you have moved, the journey, a birthday if it is today, and the rest in rows", () => {
     const order = [
       "<YouAreHere",
       "<SinceYouOpened",
-      "<NextBirthday",
+      "<JourneyCard",
+      "<BirthdayToday",
       "Your age on each planet",
       "Go back in time",
+      "<ShareYourNumbers",
       "Reminders",
     ].map((part) =>
       you.indexOf(
@@ -95,7 +97,6 @@ describe("The You tab", () => {
     );
     expect(order.every((at) => at > 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(you).toContain("<ShareYourNumbers");
   });
 
   it("counts up at the Sun's speed, and labels the galaxy as an illustration", () => {

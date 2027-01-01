@@ -53,7 +53,7 @@ interface Props {
 /** The Milky Way, slowly turning, with a white dot for you. Tap, and fall into it: the Sun, then Earth. */
 export function YouAreHere({ topPad, stop, onStop, orbit, lap }: Props) {
   const colors = useColors();
-  const { width } = useWindowDimensions();
+  const { width, height: screen } = useWindowDimensions();
   const reduceMotion = useReducedMotion();
   const moving = useHomeHeroMotionActive(reduceMotion);
   const turn = useRef(new Animated.Value(0)).current;
@@ -63,8 +63,8 @@ export function YouAreHere({ topPad, stop, onStop, orbit, lap }: Props) {
   const at = useRef(0);
   const [resting, setResting] = useState(true);
 
-  // Wide enough that the arms run off both sides, but never enormous on an iPad.
-  const size = Math.min(width * 1.22, 640);
+  // As wide as the screen where there is room, and never so tall that the number below is hidden.
+  const size = Math.min(width * 1.22, screen * 0.47, 640);
   const height = topPad + size * 0.9;
   const middle: Point = { x: width / 2, y: topPad + size * 0.46 };
   const heroCentre: Point = { x: width / 2, y: height / 2 };
@@ -168,8 +168,9 @@ export function YouAreHere({ topPad, stop, onStop, orbit, lap }: Props) {
   const r = SUN_FROM_CENTRE * size;
   const intoSun = zoomInto(0, 1, sunAt(turned), middle, heroCentre, 20);
 
-  const orbitSize = Math.min(width * 0.84, 420);
+  const orbitSize = Math.min(width * 0.84, size * 0.84, 420);
   const orbitR = orbitSize / 2 - 12;
+  const earthSize = Math.min(width * 0.7, size * 0.7);
   const angle = orbit * Math.PI * 2;
   const earth: Point = {
     x: orbitSize / 2 - orbitR * Math.sin(angle),
@@ -394,8 +395,8 @@ export function YouAreHere({ topPad, stop, onStop, orbit, lap }: Props) {
             pointerEvents="none"
             style={{
               position: "absolute",
-              left: middle.x - width * 0.35,
-              top: middle.y - width * 0.35,
+              left: middle.x - earthSize / 2,
+              top: middle.y - earthSize / 2,
               opacity: over([1.28, 1.42], [0, 1]),
               transform: [
                 { translateX: over(intoEarth.input, intoEarth.awayX) },
@@ -409,7 +410,7 @@ export function YouAreHere({ topPad, stop, onStop, orbit, lap }: Props) {
               ],
             }}
           >
-            <EarthGlobe diameter={width * 0.7} />
+            <EarthGlobe diameter={earthSize} />
           </Animated.View>
         </View>
         <Animated.View
@@ -426,7 +427,13 @@ export function YouAreHere({ topPad, stop, onStop, orbit, lap }: Props) {
         </Text>
       </Pressable>
 
-      <View style={styles.stops} accessibilityRole="tablist">
+      <View
+        style={[
+          styles.stops,
+          { borderColor: colors.border, backgroundColor: colors.card },
+        ]}
+        accessibilityRole="tablist"
+      >
         {YOU_STOPS.map((name, i) => {
           const chosen = i === stop;
           return (
@@ -437,10 +444,7 @@ export function YouAreHere({ topPad, stop, onStop, orbit, lap }: Props) {
               accessibilityState={{ selected: chosen }}
               style={[
                 styles.stop,
-                {
-                  borderColor: chosen ? colors.primary : colors.luminousBorder,
-                  backgroundColor: chosen ? colors.glassStrong : "transparent",
-                },
+                chosen ? { backgroundColor: colors.glassStrong } : null,
               ]}
             >
               <Text
@@ -515,8 +519,8 @@ const styles = StyleSheet.create({
   fade: { position: "absolute", left: 0, right: 0, bottom: 0, height: 110 },
   credit: {
     position: "absolute",
-    right: 28,
-    left: 28,
+    right: 24,
+    left: 24,
     bottom: 0,
     fontSize: 12,
     lineHeight: 16,
@@ -524,16 +528,18 @@ const styles = StyleSheet.create({
   },
   stops: {
     flexDirection: "row",
-    gap: 10,
-    paddingHorizontal: 28,
-    marginTop: 16,
+    padding: 4,
+    borderWidth: 1,
+    borderRadius: 26,
+    marginHorizontal: 24,
+    marginTop: 8,
   },
   stop: {
-    borderWidth: 1,
+    flex: 1,
     borderRadius: 22,
     minHeight: 44,
+    alignItems: "center",
     justifyContent: "center",
-    paddingHorizontal: 18,
   },
   stopText: { fontSize: 16, fontFamily: "Jost_500Medium" },
 });

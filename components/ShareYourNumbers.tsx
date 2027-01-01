@@ -57,12 +57,12 @@ export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
         disabled={busy}
         accessibilityRole="button"
         accessibilityHint="Makes a picture of your numbers to share"
-        style={styles.button}
+        style={[styles.button, { borderColor: colors.border }]}
       >
-        <Feather name="share" size={16} color={colors.primary} />
-        <Text style={[styles.buttonText, { color: colors.primary }]}>
-          {busy ? "Making your picture" : "Share these numbers"}
+        <Text style={[styles.buttonText, { color: colors.foreground }]}>
+          {busy ? "Making your picture" : "Share how far you have come"}
         </Text>
+        <Feather name="share" size={17} color={colors.mutedForeground} />
       </TouchableOpacity>
       {problem ? (
         <Text style={[styles.problem, { color: colors.mutedForeground }]}>
@@ -135,11 +135,11 @@ const styles = StyleSheet.create({
   button: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    paddingVertical: 10,
-    alignSelf: "flex-start",
+    justifyContent: "space-between",
+    minHeight: 56,
+    borderTopWidth: 1,
   },
-  buttonText: { fontSize: 16, fontFamily: "Jost_500Medium" },
+  buttonText: { fontSize: 18, lineHeight: 25, fontFamily: "Jost_500Medium" },
   problem: {
     fontSize: 14,
     fontFamily: "Jost_400Regular",

@@ -13,12 +13,6 @@ import {
 } from "@/constants/youFacts";
 import { useColors } from "@/hooks/useColors";
 
-const WHERE = [
-  "around the Milky Way.",
-  "around the Sun.",
-  "as Earth turns.",
-] as const;
-
 interface Props {
   stop: YouStop;
   /** Their latitude, only if they have already shared it for Tonight's Sky. */
@@ -41,53 +35,44 @@ export function SinceYouOpened({ stop, lat, lap }: Props) {
     }, []),
   );
 
-  const note =
+  // One sentence: what the number is, and how fast. On the Sun's stop, where they are in their lap.
+  const words =
     stop === 0
-      ? `About ${SUN_GALACTIC_KM_S} km every second.`
+      ? `around the Milky Way since you opened this page, at ${SUN_GALACTIC_KM_S} km a second.`
       : stop === 1
-        ? `About ${Math.round(EARTH_ORBIT_KM_S)} km every second.${
+        ? `around the Sun since you opened this page, at ${Math.round(EARTH_ORBIT_KM_S)} km a second.${
             lap
-              ? ` You are ${lap.daysIn} ${lap.daysIn === 1 ? "day" : "days"} into your ${ordinal(lap.number)} lap.`
+              ? `\nYou are ${lap.daysIn} ${lap.daysIn === 1 ? "day" : "days"} into your ${ordinal(lap.number)} lap.`
               : ""
           }`
         : lat === null
-          ? `That is at the equator, at about ${earthSpinPerHour(0)} km an hour. The closer you are to a pole, the slower you turn.`
-          : `About ${earthSpinPerHour(lat)} km an hour, where you are.`;
+          ? `as Earth turned since you opened this page, at ${earthSpinPerHour(0)} km an hour on the equator. Nearer a pole, it is less.`
+          : `as Earth turned since you opened this page, at ${earthSpinPerHour(lat)} km an hour where you are.`;
 
   return (
     <View
       style={styles.wrap}
       accessible
-      accessibilityLabel={`Since you opened this page, you have been moving ${WHERE[stop]} ${note}`}
+      accessibilityLabel={`You have been moving ${words}`}
     >
-      <Text style={[styles.line, { color: colors.mutedForeground }]}>
-        Since you opened this page, you moved
-      </Text>
       <Text style={[styles.km, { color: colors.foreground }]}>
         {kmAtStop(stop, ms, lat)} km
       </Text>
       <Text style={[styles.line, { color: colors.mutedForeground }]}>
-        {WHERE[stop]}
+        {words}
       </Text>
-      <Text style={[styles.note, { color: colors.foreground }]}>{note}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  // Room for the longest note, so the page below never jumps between stops.
-  wrap: { marginTop: 14, marginBottom: 24, minHeight: 174 },
-  line: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
+  // Room for the longest sentence, so the page below never jumps between stops.
+  wrap: { marginTop: 12, marginBottom: 16, minHeight: 130 },
+  line: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
   km: {
-    fontSize: 52,
-    lineHeight: 62,
+    fontSize: 48,
+    lineHeight: 58,
     fontFamily: "Jost_500Medium",
     fontVariant: ["lining-nums", "tabular-nums"],
-  },
-  note: {
-    fontSize: 16,
-    lineHeight: 24,
-    fontFamily: "Jost_400Regular",
-    marginTop: 14,
   },
 });

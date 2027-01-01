@@ -12,8 +12,8 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { MagicalAction } from "@/components/MagicalSurface";
+import { BirthdayToday } from "@/components/BirthdayToday";
 import { JourneyCard } from "@/components/JourneyCard";
-import { NextBirthday } from "@/components/NextBirthday";
 import { PlanetAges } from "@/components/PlanetAges";
 import { PictureCredits } from "@/components/PictureCredits";
 import { ShareYourNumbers } from "@/components/ShareYourNumbers";
@@ -27,6 +27,11 @@ import {
   getPersonalTravelMetrics,
   parseBirthdayInput,
 } from "@/constants/personalInsights";
+import {
+  comingBirthdays,
+  comingWords,
+  whenWords,
+} from "@/constants/planetBirthdays";
 import {
   currentLap,
   galaxyDistanceKm,
@@ -99,6 +104,8 @@ export default function YouScreen() {
 
   const metrics = birthday ? getPersonalTravelMetrics(birthday, now) : null;
   const lap = birthday ? currentLap(birthday, now) : null;
+  const next = birthday ? comingBirthdays(birthday, now, 1)[0] : null;
+  const today = next !== null && whenWords(next.day, now) === "today";
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -127,30 +134,41 @@ export default function YouScreen() {
           <SinceYouOpened stop={stop} lat={where?.lat ?? null} lap={lap} />
           <JourneyCard />
 
-          {birthday && lap && metrics ? (
+          {birthday && lap && metrics && next ? (
             <>
-              <NextBirthday birthday={birthday} now={now} />
+              {today ? (
+                <BirthdayToday birthday={birthday} next={next} now={now} />
+              ) : null}
 
-              <YouRow
-                label="Your age on each planet"
-                open={agesOpen}
-                onPress={() => setAgesOpen((was) => !was)}
-              />
-              {agesOpen ? <PlanetAges birthday={birthday} now={now} /> : null}
-              <YouRow
-                label="Go back in time"
-                onPress={() => setTravelling(true)}
-              />
-              <YouRow
-                label="Reminders"
-                onPress={() => router.push("/reminders")}
-              />
-
-              <ShareYourNumbers
-                sunKm={metrics.approximateOrbitDistanceKm}
-                galaxyKm={galaxyDistanceKm(birthday, now)}
-                trips={metrics.completedSolarOrbits}
-              />
+              <View style={styles.rows}>
+                <YouRow
+                  label="Your age on each planet"
+                  detail={today ? undefined : comingWords(next, now)}
+                  open={agesOpen}
+                  onPress={() => setAgesOpen((was) => !was)}
+                />
+                {agesOpen ? (
+                  <PlanetAges
+                    birthday={birthday}
+                    now={now}
+                    next={today ? null : next}
+                  />
+                ) : null}
+                <YouRow
+                  label="Go back in time"
+                  detail="Hold to travel 13.8 billion years"
+                  onPress={() => setTravelling(true)}
+                />
+                <ShareYourNumbers
+                  sunKm={metrics.approximateOrbitDistanceKm}
+                  galaxyKm={galaxyDistanceKm(birthday, now)}
+                  trips={metrics.completedSolarOrbits}
+                />
+                <YouRow
+                  label="Reminders"
+                  onPress={() => router.push("/reminders")}
+                />
+              </View>
 
               <TouchableOpacity
                 onPress={async () => {
@@ -248,11 +266,12 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   title: {
     position: "absolute",
-    left: 28,
+    left: 24,
     fontSize: 36,
     fontFamily: "Jost_600SemiBold",
   },
-  page: { paddingHorizontal: 28 },
+  page: { paddingHorizontal: 24 },
+  rows: { marginTop: 6 },
   form: { gap: 16, marginBottom: 34 },
   inputWrap: {
     borderWidth: 1,
@@ -280,8 +299,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     minHeight: 44,
-    marginTop: 16,
-    marginBottom: 10,
+    marginTop: 14,
   },
   linkText: {
     fontSize: 14,

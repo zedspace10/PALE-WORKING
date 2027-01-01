@@ -13,6 +13,7 @@ import {
   ageOn,
   agesInWords,
   birthdayWords,
+  comingWords,
   calendarDay,
   comingBirthdays,
   dateOfDay,
@@ -217,5 +218,19 @@ describe("Sharing it", () => {
     const card = read("components/BirthdayCard.tsx");
     expect(card).not.toMatch(/toLocale|getDate|getFullYear|toISOString/);
     expect(card).toContain("{MILKY_WAY_CREDIT}");
+  });
+
+  it("says the next one in a single short line on ordinary days", () => {
+    const now = new Date(2027, 0, 1, 12);
+    const day = calendarDay(now);
+    expect(comingWords({ id: "Mercury", age: 130, day: day + 4 }, now)).toBe(
+      "Your birthday on Mercury is in 4 days",
+    );
+    expect(comingWords({ id: "Earth", age: 32, day: day + 1 }, now)).toBe(
+      "Your birthday is tomorrow",
+    );
+    expect(comingWords({ id: "billion", age: 1, day: day + 12 }, now)).toBe(
+      "A billion seconds old in 12 days",
+    );
   });
 });

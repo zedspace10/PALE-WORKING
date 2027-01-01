@@ -118,7 +118,16 @@ export interface BirthdayWords {
   line: string;
 }
 
-/** What the You tab says about the next one. */
+/** One short line on the You tab for the next one, on any day but the day itself. */
+export function comingWords(b: PlanetBirthday, now: Date): string {
+  const left = b.day - calendarDay(now);
+  const when = left <= 1 ? "tomorrow" : `in ${left} days`;
+  if (b.id === "billion") return `A billion seconds old ${when}`;
+  if (b.id === "Earth") return `Your birthday is ${when}`;
+  return `Your birthday on ${b.id} is ${when}`;
+}
+
+/** What the You tab says on the day, and when the ages are opened. */
 export function birthdayWords(b: PlanetBirthday, now: Date): BirthdayWords {
   const when = whenWords(b.day, now);
   const isToday = when === "today";

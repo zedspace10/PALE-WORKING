@@ -2,14 +2,33 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { ShareBirthday } from "@/components/ShareBirthday";
-import { ageOn, WORLDS } from "@/constants/planetBirthdays";
+import {
+  ageOn,
+  birthdayWords,
+  WORLDS,
+  type PlanetBirthday,
+} from "@/constants/planetBirthdays";
 import { useColors } from "@/hooks/useColors";
 
 /** How old someone is on each planet, counted in that planet's own years. */
-export function PlanetAges({ birthday, now }: { birthday: Date; now: Date }) {
+export function PlanetAges({
+  birthday,
+  now,
+  next,
+}: {
+  birthday: Date;
+  now: Date;
+  /** The next birthday, unless it is today and already has a card of its own. */
+  next: PlanetBirthday | null;
+}) {
   const colors = useColors();
   return (
     <View style={styles.wrap}>
+      {next ? (
+        <Text style={[styles.next, { color: colors.foreground }]}>
+          {birthdayWords(next, now).line}
+        </Text>
+      ) : null}
       {WORLDS.map((w) => (
         <View key={w.name} accessible style={styles.age}>
           <Text style={[styles.name, { color: colors.mutedForeground }]}>
@@ -27,6 +46,12 @@ export function PlanetAges({ birthday, now }: { birthday: Date; now: Date }) {
 
 const styles = StyleSheet.create({
   wrap: { paddingBottom: 14 },
+  next: {
+    fontSize: 16,
+    lineHeight: 23,
+    fontFamily: "Jost_400Regular",
+    marginBottom: 8,
+  },
   age: {
     flexDirection: "row",
     justifyContent: "space-between",
