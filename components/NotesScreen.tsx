@@ -1,7 +1,18 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Location from "expo-location";
-import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import {
+  useFocusEffect,
+  useLocalSearchParams,
+  useNavigation,
+  useRouter,
+} from "expo-router";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   Keyboard,
   Platform,
@@ -9,10 +20,12 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { Arrival } from "@/components/diary/Arrival";
 import { ChooseLine } from "@/components/diary/ChooseLine";
 import { DiaryPages } from "@/components/diary/DiaryPages";
 import { DiaryTop } from "@/components/diary/DiaryTop";
@@ -24,6 +37,7 @@ import { WhereTo } from "@/components/diary/WhereTo";
 import { WritingPage } from "@/components/diary/WritingPage";
 import { SolidButton } from "@/components/SolidButton";
 import { StarField } from "@/components/StarField";
+import { arrivalsSeen, arrivalToSee } from "@/constants/arrivals";
 import {
   dayOf,
   DRAFT_STORAGE_KEY,
@@ -154,6 +168,23 @@ export function NotesScreen() {
     });
   }, []);
 
+  // Coming back from watching a note arrive.
+  const [seen, setSeen] = useState<string[] | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      arrivalsSeen().then(setSeen);
+      setNow(Date.now());
+    }, []),
+  );
+  const arrival = useMemo(
+    () => (seen ? arrivalToSee(notes, seen, now) : null),
+    [notes, seen, now],
+  );
+  // Ride along with a note in the 3D universe, or be with it where it arrived. It is handed over
+  // inside the phone.
+  const follow = (id: string) =>
+    router.push({ pathname: "/follow", params: { note: id } });
+
   // The distance of an open note counts up; everywhere else the time only needs to be about right.
   useEffect(() => {
     setNow(Date.now());
@@ -223,6 +254,11 @@ export function NotesScreen() {
   const writtenToday = pages.some(
     (p) => new Date(p.at).toDateString() === today,
   );
+  const writeLabel = draft.trim()
+    ? "Carry on writing"
+    : writtenToday
+      ? "Write some more"
+      : "Write today’s page";
   const open = (page: Written) => {
     setEntry(page.entry ?? null);
     setNote(page.note ?? null);
@@ -402,6 +438,9 @@ export function NotesScreen() {
                 {LET_GO_DONE}
               </Text>
             )}
+            {arrival && (
+              <Arrival note={arrival} onSee={() => follow(arrival.id)} />
+            )}
             <Pressable
               onPress={() => show("write")}
               accessibilityRole="button"
@@ -433,16 +472,20 @@ export function NotesScreen() {
                 {draft.trim() || "How was today? What is on your mind?"}
               </Text>
             </Pressable>
-            <SolidButton
-              label={
-                draft.trim()
-                  ? "Carry on writing"
-                  : writtenToday
-                    ? "Write some more"
-                    : "Write today’s page"
-              }
-              onPress={() => show("write")}
-            />
+            {arrival ? (
+              // One button at a time: first the note that has arrived.
+              <TouchableOpacity
+                onPress={() => show("write")}
+                accessibilityRole="button"
+                style={diary.tap}
+              >
+                <Text style={[diary.link, { color: colors.primary }]}>
+                  {writeLabel}
+                </Text>
+              </TouchableOpacity>
+            ) : (
+              <SolidButton label={writeLabel} onPress={() => show("write")} />
+            )}
             {pages.length === 0 && (
               <Text
                 style={[
@@ -511,10 +554,8 @@ export function NotesScreen() {
               now={now}
               milestonesOn={milestonesOn}
               onMilestones={turnOnMilestones}
-              // Ride along with it in the 3D universe. It is handed over inside the phone.
-              onFollow={() =>
-                router.push({ pathname: "/follow", params: { note: note.id } })
-              }
+              seen={!!seen?.includes(note.id)}
+              onFollow={() => follow(note.id)}
               onLight={startAim}
               onLetGo={() => {
                 saveNotes(withoutNote(notes, note.id));

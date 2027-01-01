@@ -9,6 +9,8 @@ interface Props {
   notes: Note[];
   /** The one to ride along with, if any. */
   follow: string | null;
+  /** Notes whose arrival has already been watched. */
+  seen: string[];
   paused: boolean;
   top: number;
   bottom: number;
@@ -20,6 +22,7 @@ interface Props {
 export function UniverseView({
   notes,
   follow,
+  seen,
   paused,
   top,
   bottom,
@@ -50,7 +53,7 @@ export function UniverseView({
       ref={frame}
       src={uri}
       title="Universe"
-      name={universeStart(notes, follow)}
+      name={universeStart(notes, follow, seen)}
       onLoad={() => {
         const s = frame.current?.contentDocument?.documentElement.style;
         s?.setProperty("--nouri-top", `${top}px`);

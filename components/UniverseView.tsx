@@ -11,6 +11,8 @@ interface Props {
   notes: Note[];
   /** The one to ride along with, if any. */
   follow: string | null;
+  /** Notes whose arrival has already been watched. */
+  seen: string[];
   /** Resting while another screen is in front of it, so it does not use the battery. */
   paused: boolean;
   top: number;
@@ -26,6 +28,7 @@ interface Props {
 export function UniverseView({
   notes,
   follow,
+  seen,
   paused,
   top,
   bottom,
@@ -47,7 +50,7 @@ export function UniverseView({
   }, [paused]);
 
   if (!uri) return null;
-  const setUp = `window.NOURI_START=${universeStart(notes, follow)};(function(){function go(){var s=document.documentElement&&document.documentElement.style;if(!s){setTimeout(go,10);return;}s.setProperty('--nouri-top','${top}px');s.setProperty('--nouri-bottom','${bottom}px');}go();})();true;`;
+  const setUp = `window.NOURI_START=${universeStart(notes, follow, seen)};(function(){function go(){var s=document.documentElement&&document.documentElement.style;if(!s){setTimeout(go,10);return;}s.setProperty('--nouri-top','${top}px');s.setProperty('--nouri-bottom','${bottom}px');}go();})();true;`;
   return (
     <WebView
       ref={view}

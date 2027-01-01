@@ -1,5 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Haptics from "expo-haptics";
 import { useFocusEffect, useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -16,6 +17,7 @@ import { CalmPressable } from "@/components/CalmPressable";
 import { StarField } from "@/components/StarField";
 import { UniverseView } from "@/components/UniverseView";
 import { useColors } from "@/hooks/useColors";
+import { arrivalsSeen, markArrivalSeen } from "@/constants/arrivals";
 import { NOTES_STORAGE_KEY, parseNotes, type Note } from "@/constants/notes";
 import { calmTypography, tabBarHeight } from "@/constants/ui";
 import { goBackOr } from "@/hooks/useGoBack";
@@ -38,6 +40,8 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
   // As a tab, its controls sit above the tab bar.
   const bottom = follow ? insets.bottom : tabBarHeight(insets.bottom);
   const [notes, setNotes] = useState<Note[] | null>(null);
+  // Which arrivals have been watched, as it was when this opened.
+  const [seen, setSeen] = useState<string[] | null>(null);
   const [flat, setFlat] = useState(false);
   const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
@@ -49,6 +53,7 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
       AsyncStorage.getItem(NOTES_STORAGE_KEY)
         .then((raw) => live && setNotes(parseNotes(raw)))
         .catch(() => live && setNotes((was) => was ?? []));
+      arrivalsSeen().then((ids) => live && setSeen((was) => was ?? ids));
       setPaused(false);
       startMusic();
       return () => {
@@ -85,6 +90,14 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
     (message: string) => {
       if (message === "ready") setReady(true);
       if (message === "no-3d") giveUp();
+      // The note it was following has got there, in front of them.
+      if (message === "arrived" && follow) {
+        markArrivalSeen(follow);
+        if (Platform.OS !== "web" && !seen?.includes(follow))
+          Haptics.notificationAsync(
+            Haptics.NotificationFeedbackType.Success,
+          ).catch(() => undefined);
+      }
       if (message === "fall-in") router.push("/black-hole");
       if (message.startsWith("follow:"))
         router.push({
@@ -92,7 +105,7 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
           params: { note: message.slice(7) },
         });
     },
-    [router, giveUp],
+    [router, giveUp, follow, seen],
   );
 
   if (flat) {
@@ -126,11 +139,12 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      {notes ? (
+      {notes && seen ? (
         <UniverseView
           key={latest}
           notes={notes}
           follow={follow ?? null}
+          seen={seen}
           paused={paused}
           top={top}
           bottom={bottom}

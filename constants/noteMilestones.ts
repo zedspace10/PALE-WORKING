@@ -345,3 +345,10 @@ export async function setNoteMilestones(on: boolean): Promise<boolean> {
   await refreshNoteMilestones();
   return granted;
 }
+
+/** The notification that says a note has got there, which opens the arrival itself. */
+export function isArrival(identifier: string): boolean {
+  return (
+    identifier.startsWith(NOTE_ID_PREFIX) && identifier.endsWith("-arrived")
+  );
+}

@@ -25,6 +25,8 @@ interface Props {
   now: number;
   /** Whether NOURI will say when it passes each milestone. Null until that is known. */
   milestonesOn: boolean | null;
+  /** Whether its arrival has been watched. */
+  seen: boolean;
   onMilestones: () => void;
   onFollow: () => void;
   onLight: () => void;
@@ -36,6 +38,7 @@ export function SentNote({
   note,
   now,
   milestonesOn,
+  seen,
   onMilestones,
   onFollow,
   onLight,
@@ -73,7 +76,11 @@ export function SentNote({
           { color: colors.foreground },
         ]}
       >
-        {justSent ? "It has left Earth." : dayOf(note.sentAt, now)}
+        {!justSent
+          ? dayOf(note.sentAt, now)
+          : arrived
+            ? `It has reached ${dest.name}.`
+            : "It has left Earth."}
       </Text>
       <Text
         selectable
@@ -94,12 +101,20 @@ export function SentNote({
         </Text>
       )}
       <View style={styles.actions}>
-        <SolidButton label="Follow it" onPress={onFollow} />
+        <SolidButton
+          label={!arrived ? "Follow it" : seen ? "Visit it" : "See it arrive"}
+          onPress={onFollow}
+        />
         <View style={styles.more}>
           {!note.light && link("Send it with real light too", onLight)}
           {!arrived &&
             milestonesOn === false &&
-            link("Tell me as it passes each milestone", onMilestones)}
+            link(
+              dest.planet
+                ? "Tell me when it arrives"
+                : "Tell me as it passes each milestone",
+              onMilestones,
+            )}
           {!arrived && milestonesOn === true && justSent && (
             <Text style={[diary.small, { color: colors.mutedForeground }]}>
               {told}
