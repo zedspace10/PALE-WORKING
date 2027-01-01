@@ -376,13 +376,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     lineHeight: 34,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
     textAlign: "center",
   },
   line: {
     fontSize: 16,
     lineHeight: 24,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     textAlign: "center",
   },
   titleSmall: { fontSize: 24, lineHeight: 30 },
@@ -404,7 +404,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 8,
   },
-  hint: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_500Medium" },
+  hint: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontFamily: "YsabeauOffice_600SemiBold",
+  },
   card: {
     width: "88%",
     maxWidth: 420,
@@ -419,8 +423,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
-  cardName: { fontSize: 18, lineHeight: 25, fontFamily: "Jost_600SemiBold" },
-  cardLine: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
+  cardName: {
+    fontSize: 18,
+    lineHeight: 25,
+    fontFamily: "YsabeauOffice_700Bold",
+  },
+  cardLine: {
+    fontSize: 16,
+    lineHeight: 23,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   fall: {
     minHeight: calmSpace.touchTarget,
     justifyContent: "center",

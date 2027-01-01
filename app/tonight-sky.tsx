@@ -622,8 +622,8 @@ function CompassIndicator({
                   color: index === activeDir ? color : "rgba(167,182,198,0.35)",
                   fontFamily:
                     index === activeDir
-                      ? "Jost_600SemiBold"
-                      : "Jost_400Regular",
+                      ? "YsabeauOffice_700Bold"
+                      : "YsabeauOffice_500Medium",
                 },
               ]}
             >
@@ -1571,18 +1571,18 @@ const styles = StyleSheet.create({
   screenTitle: {
     color: WARM_WHITE,
     fontSize: 28,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   guidanceStatus: {
     color: "rgba(245,250,255,0.65)",
     fontSize: 12,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   twilightNote: {
     color: "rgba(167,182,198,0.78)",
     fontSize: 12,
     lineHeight: 19,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   compassPanel: {
     backgroundColor: "rgba(11,18,28,0.72)",
@@ -1601,12 +1601,12 @@ const styles = StyleSheet.create({
   },
   compassCaption: {
     color: "rgba(167,182,198,0.62)",
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
     fontSize: 12,
   },
   compassReadout: {
     color: WARM_WHITE,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
     fontSize: 12,
   },
   compassRow: {
@@ -1622,7 +1622,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   compassDir: {
-    fontFamily: "Jost_500Medium",
+    fontFamily: "YsabeauOffice_600SemiBold",
     borderRadius: 6,
     fontSize: 12,
     minWidth: 24,
@@ -1671,12 +1671,12 @@ const styles = StyleSheet.create({
   objectName: {
     color: GOLD,
     fontSize: 16,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   moonNote: {
     color: "rgba(141,235,255,0.6)",
     fontSize: 14,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   truthSection: {
     gap: 16,
@@ -1685,19 +1685,19 @@ const styles = StyleSheet.create({
   midnightNote: {
     color: BLUE_GREY,
     fontSize: 14,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   truth: {
     color: WARM_WHITE,
     fontSize: 16,
     lineHeight: 28,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   wonder: {
     color: "rgba(245,250,255,0.55)",
     fontSize: 14,
     lineHeight: 24,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   inviteSection: {
     gap: 12,
@@ -1712,19 +1712,19 @@ const styles = StyleSheet.create({
   direction: {
     color: "rgba(141,235,255,0.7)",
     fontSize: 14,
-    fontFamily: "Jost_500Medium",
+    fontFamily: "YsabeauOffice_600SemiBold",
   },
   instruction: {
     color: "rgba(245,250,255,0.65)",
     fontSize: 16,
     lineHeight: 25,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   conditionNote: {
     color: "rgba(245,250,255,0.5)",
     fontSize: 12,
     lineHeight: 19,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   chips: { gap: 8, paddingVertical: 2, paddingRight: 24 },
   chip: {
@@ -1734,11 +1734,11 @@ const styles = StyleSheet.create({
     minHeight: 36,
     paddingHorizontal: 14,
   },
-  chipText: { fontSize: 14, fontFamily: "Jost_600SemiBold" },
+  chipText: { fontSize: 14, fontFamily: "YsabeauOffice_700Bold" },
   loadingText: {
     color: "rgba(141,235,255,0.5)",
     fontSize: 14,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   deniedContent: {
     paddingHorizontal: 36,
@@ -1750,7 +1750,7 @@ const styles = StyleSheet.create({
     color: WARM_WHITE,
     fontSize: 16,
     lineHeight: 22,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
     textTransform: "capitalize",
   },
   skyHeaderIcon: { alignItems: "center", marginBottom: -2 },
@@ -1758,14 +1758,14 @@ const styles = StyleSheet.create({
     color: WARM_WHITE,
     fontSize: 18,
     lineHeight: 28,
-    fontFamily: "Jost_500Medium",
+    fontFamily: "YsabeauOffice_600SemiBold",
     textAlign: "center",
   },
   deniedSub: {
     color: "rgba(245,250,255,0.55)",
     fontSize: 16,
     lineHeight: 27,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     textAlign: "center",
   },
   everywhereContent: {
@@ -1778,7 +1778,7 @@ const styles = StyleSheet.create({
   everywhereTitle: {
     color: WARM_WHITE,
     fontSize: 28,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   everywhereMoon: { flexDirection: "row", alignItems: "center", gap: 20 },
   everywhereSection: { gap: 10 },
@@ -1786,31 +1786,31 @@ const styles = StyleSheet.create({
   everywhereLabel: {
     color: "rgba(245,250,255,0.55)",
     fontSize: 14,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   everywhereHeading: {
     color: WARM_WHITE,
     fontSize: 18,
     lineHeight: 24,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   everywhereRow: { gap: 2 },
   everywhereName: {
     color: WARM_WHITE,
     fontSize: 16,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   everywhereLine: {
     color: "rgba(245,250,255,0.7)",
     fontSize: 16,
     lineHeight: 25,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   everywhereFaint: {
     color: "rgba(245,250,255,0.45)",
     fontSize: 14,
     lineHeight: 22,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   retryButton: {
     borderWidth: 1,
@@ -1822,25 +1822,25 @@ const styles = StyleSheet.create({
   retryText: {
     color: GOLD,
     fontSize: 16,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   timeText: {
     color: GOLD,
     fontSize: 36,
     lineHeight: 42,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   endText: {
     color: WARM_WHITE,
     fontSize: 22,
     lineHeight: 35,
-    fontFamily: "Jost_500Medium",
+    fontFamily: "YsabeauOffice_600SemiBold",
   },
   endSub: {
     color: "rgba(245,250,255,0.5)",
     fontSize: 16,
     lineHeight: 27,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     marginTop: 8,
   },
 });

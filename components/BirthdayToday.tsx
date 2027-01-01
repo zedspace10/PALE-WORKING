@@ -41,6 +41,6 @@ export function BirthdayToday({
 
 const styles = StyleSheet.create({
   card: { ...calmSurface, padding: 20, marginBottom: 14, gap: 4 },
-  title: { fontSize: 22, lineHeight: 29, fontFamily: "Jost_600SemiBold" },
-  line: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
+  title: { fontSize: 22, lineHeight: 29, fontFamily: "YsabeauOffice_700Bold" },
+  line: { fontSize: 16, lineHeight: 24, fontFamily: "YsabeauOffice_500Medium" },
 });

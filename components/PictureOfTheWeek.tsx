@@ -72,6 +72,10 @@ const styles = StyleSheet.create({
   },
   image: { width: "100%", height: "100%" },
   copy: { maxWidth: "74%", gap: 3 },
-  label: { fontSize: 14, lineHeight: 19, fontFamily: "Jost_500Medium" },
-  title: { fontSize: 20, lineHeight: 26, fontFamily: "Jost_600SemiBold" },
+  label: {
+    fontSize: 14,
+    lineHeight: 19,
+    fontFamily: "YsabeauOffice_600SemiBold",
+  },
+  title: { fontSize: 20, lineHeight: 26, fontFamily: "YsabeauOffice_700Bold" },
 });

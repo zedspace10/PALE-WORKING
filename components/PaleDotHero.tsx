@@ -213,13 +213,13 @@ const styles = StyleSheet.create({
     top: 60 + 16,
     fontSize: 14,
     lineHeight: 19,
-    fontFamily: "Jost_500Medium",
+    fontFamily: "YsabeauOffice_600SemiBold",
   },
   words: { alignItems: "center", gap: 8, maxWidth: 360 },
   line: {
     fontSize: 20,
     lineHeight: 29,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     textAlign: "center",
   },
   prompt: {
@@ -229,5 +229,5 @@ const styles = StyleSheet.create({
     minHeight: 44,
     marginTop: 4,
   },
-  promptText: { fontSize: 16, fontFamily: "Jost_500Medium" },
+  promptText: { fontSize: 16, fontFamily: "YsabeauOffice_600SemiBold" },
 });

@@ -6,9 +6,11 @@ import {
   LET_GO_KEPT_ASK,
   MAX_JOURNAL_ENTRY,
   newEntry,
+  pageDate,
   parseJournal,
   TOO_LONG_TO_SEND,
   withoutEntry,
+  withWords,
 } from "@/constants/journal";
 
 const now = Date.parse("2026-11-06T14:00:00Z");
@@ -54,6 +56,21 @@ describe("Kept entries", () => {
     const a = newEntry("a", now);
     const b = newEntry("b", now + 1);
     expect(withoutEntry([a, b], a.id)).toEqual([b]);
+  });
+
+  it("changes the words of one page and leaves its day alone", () => {
+    const a = newEntry("a", now);
+    const b = newEntry("b", now + 1);
+    expect(withWords([a, b], a.id, "  better  ")).toEqual([
+      { ...a, text: "better" },
+      b,
+    ]);
+  });
+
+  it("dates the page", () => {
+    expect(pageDate(new Date(2027, 0, 1, 12).getTime())).toBe(
+      "Friday 1 January",
+    );
   });
 
   it("dates entries simply", () => {

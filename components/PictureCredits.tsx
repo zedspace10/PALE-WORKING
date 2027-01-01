@@ -46,8 +46,8 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: 14,
     lineHeight: 19,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     textDecorationLine: "underline",
   },
-  line: { fontSize: 14, lineHeight: 20, fontFamily: "Jost_400Regular" },
+  line: { fontSize: 14, lineHeight: 20, fontFamily: "YsabeauOffice_500Medium" },
 });

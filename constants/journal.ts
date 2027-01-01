@@ -1,5 +1,3 @@
-import { REPLIES, type DiaryReply } from "@/constants/diaryReplies";
-
 /**
  * Kept notes: things written in NOURI that stay on the phone. Nothing here leaves the device
  * unless the person chooses to send an entry out, when it becomes a note like any other.
@@ -14,8 +12,6 @@ export interface JournalEntry {
   text: string;
   /** When it was written, in milliseconds. */
   at: number;
-  /** What NOURI said back, and why, if it did. */
-  reply?: DiaryReply;
 }
 
 export function newEntry(text: string, now = Date.now()): JournalEntry {
@@ -24,6 +20,17 @@ export function newEntry(text: string, now = Date.now()): JournalEntry {
     text: text.trim().slice(0, MAX_JOURNAL_ENTRY),
     at: now,
   };
+}
+
+/** The same page with its words changed. It keeps the day it was first written. */
+export function withWords(
+  entries: JournalEntry[],
+  id: string,
+  text: string,
+): JournalEntry[] {
+  return entries.map((e) =>
+    e.id === id ? { ...e, text: text.trim().slice(0, MAX_JOURNAL_ENTRY) } : e,
+  );
 }
 
 export function withoutEntry(
@@ -54,14 +61,7 @@ export function parseJournal(raw: string | null): JournalEntry[] {
             ? Date.parse(e.date)
             : NaN;
       if (!Number.isFinite(at) || !e.text.trim()) continue;
-      const r = e.reply;
-      const reply: DiaryReply | undefined =
-        r &&
-        typeof r.line === "string" &&
-        (r.mood === "help" || Object.hasOwn(REPLIES, r.mood))
-          ? { mood: r.mood, line: r.line }
-          : undefined;
-      out.push({ id: e.id, text: e.text, at, ...(reply ? { reply } : {}) });
+      out.push({ id: e.id, text: e.text, at });
     }
     return out.sort((a, b) => b.at - a.at);
   } catch {

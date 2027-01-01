@@ -602,7 +602,11 @@ const styles = StyleSheet.create({
     width: "100%",
     zIndex: 2,
   },
-  stageWords: { fontSize: 23, lineHeight: 32, fontFamily: "Jost_400Regular" },
+  stageWords: {
+    fontSize: 23,
+    lineHeight: 32,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   disclosure: { position: "absolute", left: 28 },
   completeWrap: {
     position: "absolute",
@@ -611,9 +615,21 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingHorizontal: 28,
   },
-  welcomeBack: { fontSize: 32, lineHeight: 42, fontFamily: "Jost_500Medium" },
-  welcomeSub: { fontSize: 20, lineHeight: 29, fontFamily: "Jost_400Regular" },
-  welcomeAway: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
+  welcomeBack: {
+    fontSize: 32,
+    lineHeight: 42,
+    fontFamily: "YsabeauOffice_600SemiBold",
+  },
+  welcomeSub: {
+    fontSize: 20,
+    lineHeight: 29,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
+  welcomeAway: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   skipBtn: {
     position: "absolute",
     right: 28,
@@ -624,10 +640,14 @@ const styles = StyleSheet.create({
   skipText: {
     color: "rgba(245,250,255,0.75)",
     fontSize: 16,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
-  tonightLine: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
+  tonightLine: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   endActions: { position: "absolute", left: 28, right: 28, gap: 12 },
   lookUp: { minHeight: calmSpace.touchTarget, justifyContent: "center" },
-  lookUpText: { fontSize: 17, fontFamily: "Jost_500Medium" },
+  lookUpText: { fontSize: 17, fontFamily: "YsabeauOffice_600SemiBold" },
 });

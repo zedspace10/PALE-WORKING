@@ -161,16 +161,16 @@ const styles = StyleSheet.create({
   },
   primary: {
     fontSize: 22,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   muted: {
     fontSize: 16,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   hint: {
     position: "absolute",
     bottom: 60,
     fontSize: 12,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
 });

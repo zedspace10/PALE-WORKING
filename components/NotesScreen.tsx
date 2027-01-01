@@ -3,6 +3,7 @@ import * as Location from "expo-location";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Keyboard,
   Platform,
   Pressable,
   ScrollView,
@@ -15,18 +16,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { LightSignal } from "@/components/LightSignal";
-import { PeopleToTalkTo } from "@/components/PeopleToTalkTo";
-import { SaidBack } from "@/components/SaidBack";
 import { SolidButton } from "@/components/SolidButton";
-import {
-  ABOUT_REPLIES,
-  HELP_LINE,
-  moodOf,
-  OFFERS_PEOPLE,
-  REPLIES_STORAGE_KEY,
-  replyTo,
-  type DiaryReply,
-} from "@/constants/diaryReplies";
 import {
   JOURNAL_STORAGE_KEY,
   KEPT_LINE,
@@ -38,6 +28,7 @@ import {
   parseJournal,
   TOO_LONG_TO_SEND,
   withoutEntry,
+  withWords,
   type JournalEntry,
 } from "@/constants/journal";
 import { StarField } from "@/components/StarField";
@@ -111,7 +102,7 @@ async function findWhere(): Promise<Coordinates | null> {
 type Written = { id: string; at: number; entry?: JournalEntry; note?: Note };
 
 // Write first, then keep it or send it. Choosing where only comes after "Send it".
-type Stage = "compose" | "where" | "kept" | "sent" | "aim" | "light";
+type Stage = "compose" | "where" | "sent" | "aim" | "light";
 
 const capitalise = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
@@ -161,8 +152,10 @@ export function NotesScreen() {
   useResetScrollOnFocus(scrollRef);
 
   const [journal, setJournal] = useState<JournalEntry[]>([]);
-  // The kept entry being sent out, so it moves from Kept to Sent once it goes.
-  const [sendingFrom, setSendingFrom] = useState<string | null>(null);
+  // The page from the diary that is open for changing or sending. Null is today's new page.
+  const [turnedTo, setTurnedTo] = useState<JournalEntry | null>(null);
+  // Anything half written on today's page waits here while an older page is open.
+  const halfWritten = useRef("");
   const saveJournal = (next: JournalEntry[]) => {
     setJournal(next);
     AsyncStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(next)).catch(
@@ -216,71 +209,52 @@ export function NotesScreen() {
     router.push({ pathname: "/follow", params: { note: note.id } });
 
   const tooLong = line.trim().length > MAX_NOTE_LINE;
-  // Whether NOURI says something back. On unless they turn it off.
-  const [answers, setAnswers] = useState(true);
-  useEffect(() => {
-    AsyncStorage.getItem(REPLIES_STORAGE_KEY)
-      .then((v) => setAnswers(v !== "off"))
-      .catch(() => undefined);
-  }, []);
-  const turnAnswers = (on: boolean) => {
-    setAnswers(on);
-    AsyncStorage.setItem(REPLIES_STORAGE_KEY, on ? "on" : "off").catch(
-      () => undefined,
-    );
-  };
-
-  // The entry just written, shown at the top of the page with its reply.
-  const [justKept, setJustKept] = useState<JournalEntry | null>(null);
-  // People to talk to are always one tap away, whatever was written: word lists miss things.
-  const [people, setPeople] = useState(false);
   // The one in the diary that is open, showing all of it and what can be done with it.
   const [openId, setOpenId] = useState<string | null>(null);
 
+  const toTop = () => scrollRef.current?.scrollTo({ y: 0, animated: true });
+  /** Back to today's page, with whatever was half written on it. */
+  const backToToday = () => {
+    setLine(halfWritten.current);
+    halfWritten.current = "";
+    setTurnedTo(null);
+    setCurrent(null);
+    setStage("compose");
+  };
   const keep = () => {
     if (!line.trim()) return;
-    const entry = newEntry(line);
-    const reply = replyTo(
-      entry.text,
-      journal.flatMap((e) => (e.reply ? [e.reply.line] : [])),
+    saveJournal(
+      turnedTo
+        ? withWords(journal, turnedTo.id, line)
+        : [newEntry(line), ...journal],
     );
-    // Someone who may be in danger is always shown people to talk to, even with replies off.
-    if (answers || reply.mood === "help") entry.reply = reply;
-    saveJournal([entry, ...journal]);
-    setJustKept(entry);
-    setPeople(false);
-    setLine("");
-    setSendingFrom(null);
-    setStage("kept");
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
+    Keyboard.dismiss();
+    setOpenId(null);
+    backToToday();
+  };
+  const turnTo = (entry: JournalEntry, next: Stage) => {
+    if (!turnedTo && stage !== "sent") halfWritten.current = line;
+    setTurnedTo(entry);
+    setLine(entry.text);
+    setCurrent(null);
+    setStage(next);
+    toTop();
   };
   const chooseWhere = () => {
     if (tooLong) return;
     setStage("where");
     scrollRef.current?.scrollTo({ y: 0, animated: true });
   };
-  const writeMore = () => {
-    setJustKept(null);
-    setCurrent(null);
-    setSendingFrom(null);
-    setLine("");
-    setStage("compose");
-  };
-  const sendOut = (entry: JournalEntry) => {
-    setLine(entry.text);
-    setSendingFrom(entry.id);
-    setStage(entry.text.length > MAX_NOTE_LINE ? "compose" : "where");
-    scrollRef.current?.scrollTo({ y: 0, animated: true });
-  };
+  const sendOut = (entry: JournalEntry) =>
+    turnTo(entry, entry.text.length > MAX_NOTE_LINE ? "compose" : "where");
 
   const send = () => {
     const text = line.trim() || "Hello from Earth.";
     const note = newNote(text, to);
     save([note, ...notes]);
-    if (sendingFrom) {
-      saveJournal(withoutEntry(journal, sendingFrom));
-      setSendingFrom(null);
-    }
+    if (turnedTo) saveJournal(withoutEntry(journal, turnedTo.id));
+    setTurnedTo(null);
+    setLine("");
     setCurrent(note);
     setStage("sent");
     scrollRef.current?.scrollTo({ y: 0, animated: true });
@@ -319,16 +293,14 @@ export function NotesScreen() {
     if (journal.some((e) => e.id === id)) {
       saveJournal(withoutEntry(journal, id));
       setLetGoId(null);
-      if (justKept?.id === id) writeMore();
+      if (turnedTo?.id === id) backToToday();
       return;
     }
     save(withoutNote(notes, id));
     setLetGoId(null);
     setLetGone(current?.id === id ? "top" : "list");
     if (current?.id === id) {
-      setCurrent(null);
-      setLine("");
-      setStage("compose");
+      backToToday();
       scrollRef.current?.scrollTo({ y: 0, animated: true });
     }
   };
@@ -384,7 +356,7 @@ export function NotesScreen() {
   const days = useMemo(() => {
     const all: Written[] = [
       ...journal
-        .filter((e) => !(stage === "kept" && e.id === justKept?.id))
+        .filter((e) => e.id !== turnedTo?.id)
         .map((entry) => ({ id: entry.id, at: entry.at, entry })),
       ...notes
         .filter((n) => n.id !== current?.id)
@@ -398,14 +370,7 @@ export function NotesScreen() {
       else out.push({ day, written: [w] });
     }
     return out;
-  }, [journal, notes, current, justKept, stage, now]);
-
-  const peopleAfter = (reply: DiaryReply, fresh: boolean) =>
-    reply.mood === "help" && fresh
-      ? "open"
-      : OFFERS_PEOPLE.includes(reply.mood)
-        ? "offer"
-        : undefined;
+  }, [journal, notes, current, turnedTo, now]);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -429,7 +394,7 @@ export function NotesScreen() {
         {stage === "compose" && (
           <View>
             <Text style={[styles.date, { color: colors.mutedForeground }]}>
-              {pageDate(now)}
+              {turnedTo ? keptOnWords(turnedTo.at, now) : pageDate(now)}
             </Text>
             <TextInput
               value={line}
@@ -441,7 +406,7 @@ export function NotesScreen() {
               placeholder="Write about today, or anything on your mind"
               placeholderTextColor={colors.mutedForeground + "99"}
               selectionColor={colors.primary}
-              accessibilityLabel="Today's page"
+              accessibilityLabel={turnedTo ? "This page" : "Today's page"}
               style={[
                 styles.page,
                 // No outline around the page in a browser; the cursor is enough.
@@ -451,7 +416,7 @@ export function NotesScreen() {
                 { color: colors.foreground },
               ]}
             />
-            {line.trim() ? (
+            {line.trim() || turnedTo ? (
               <>
                 {tooLong && (
                   <Text
@@ -464,6 +429,7 @@ export function NotesScreen() {
                   <SolidButton
                     label="Keep it"
                     onPress={keep}
+                    disabled={!line.trim()}
                     accessibilityHint="Saves it in your diary, on this phone only"
                   />
                   {!tooLong && (
@@ -483,88 +449,29 @@ export function NotesScreen() {
                       </Text>
                     </TouchableOpacity>
                   )}
+                  {turnedTo && (
+                    <TouchableOpacity
+                      onPress={backToToday}
+                      accessibilityRole="button"
+                      accessibilityHint="Leaves this page as it was"
+                      style={styles.textButton}
+                    >
+                      <Text
+                        style={[
+                          styles.textButtonWords,
+                          { color: colors.mutedForeground },
+                        ]}
+                      >
+                        Leave it
+                      </Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
               </>
             ) : (
               <Text style={[styles.small, { color: colors.mutedForeground }]}>
                 {KEPT_LINE}
               </Text>
-            )}
-          </View>
-        )}
-
-        {stage === "kept" && justKept && (
-          <View style={styles.section}>
-            <Text style={[styles.date, { color: colors.mutedForeground }]}>
-              {pageDate(justKept.at)}
-            </Text>
-            <Text style={[styles.pageText, { color: colors.foreground }]}>
-              {justKept.text}
-            </Text>
-            {justKept.reply ? (
-              <SaidBack
-                key={justKept.id}
-                fresh
-                line={justKept.reply.line}
-                people={peopleAfter(justKept.reply, true)}
-              />
-            ) : null}
-            <TouchableOpacity
-              onPress={writeMore}
-              accessibilityRole="button"
-              style={styles.textButton}
-            >
-              <Text
-                style={[styles.textButtonWords, { color: colors.foreground }]}
-              >
-                Write more
-              </Text>
-            </TouchableOpacity>
-            {justKept.reply?.mood === "help" ? null : (
-              <View style={styles.about}>
-                <Text style={[styles.small, { color: colors.mutedForeground }]}>
-                  {answers
-                    ? ABOUT_REPLIES
-                    : "NOURI is not replying to what you write."}
-                </Text>
-                <View style={styles.choice}>
-                  <TouchableOpacity
-                    onPress={() => turnAnswers(!answers)}
-                    accessibilityRole="button"
-                    style={styles.letGoButton}
-                  >
-                    <Text
-                      style={[
-                        styles.small,
-                        styles.underlined,
-                        { color: colors.mutedForeground },
-                      ]}
-                    >
-                      {answers ? "Turn replies off" : "Turn replies on"}
-                    </Text>
-                  </TouchableOpacity>
-                  {justKept.reply &&
-                  OFFERS_PEOPLE.includes(justKept.reply.mood) ? null : (
-                    <TouchableOpacity
-                      onPress={() => setPeople((was) => !was)}
-                      accessibilityRole="button"
-                      accessibilityState={{ expanded: people }}
-                      style={styles.letGoButton}
-                    >
-                      <Text
-                        style={[
-                          styles.small,
-                          styles.underlined,
-                          { color: colors.mutedForeground },
-                        ]}
-                      >
-                        Talk to someone
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-                </View>
-                {people ? <PeopleToTalkTo /> : null}
-              </View>
             )}
           </View>
         )}
@@ -705,14 +612,6 @@ export function NotesScreen() {
               <Text style={[styles.pageText, { color: colors.foreground }]}>
                 {current.text}
               </Text>
-              {moodOf(current.text) === "help" && stage === "sent" && (
-                <>
-                  <Text style={[styles.body, { color: colors.foreground }]}>
-                    {HELP_LINE}
-                  </Text>
-                  <PeopleToTalkTo />
-                </>
-              )}
               <Text style={[styles.far, { color: colors.foreground }]}>
                 It is {formatKm(kmTravelled(current.sentAt, now))} away,{" "}
                 {progressWords(current, now)}, on its way to {dest.name}.
@@ -774,7 +673,7 @@ export function NotesScreen() {
                     </Text>
                   )}
                   <TouchableOpacity
-                    onPress={writeMore}
+                    onPress={backToToday}
                     accessibilityRole="button"
                     style={styles.textButton}
                   >
@@ -884,16 +783,6 @@ export function NotesScreen() {
                         {text}
                       </Text>
                     </Pressable>
-                    {w.entry?.reply ? (
-                      <SaidBack
-                        line={w.entry.reply.line}
-                        people={
-                          open || w.entry.reply.mood === "help"
-                            ? peopleAfter(w.entry.reply, false)
-                            : undefined
-                        }
-                      />
-                    ) : null}
                     {w.note && d ? (
                       <Text
                         style={[
@@ -914,6 +803,19 @@ export function NotesScreen() {
                     ) : null}
                     {open && (
                       <View style={styles.choice}>
+                        {w.entry && letGoId !== w.id && (
+                          <TouchableOpacity
+                            onPress={() => turnTo(w.entry!, "compose")}
+                            accessibilityRole="button"
+                            style={styles.letGoButton}
+                          >
+                            <Text
+                              style={[styles.link, { color: colors.primary }]}
+                            >
+                              Change it
+                            </Text>
+                          </TouchableOpacity>
+                        )}
                         {w.entry && letGoId !== w.id && (
                           <TouchableOpacity
                             onPress={() => sendOut(w.entry!)}
@@ -954,16 +856,20 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     lineHeight: 34,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
-  body: { fontSize: 16, lineHeight: 25, fontFamily: "Jost_400Regular" },
-  aim: { fontSize: 18, lineHeight: 28, fontFamily: "Jost_500Medium" },
+  body: { fontSize: 16, lineHeight: 25, fontFamily: "YsabeauOffice_500Medium" },
+  aim: {
+    fontSize: 18,
+    lineHeight: 28,
+    fontFamily: "YsabeauOffice_600SemiBold",
+  },
   quote: {
     fontSize: 18,
     lineHeight: 28,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
-  label: { fontSize: 14, fontFamily: "Jost_600SemiBold" },
+  label: { fontSize: 14, fontFamily: "YsabeauOffice_700Bold" },
   kinds: { gap: 8, paddingVertical: 2 },
   kind: {
     borderRadius: 18,
@@ -972,7 +878,7 @@ const styles = StyleSheet.create({
     minHeight: 36,
     paddingHorizontal: 14,
   },
-  kindText: { fontSize: 16, fontFamily: "Jost_500Medium" },
+  kindText: { fontSize: 16, fontFamily: "YsabeauOffice_600SemiBold" },
   stars: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   star: {
     alignItems: "center",
@@ -982,39 +888,57 @@ const styles = StyleSheet.create({
     minHeight: 44,
     paddingHorizontal: 16,
   },
-  starName: { fontSize: 16, fontFamily: "Jost_600SemiBold" },
+  starName: { fontSize: 16, fontFamily: "YsabeauOffice_700Bold" },
   chosen: { borderRadius: 16, borderWidth: 1, gap: 4, padding: 16 },
-  chosenName: { fontSize: 16, fontFamily: "Jost_600SemiBold" },
-  chosenLine: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
+  chosenName: { fontSize: 16, fontFamily: "YsabeauOffice_700Bold" },
+  chosenLine: {
+    fontSize: 16,
+    lineHeight: 24,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   secondary: { justifyContent: "center", minHeight: 44 },
-  secondaryText: { fontSize: 16, fontFamily: "Jost_500Medium" },
-  noteMeta: { fontSize: 14, lineHeight: 20, fontFamily: "Jost_400Regular" },
+  secondaryText: { fontSize: 16, fontFamily: "YsabeauOffice_600SemiBold" },
+  noteMeta: {
+    fontSize: 14,
+    lineHeight: 20,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   letGoRow: { flexDirection: "row", gap: 20, alignItems: "center" },
   letGoButton: { minHeight: 44, justifyContent: "center" },
   letGoAsk: { borderRadius: 14, borderWidth: 1, gap: 4, padding: 14 },
-  link: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_500Medium" },
+  link: {
+    fontSize: 16,
+    lineHeight: 23,
+    fontFamily: "YsabeauOffice_600SemiBold",
+  },
   // The diary: the date, then the page, with nothing drawn around it.
-  date: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
+  date: { fontSize: 16, lineHeight: 23, fontFamily: "YsabeauOffice_500Medium" },
   page: {
     fontSize: 23,
     lineHeight: 33,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     minHeight: 150,
     paddingHorizontal: 0,
     paddingTop: 10,
     paddingBottom: 14,
   },
-  pageText: { fontSize: 23, lineHeight: 33, fontFamily: "Jost_400Regular" },
+  pageText: {
+    fontSize: 23,
+    lineHeight: 33,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   far: {
     fontSize: 18,
     lineHeight: 27,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     fontVariant: ["tabular-nums"],
     marginTop: 8,
   },
-  small: { fontSize: 15, lineHeight: 22, fontFamily: "Jost_400Regular" },
-  about: { gap: 2 },
-  underlined: { textDecorationLine: "underline" },
+  small: {
+    fontSize: 15,
+    lineHeight: 22,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   choice: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -1024,8 +948,12 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   textButton: { minHeight: 44, justifyContent: "center" },
-  textButtonWords: { fontSize: 17, fontFamily: "Jost_500Medium" },
+  textButtonWords: { fontSize: 17, fontFamily: "YsabeauOffice_600SemiBold" },
   day: { gap: 14, marginTop: 14 },
   written: { gap: 10, marginBottom: 14 },
-  entry: { fontSize: 18, lineHeight: 27, fontFamily: "Jost_400Regular" },
+  entry: {
+    fontSize: 18,
+    lineHeight: 27,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
 });

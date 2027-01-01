@@ -43,5 +43,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: 22,
   },
-  label: { fontSize: 17, lineHeight: 23, fontFamily: "Jost_500Medium" },
+  label: {
+    fontSize: 17,
+    lineHeight: 23,
+    fontFamily: "YsabeauOffice_600SemiBold",
+  },
 });

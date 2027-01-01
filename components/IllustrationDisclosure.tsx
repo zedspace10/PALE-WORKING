@@ -26,5 +26,9 @@ export function IllustrationDisclosure({ explanation }: Props) {
 
 const styles = StyleSheet.create({
   container: { alignItems: "center" },
-  words: { fontSize: 12, lineHeight: 16, fontFamily: "Jost_400Regular" },
+  words: {
+    fontSize: 12,
+    lineHeight: 16,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
 });

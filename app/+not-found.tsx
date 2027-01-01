@@ -36,8 +36,8 @@ const styles = StyleSheet.create({
     padding: 24,
     gap: 8,
   },
-  title: { fontSize: 22, lineHeight: 28, fontFamily: "Jost_600SemiBold" },
-  body: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
+  title: { fontSize: 22, lineHeight: 28, fontFamily: "YsabeauOffice_700Bold" },
+  body: { fontSize: 16, lineHeight: 23, fontFamily: "YsabeauOffice_500Medium" },
   link: { marginTop: 12, paddingVertical: 12 },
-  linkText: { fontSize: 16, fontFamily: "Jost_500Medium" },
+  linkText: { fontSize: 16, fontFamily: "YsabeauOffice_600SemiBold" },
 });

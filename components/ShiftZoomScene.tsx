@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
     width: 120,
     textAlign: "center",
     color: "rgba(220,230,245,0.65)",
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   ring: {
     width: 18,
@@ -304,6 +304,6 @@ const styles = StyleSheet.create({
     textShadowOffset: { width: 0, height: 0 },
     textShadowRadius: 6,
     fontSize: 12,
-    fontFamily: "Jost_500Medium",
+    fontFamily: "YsabeauOffice_600SemiBold",
   },
 });

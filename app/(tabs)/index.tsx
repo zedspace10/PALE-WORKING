@@ -125,7 +125,11 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   copy: { maxWidth: "80%", gap: 3 },
-  label: { fontSize: 14, lineHeight: 19, fontFamily: "Jost_500Medium" },
-  title: { fontSize: 26, lineHeight: 32, fontFamily: "Jost_600SemiBold" },
-  line: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
+  label: {
+    fontSize: 14,
+    lineHeight: 19,
+    fontFamily: "YsabeauOffice_600SemiBold",
+  },
+  title: { fontSize: 26, lineHeight: 32, fontFamily: "YsabeauOffice_700Bold" },
+  line: { fontSize: 16, lineHeight: 23, fontFamily: "YsabeauOffice_500Medium" },
 });

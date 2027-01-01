@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
   line: {
     fontSize: 25,
     lineHeight: 34,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     fontVariant: ["lining-nums", "tabular-nums"],
   },
 });

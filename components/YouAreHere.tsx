@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 16,
     lineHeight: 21,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
     textShadowColor: "rgba(0,0,0,0.9)",
     textShadowOffset: { width: 0, height: 0 },
     textShadowRadius: 8,
@@ -240,6 +240,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     fontSize: 12,
     lineHeight: 16,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
 });

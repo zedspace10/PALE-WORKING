@@ -34,6 +34,14 @@ export function YouRow({ label, detail, onPress, open }: Props) {
 
 const styles = StyleSheet.create({
   row: { minHeight: 50, justifyContent: "center", paddingVertical: 8 },
-  detail: { fontSize: 16, lineHeight: 22, fontFamily: "Jost_400Regular" },
-  label: { fontSize: 20, lineHeight: 28, fontFamily: "Jost_400Regular" },
+  detail: {
+    fontSize: 16,
+    lineHeight: 22,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
+  label: {
+    fontSize: 20,
+    lineHeight: 28,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
 });

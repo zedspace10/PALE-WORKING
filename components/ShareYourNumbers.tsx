@@ -131,10 +131,14 @@ export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
 
 const styles = StyleSheet.create({
   button: { minHeight: 50, justifyContent: "center", paddingVertical: 8 },
-  buttonText: { fontSize: 20, lineHeight: 28, fontFamily: "Jost_400Regular" },
+  buttonText: {
+    fontSize: 20,
+    lineHeight: 28,
+    fontFamily: "YsabeauOffice_500Medium",
+  },
   problem: {
     fontSize: 14,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
     marginTop: 4,
   },
   offscreen: { position: "absolute", left: -10_000, top: 0 },
@@ -147,7 +151,7 @@ const styles = StyleSheet.create({
   },
   brand: {
     fontSize: 12,
-    fontFamily: "Jost_500Medium",
+    fontFamily: "YsabeauOffice_600SemiBold",
   },
   dotWrap: {
     marginTop: 52,
@@ -167,24 +171,24 @@ const styles = StyleSheet.create({
   since: {
     marginTop: 28,
     fontSize: 12,
-    fontFamily: "Jost_500Medium",
+    fontFamily: "YsabeauOffice_600SemiBold",
   },
   big: {
     marginTop: 12,
     fontSize: 28,
-    fontFamily: "Jost_600SemiBold",
+    fontFamily: "YsabeauOffice_700Bold",
   },
   second: { marginTop: 22 },
   label: {
     marginTop: 4,
     fontSize: 16,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
   trips: {
     position: "absolute",
     left: 30,
     bottom: 28,
     fontSize: 14,
-    fontFamily: "Jost_400Regular",
+    fontFamily: "YsabeauOffice_500Medium",
   },
 });
