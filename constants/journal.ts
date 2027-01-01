@@ -1,3 +1,5 @@
+import { REPLIES, type DiaryReply } from "@/constants/diaryReplies";
+
 /**
  * Kept notes: things written in NOURI that stay on the phone. Nothing here leaves the device
  * unless the person chooses to send an entry out, when it becomes a note like any other.
@@ -12,6 +14,8 @@ export interface JournalEntry {
   text: string;
   /** When it was written, in milliseconds. */
   at: number;
+  /** What NOURI said back, and why, if it did. */
+  reply?: DiaryReply;
 }
 
 export function newEntry(text: string, now = Date.now()): JournalEntry {
@@ -50,7 +54,14 @@ export function parseJournal(raw: string | null): JournalEntry[] {
             ? Date.parse(e.date)
             : NaN;
       if (!Number.isFinite(at) || !e.text.trim()) continue;
-      out.push({ id: e.id, text: e.text, at });
+      const r = e.reply;
+      const reply: DiaryReply | undefined =
+        r &&
+        typeof r.line === "string" &&
+        (r.mood === "help" || Object.hasOwn(REPLIES, r.mood))
+          ? { mood: r.mood, line: r.line }
+          : undefined;
+      out.push({ id: e.id, text: e.text, at, ...(reply ? { reply } : {}) });
     }
     return out.sort((a, b) => b.at - a.at);
   } catch {
@@ -73,9 +84,17 @@ export function keptOnWords(at: number, now = Date.now()): string {
   });
 }
 
+/** "Friday 1 January": the top of today's page. */
+export function pageDate(now: number): string {
+  const d = new Date(now);
+  const weekday = d.toLocaleDateString("en-GB", { weekday: "long" });
+  const date = d.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  return `${weekday} ${date}`;
+}
+
 export const KEPT_LINE =
-  "It is only on this phone. You can send it out whenever you are ready.";
+  "It stays on this phone, unless you send it to the stars.";
 export const LET_GO_KEPT_ASK =
   "Let this go? It will be deleted from your phone for good.";
 export const TOO_LONG_TO_SEND = (max: number) =>
-  `Kept entries can be any length. A note travels as one line, so to send it, keep it to ${max} characters.`;
+  `You can keep this, but it is too long to send. A note to the stars travels as one line of ${max} characters.`;

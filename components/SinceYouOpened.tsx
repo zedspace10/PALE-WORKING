@@ -26,23 +26,21 @@ export function SinceYouOpened() {
       accessible
       accessibilityLabel="You have been moving around the Milky Way since you opened this page."
     >
-      <Text style={[styles.km, { color: colors.foreground }]}>
-        {kmSinceOpening(ms)} km
-      </Text>
-      <Text style={[styles.line, { color: colors.mutedForeground }]}>
-        around the Milky Way since you opened this page
+      <Text style={[styles.line, { color: colors.foreground }]}>
+        Since you opened this page, the Sun has carried you {kmSinceOpening(ms)}{" "}
+        km around the Milky Way.
       </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  wrap: { marginTop: 18, marginBottom: 22 },
-  line: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
-  km: {
-    fontSize: 48,
-    lineHeight: 58,
-    fontFamily: "Jost_500Medium",
+  // Always three lines tall, so nothing below moves as the number grows.
+  wrap: { marginTop: 14, marginBottom: 20, minHeight: 102 },
+  line: {
+    fontSize: 25,
+    lineHeight: 34,
+    fontFamily: "Jost_400Regular",
     fontVariant: ["lining-nums", "tabular-nums"],
   },
 });

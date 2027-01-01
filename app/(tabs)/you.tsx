@@ -11,12 +11,12 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { MagicalAction } from "@/components/MagicalSurface";
 import { BirthdayToday } from "@/components/BirthdayToday";
 import { PlanetAges } from "@/components/PlanetAges";
 import { PictureCredits } from "@/components/PictureCredits";
 import { ShareYourNumbers } from "@/components/ShareYourNumbers";
 import { SinceYouOpened } from "@/components/SinceYouOpened";
+import { SolidButton } from "@/components/SolidButton";
 import { StarField } from "@/components/StarField";
 import { TravelBack } from "@/components/TravelBack";
 import { YouAreHere, type GalaxyNow } from "@/components/YouAreHere";
@@ -128,25 +128,15 @@ export default function YouScreen() {
         }}
       >
         <YouAreHere topPad={topPad} hold={holdGalaxy} onPress={beginJourney} />
-        <Text
-          style={[styles.title, { color: colors.foreground, top: topPad + 20 }]}
-        >
-          You
-        </Text>
 
         <View style={styles.page}>
           <SinceYouOpened />
-          <MagicalAction
+          <SolidButton
+            label="Begin your journey"
             onPress={beginJourney}
-            accessibilityRole="button"
             accessibilityHint="About a minute, from here to everything we can see"
-            contentStyle={styles.saveBtn}
-            style={styles.begin}
-          >
-            <Text style={[styles.beginText, { color: colors.foreground }]}>
-              Begin your journey
-            </Text>
-          </MagicalAction>
+            wrapperStyle={styles.begin}
+          />
 
           {birthday && metrics && next ? (
             <>
@@ -241,17 +231,7 @@ export default function YouScreen() {
                     {error || storageError}
                   </Text>
                 ) : null}
-                <MagicalAction
-                  onPress={handleSave}
-                  accessibilityRole="button"
-                  contentStyle={styles.saveBtn}
-                >
-                  <Text
-                    style={[styles.saveBtnText, { color: colors.foreground }]}
-                  >
-                    Show me
-                  </Text>
-                </MagicalAction>
+                <SolidButton label="Show me" onPress={handleSave} />
               </View>
               <YouRow
                 label="Reminders"
@@ -277,16 +257,9 @@ export default function YouScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  title: {
-    position: "absolute",
-    left: 24,
-    fontSize: 36,
-    fontFamily: "Jost_600SemiBold",
-  },
   page: { paddingHorizontal: 24 },
   rows: { marginTop: 10 },
-  begin: { marginBottom: 16 },
-  beginText: { fontSize: 18, lineHeight: 25, fontFamily: "Jost_600SemiBold" },
+  begin: { marginBottom: 26 },
   form: { gap: 16, marginBottom: 34 },
   inputWrap: {
     borderWidth: 1,
@@ -299,16 +272,6 @@ const styles = StyleSheet.create({
     fontFamily: "Jost_400Regular",
   },
   errorText: { fontSize: 14, fontFamily: "Jost_400Regular" },
-  saveBtn: {
-    paddingVertical: 16,
-    paddingHorizontal: 20,
-    alignItems: "center",
-    width: "100%",
-  },
-  saveBtnText: {
-    fontSize: 16,
-    fontFamily: "Jost_600SemiBold",
-  },
   body: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
   linkBtn: {
     alignItems: "center",

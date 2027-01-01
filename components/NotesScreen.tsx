@@ -3,8 +3,8 @@ import * as Location from "expo-location";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Linking,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -15,6 +15,18 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { LightSignal } from "@/components/LightSignal";
+import { PeopleToTalkTo } from "@/components/PeopleToTalkTo";
+import { SaidBack } from "@/components/SaidBack";
+import { SolidButton } from "@/components/SolidButton";
+import {
+  ABOUT_REPLIES,
+  HELP_LINE,
+  moodOf,
+  OFFERS_PEOPLE,
+  REPLIES_STORAGE_KEY,
+  replyTo,
+  type DiaryReply,
+} from "@/constants/diaryReplies";
 import {
   JOURNAL_STORAGE_KEY,
   KEPT_LINE,
@@ -22,6 +34,7 @@ import {
   LET_GO_KEPT_ASK,
   MAX_JOURNAL_ENTRY,
   newEntry,
+  pageDate,
   parseJournal,
   TOO_LONG_TO_SEND,
   withoutEntry,
@@ -94,6 +107,8 @@ async function findWhere(): Promise<Coordinates | null> {
     return null;
   }
 }
+
+type Written = { id: string; at: number; entry?: JournalEntry; note?: Note };
 
 // Write first, then keep it or send it. Choosing where only comes after "Send it".
 type Stage = "compose" | "where" | "kept" | "sent" | "aim" | "light";
@@ -201,10 +216,41 @@ export function NotesScreen() {
     router.push({ pathname: "/follow", params: { note: note.id } });
 
   const tooLong = line.trim().length > MAX_NOTE_LINE;
+  // Whether NOURI says something back. On unless they turn it off.
+  const [answers, setAnswers] = useState(true);
+  useEffect(() => {
+    AsyncStorage.getItem(REPLIES_STORAGE_KEY)
+      .then((v) => setAnswers(v !== "off"))
+      .catch(() => undefined);
+  }, []);
+  const turnAnswers = (on: boolean) => {
+    setAnswers(on);
+    AsyncStorage.setItem(REPLIES_STORAGE_KEY, on ? "on" : "off").catch(
+      () => undefined,
+    );
+  };
+
+  // The entry just written, shown at the top of the page with its reply.
+  const [justKept, setJustKept] = useState<JournalEntry | null>(null);
+  // People to talk to are always one tap away, whatever was written: word lists miss things.
+  const [people, setPeople] = useState(false);
+  // The one in the diary that is open, showing all of it and what can be done with it.
+  const [openId, setOpenId] = useState<string | null>(null);
+
   const keep = () => {
     if (!line.trim()) return;
-    saveJournal([newEntry(line), ...journal]);
+    const entry = newEntry(line);
+    const reply = replyTo(
+      entry.text,
+      journal.flatMap((e) => (e.reply ? [e.reply.line] : [])),
+    );
+    // Someone who may be in danger is always shown people to talk to, even with replies off.
+    if (answers || reply.mood === "help") entry.reply = reply;
+    saveJournal([entry, ...journal]);
+    setJustKept(entry);
+    setPeople(false);
     setLine("");
+    setSendingFrom(null);
     setStage("kept");
     scrollRef.current?.scrollTo({ y: 0, animated: true });
   };
@@ -212,6 +258,13 @@ export function NotesScreen() {
     if (tooLong) return;
     setStage("where");
     scrollRef.current?.scrollTo({ y: 0, animated: true });
+  };
+  const writeMore = () => {
+    setJustKept(null);
+    setCurrent(null);
+    setSendingFrom(null);
+    setLine("");
+    setStage("compose");
   };
   const sendOut = (entry: JournalEntry) => {
     setLine(entry.text);
@@ -266,6 +319,7 @@ export function NotesScreen() {
     if (journal.some((e) => e.id === id)) {
       saveJournal(withoutEntry(journal, id));
       setLetGoId(null);
+      if (justKept?.id === id) writeMore();
       return;
     }
     save(withoutNote(notes, id));
@@ -326,12 +380,32 @@ export function NotesScreen() {
 
   const dest = current ? destinationOf(current) : null;
   const chosen = DESTINATIONS.find((d) => d.id === to) ?? null;
-  const others = useMemo(
-    () => notes.filter((n) => n.id !== current?.id),
-    [notes, current],
-  );
+  // One diary: what was kept and what was sent, newest first, under the day it was written.
+  const days = useMemo(() => {
+    const all: Written[] = [
+      ...journal
+        .filter((e) => !(stage === "kept" && e.id === justKept?.id))
+        .map((entry) => ({ id: entry.id, at: entry.at, entry })),
+      ...notes
+        .filter((n) => n.id !== current?.id)
+        .map((note) => ({ id: note.id, at: note.sentAt, note })),
+    ].sort((a, b) => b.at - a.at);
+    const out: { day: string; written: Written[] }[] = [];
+    for (const w of all) {
+      const day = keptOnWords(w.at, now);
+      const last = out.at(-1);
+      if (last?.day === day) last.written.push(w);
+      else out.push({ day, written: [w] });
+    }
+    return out;
+  }, [journal, notes, current, justKept, stage, now]);
 
-  const button = [styles.primary, { borderColor: colors.luminousBorder }];
+  const peopleAfter = (reply: DiaryReply, fresh: boolean) =>
+    reply.mood === "help" && fresh
+      ? "open"
+      : OFFERS_PEOPLE.includes(reply.mood)
+        ? "offer"
+        : undefined;
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
@@ -353,108 +427,145 @@ export function NotesScreen() {
           </Text>
         )}
         {stage === "compose" && (
-          <View style={styles.section}>
-            <Text style={[styles.title, { color: colors.foreground }]}>
-              Write it down
-            </Text>
-            <Text style={[styles.body, { color: colors.mutedForeground }]}>
-              Keep it for yourself, or send it out at the speed of light.
+          <View>
+            <Text style={[styles.date, { color: colors.mutedForeground }]}>
+              {pageDate(now)}
             </Text>
             <TextInput
               value={line}
               onChangeText={setLine}
               maxLength={MAX_JOURNAL_ENTRY}
               multiline
+              scrollEnabled={false}
               textAlignVertical="top"
-              placeholder="What is on your mind?"
-              placeholderTextColor={colors.mutedForeground + "80"}
-              accessibilityLabel="What you want to write"
+              placeholder="Write about today, or anything on your mind"
+              placeholderTextColor={colors.mutedForeground + "99"}
+              selectionColor={colors.primary}
+              accessibilityLabel="Today's page"
               style={[
-                styles.input,
-                styles.writing,
-                {
-                  color: colors.foreground,
-                  backgroundColor: colors.glassStrong,
-                  borderColor: colors.luminousBorder,
-                },
+                styles.page,
+                // No outline around the page in a browser; the cursor is enough.
+                Platform.OS === "web"
+                  ? ({ outlineStyle: "none" } as object)
+                  : null,
+                { color: colors.foreground },
               ]}
             />
-            {tooLong && (
-              <Text
-                style={[styles.noteMeta, { color: colors.mutedForeground }]}
-              >
-                {TOO_LONG_TO_SEND(MAX_NOTE_LINE)}
+            {line.trim() ? (
+              <>
+                {tooLong && (
+                  <Text
+                    style={[styles.small, { color: colors.mutedForeground }]}
+                  >
+                    {TOO_LONG_TO_SEND(MAX_NOTE_LINE)}
+                  </Text>
+                )}
+                <View style={styles.choice}>
+                  <SolidButton
+                    label="Keep it"
+                    onPress={keep}
+                    accessibilityHint="Saves it in your diary, on this phone only"
+                  />
+                  {!tooLong && (
+                    <TouchableOpacity
+                      onPress={chooseWhere}
+                      accessibilityRole="button"
+                      accessibilityHint="Choose where it travels"
+                      style={styles.textButton}
+                    >
+                      <Text
+                        style={[
+                          styles.textButtonWords,
+                          { color: colors.foreground },
+                        ]}
+                      >
+                        Send it to the stars
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              </>
+            ) : (
+              <Text style={[styles.small, { color: colors.mutedForeground }]}>
+                {KEPT_LINE}
               </Text>
             )}
-            <View style={styles.choice}>
-              <TouchableOpacity
-                onPress={keep}
-                disabled={!line.trim()}
-                accessibilityRole="button"
-                accessibilityHint="Saves it on this phone only"
-                accessibilityState={{ disabled: !line.trim() }}
-                style={[
-                  styles.primary,
-                  styles.choiceButton,
-                  {
-                    borderColor: colors.border,
-                    opacity: line.trim() ? 1 : 0.45,
-                  },
-                ]}
-              >
-                <Text
-                  style={[styles.primaryText, { color: colors.foreground }]}
-                >
-                  Keep it
-                </Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={chooseWhere}
-                disabled={tooLong}
-                accessibilityRole="button"
-                accessibilityHint="Choose where it travels"
-                accessibilityState={{ disabled: tooLong }}
-                style={[
-                  styles.primary,
-                  styles.choiceButton,
-                  {
-                    borderColor: colors.primary,
-                    opacity: tooLong ? 0.45 : 1,
-                  },
-                ]}
-              >
-                <Text
-                  style={[styles.primaryText, { color: colors.foreground }]}
-                >
-                  Send it
-                </Text>
-              </TouchableOpacity>
-            </View>
           </View>
         )}
 
-        {stage === "kept" && (
+        {stage === "kept" && justKept && (
           <View style={styles.section}>
-            <Text style={[styles.title, { color: colors.foreground }]}>
-              Kept.
+            <Text style={[styles.date, { color: colors.mutedForeground }]}>
+              {pageDate(justKept.at)}
             </Text>
-            <Text style={[styles.body, { color: colors.mutedForeground }]}>
-              {KEPT_LINE}
+            <Text style={[styles.pageText, { color: colors.foreground }]}>
+              {justKept.text}
             </Text>
+            {justKept.reply ? (
+              <SaidBack
+                key={justKept.id}
+                fresh
+                line={justKept.reply.line}
+                people={peopleAfter(justKept.reply, true)}
+              />
+            ) : null}
             <TouchableOpacity
-              onPress={() => setStage("compose")}
+              onPress={writeMore}
               accessibilityRole="button"
-              style={styles.secondary}
+              style={styles.textButton}
             >
               <Text
-                style={[
-                  styles.secondaryText,
-                  { color: colors.mutedForeground },
-                ]}
+                style={[styles.textButtonWords, { color: colors.foreground }]}
               >
-                Write another
+                Write more
               </Text>
             </TouchableOpacity>
+            {justKept.reply?.mood === "help" ? null : (
+              <View style={styles.about}>
+                <Text style={[styles.small, { color: colors.mutedForeground }]}>
+                  {answers
+                    ? ABOUT_REPLIES
+                    : "NOURI is not replying to what you write."}
+                </Text>
+                <View style={styles.choice}>
+                  <TouchableOpacity
+                    onPress={() => turnAnswers(!answers)}
+                    accessibilityRole="button"
+                    style={styles.letGoButton}
+                  >
+                    <Text
+                      style={[
+                        styles.small,
+                        styles.underlined,
+                        { color: colors.mutedForeground },
+                      ]}
+                    >
+                      {answers ? "Turn replies off" : "Turn replies on"}
+                    </Text>
+                  </TouchableOpacity>
+                  {justKept.reply &&
+                  OFFERS_PEOPLE.includes(justKept.reply.mood) ? null : (
+                    <TouchableOpacity
+                      onPress={() => setPeople((was) => !was)}
+                      accessibilityRole="button"
+                      accessibilityState={{ expanded: people }}
+                      style={styles.letGoButton}
+                    >
+                      <Text
+                        style={[
+                          styles.small,
+                          styles.underlined,
+                          { color: colors.mutedForeground },
+                        ]}
+                      >
+                        Talk to someone
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+                {people ? <PeopleToTalkTo /> : null}
+              </View>
+            )}
           </View>
         )}
 
@@ -464,7 +575,7 @@ export function NotesScreen() {
               Where should it go?
             </Text>
             <Text style={[styles.quote, { color: colors.foreground }]}>
-              “{line.trim() || "Hello from Earth."}”
+              {line.trim() || "Hello from Earth."}
             </Text>
             <Text style={[styles.label, { color: colors.mutedForeground }]}>
               Follow it towards
@@ -563,15 +674,10 @@ export function NotesScreen() {
                 </Text>
               </View>
             )}
-            <TouchableOpacity
+            <SolidButton
+              label={`Send it to ${chosen?.short ?? "the stars"}`}
               onPress={send}
-              accessibilityRole="button"
-              style={[styles.primary, { borderColor: colors.primary }]}
-            >
-              <Text style={[styles.primaryText, { color: colors.foreground }]}>
-                Send it to {chosen?.short ?? "the stars"}
-              </Text>
-            </TouchableOpacity>
+            />
             <TouchableOpacity
               onPress={() => setStage("compose")}
               accessibilityRole="button"
@@ -593,38 +699,47 @@ export function NotesScreen() {
           dest &&
           (stage === "sent" || stage === "aim" || stage === "light") && (
             <View style={styles.section}>
-              <Text style={[styles.label, { color: colors.primary }]}>
-                On its way to {dest.name}
-              </Text>
               <Text style={[styles.title, { color: colors.foreground }]}>
                 {sentHeading(current.sentAt, now)}
               </Text>
-              <Text style={[styles.quote, { color: colors.foreground }]}>
-                “{current.text}”
+              <Text style={[styles.pageText, { color: colors.foreground }]}>
+                {current.text}
               </Text>
-              <Text style={[styles.big, { color: colors.primary }]}>
-                {formatKm(kmTravelled(current.sentAt, now))}
+              {moodOf(current.text) === "help" && stage === "sent" && (
+                <>
+                  <Text style={[styles.body, { color: colors.foreground }]}>
+                    {HELP_LINE}
+                  </Text>
+                  <PeopleToTalkTo />
+                </>
+              )}
+              <Text style={[styles.far, { color: colors.foreground }]}>
+                It is {formatKm(kmTravelled(current.sentAt, now))} away,{" "}
+                {progressWords(current, now)}, on its way to {dest.name}.
               </Text>
               <Text style={[styles.body, { color: colors.mutedForeground }]}>
-                {capitalise(progressWords(current, now))}, travelling at the
-                speed of light. It {arrivalWords(dest)}.
+                It travels at the speed of light, and {arrivalWords(dest)}.
               </Text>
 
               {stage === "sent" && (
                 <View style={styles.actions}>
+                  <SolidButton
+                    label="Follow it"
+                    onPress={() => follow(current)}
+                  />
                   {!current.light && (
                     <TouchableOpacity
                       onPress={startAim}
                       accessibilityRole="button"
-                      style={[styles.primary, { borderColor: colors.primary }]}
+                      style={styles.textButton}
                     >
                       <Text
                         style={[
-                          styles.primaryText,
+                          styles.textButtonWords,
                           { color: colors.foreground },
                         ]}
                       >
-                        Send it with real light
+                        Send it with real light too
                       </Text>
                     </TouchableOpacity>
                   )}
@@ -637,11 +752,11 @@ export function NotesScreen() {
                     <TouchableOpacity
                       onPress={turnOnMilestones}
                       accessibilityRole="button"
-                      style={button}
+                      style={styles.textButton}
                     >
                       <Text
                         style={[
-                          styles.primaryText,
+                          styles.textButtonWords,
                           { color: colors.foreground },
                         ]}
                       >
@@ -659,37 +774,20 @@ export function NotesScreen() {
                     </Text>
                   )}
                   <TouchableOpacity
-                    onPress={() => follow(current)}
+                    onPress={writeMore}
                     accessibilityRole="button"
-                    style={button}
-                  >
-                    <Text
-                      style={[styles.primaryText, { color: colors.foreground }]}
-                    >
-                      Follow it
-                    </Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setCurrent(null);
-                      setLine("");
-                      setStage("compose");
-                    }}
-                    accessibilityRole="button"
-                    style={styles.secondary}
+                    style={styles.textButton}
                   >
                     <Text
                       style={[
-                        styles.secondaryText,
-                        { color: colors.mutedForeground },
+                        styles.textButtonWords,
+                        { color: colors.foreground },
                       ]}
                     >
-                      Write another
+                      Write more
                     </Text>
                   </TouchableOpacity>
-                  <View style={styles.centred}>
-                    {letGoControls(current.id)}
-                  </View>
+                  {letGoControls(current.id)}
                 </View>
               )}
 
@@ -757,82 +855,86 @@ export function NotesScreen() {
           </Text>
         )}
 
-        {journal.length > 0 && stage !== "aim" && (
-          <View style={styles.section}>
-            <Text style={[styles.label, { color: colors.mutedForeground }]}>
-              Kept
-            </Text>
-            {journal.map((e) => (
-              <View
-                key={e.id}
-                style={[styles.noteRow, { borderColor: colors.border }]}
-              >
-                <Text
-                  style={[styles.noteMeta, { color: colors.mutedForeground }]}
-                >
-                  {keptOnWords(e.at, now)}
-                </Text>
-                <Text style={[styles.keptText, { color: colors.foreground }]}>
-                  {e.text}
-                </Text>
-                <View style={styles.letGoRow}>
-                  <TouchableOpacity
-                    onPress={() => sendOut(e)}
-                    accessibilityRole="button"
-                    style={styles.letGoButton}
-                  >
-                    <Text style={[styles.link, { color: colors.primary }]}>
-                      Send it out
-                    </Text>
-                  </TouchableOpacity>
-                  {letGoId !== e.id && letGoControls(e.id)}
-                </View>
-                {letGoId === e.id && letGoControls(e.id)}
-              </View>
-            ))}
-          </View>
-        )}
-
-        {others.length > 0 && stage !== "aim" && (
-          <View style={styles.section}>
-            <Text style={[styles.label, { color: colors.mutedForeground }]}>
-              Sent
-            </Text>
-            {others.map((n) => {
-              const d = destinationOf(n);
-              return (
-                <View
-                  key={n.id}
-                  style={[styles.noteRow, { borderColor: colors.border }]}
-                >
-                  <Text style={[styles.noteText, { color: colors.foreground }]}>
-                    “{n.text}”
-                  </Text>
-                  <Text
-                    style={[styles.noteMeta, { color: colors.mutedForeground }]}
-                  >
-                    To {d.name}. {formatKm(kmTravelled(n.sentAt, now))},{" "}
-                    {progressWords(n, now)}.
-                    {n.light ? " Also sent as light." : ""}
-                  </Text>
-                  <View style={styles.letGoRow}>
-                    <TouchableOpacity
-                      onPress={() => follow(n)}
+        {stage !== "aim" &&
+          stage !== "where" &&
+          days.map(({ day, written }) => (
+            <View key={day} style={styles.day}>
+              <Text style={[styles.date, { color: colors.mutedForeground }]}>
+                {day}
+              </Text>
+              {written.map((w) => {
+                const text = w.entry?.text ?? w.note!.text;
+                const open = openId === w.id;
+                const d = w.note ? destinationOf(w.note) : null;
+                return (
+                  <View key={w.id} style={styles.written}>
+                    <Pressable
+                      onPress={() => {
+                        setOpenId(open ? null : w.id);
+                        setLetGoId(null);
+                      }}
                       accessibilityRole="button"
-                      style={styles.letGoButton}
+                      accessibilityState={{ expanded: open }}
+                      accessibilityHint="Shows what you can do with it"
                     >
-                      <Text style={[styles.link, { color: colors.primary }]}>
-                        Follow it
+                      <Text
+                        numberOfLines={open ? undefined : 6}
+                        style={[styles.entry, { color: colors.foreground }]}
+                      >
+                        {text}
                       </Text>
-                    </TouchableOpacity>
-                    {letGoId !== n.id && letGoControls(n.id)}
+                    </Pressable>
+                    {w.entry?.reply ? (
+                      <SaidBack
+                        line={w.entry.reply.line}
+                        people={
+                          open || w.entry.reply.mood === "help"
+                            ? peopleAfter(w.entry.reply, false)
+                            : undefined
+                        }
+                      />
+                    ) : null}
+                    {w.note && d ? (
+                      <Text
+                        style={[
+                          styles.small,
+                          { color: colors.mutedForeground },
+                        ]}
+                      >
+                        On its way to {d.name},{" "}
+                        {formatKm(kmTravelled(w.note.sentAt, now))} out.{" "}
+                        <Text
+                          onPress={() => follow(w.note!)}
+                          accessibilityRole="button"
+                          style={{ color: colors.primary }}
+                        >
+                          Follow it
+                        </Text>
+                      </Text>
+                    ) : null}
+                    {open && (
+                      <View style={styles.choice}>
+                        {w.entry && letGoId !== w.id && (
+                          <TouchableOpacity
+                            onPress={() => sendOut(w.entry!)}
+                            accessibilityRole="button"
+                            style={styles.letGoButton}
+                          >
+                            <Text
+                              style={[styles.link, { color: colors.primary }]}
+                            >
+                              Send it to the stars
+                            </Text>
+                          </TouchableOpacity>
+                        )}
+                        {letGoControls(w.id)}
+                      </View>
+                    )}
                   </View>
-                  {letGoId === n.id && letGoControls(n.id)}
-                </View>
-              );
-            })}
-          </View>
-        )}
+                );
+              })}
+            </View>
+          ))}
       </ScrollView>
     </View>
   );
@@ -861,22 +963,7 @@ const styles = StyleSheet.create({
     lineHeight: 28,
     fontFamily: "Jost_400Regular",
   },
-  big: {
-    fontSize: 36,
-    lineHeight: 42,
-    fontFamily: "Jost_600SemiBold",
-    fontVariant: ["tabular-nums"],
-    marginTop: 8,
-  },
   label: { fontSize: 14, fontFamily: "Jost_600SemiBold" },
-  input: {
-    borderRadius: 16,
-    borderWidth: 1,
-    fontFamily: "Jost_400Regular",
-    fontSize: 16,
-    minHeight: 52,
-    paddingHorizontal: 16,
-  },
   kinds: { gap: 8, paddingVertical: 2 },
   kind: {
     borderRadius: 18,
@@ -899,33 +986,46 @@ const styles = StyleSheet.create({
   chosen: { borderRadius: 16, borderWidth: 1, gap: 4, padding: 16 },
   chosenName: { fontSize: 16, fontFamily: "Jost_600SemiBold" },
   chosenLine: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
-  primary: {
-    alignItems: "center",
-    borderRadius: 27,
-    borderWidth: 1,
-    justifyContent: "center",
-    minHeight: 54,
-    paddingHorizontal: 20,
-  },
-  primaryText: { fontSize: 16, fontFamily: "Jost_600SemiBold" },
-  secondary: { alignItems: "center", justifyContent: "center", minHeight: 44 },
+  secondary: { justifyContent: "center", minHeight: 44 },
   secondaryText: { fontSize: 16, fontFamily: "Jost_500Medium" },
-  noteRow: { borderTopWidth: 1, gap: 4, paddingTop: 12 },
-  writing: { minHeight: 140, paddingTop: 14, paddingBottom: 14 },
-  choice: { flexDirection: "row", gap: 12 },
-  choiceButton: { flex: 1 },
-  keptText: { fontSize: 16, lineHeight: 25, fontFamily: "Jost_400Regular" },
-  noteText: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_500Medium" },
   noteMeta: { fontSize: 14, lineHeight: 20, fontFamily: "Jost_400Regular" },
-  centred: { alignItems: "center" },
   letGoRow: { flexDirection: "row", gap: 20, alignItems: "center" },
   letGoButton: { minHeight: 44, justifyContent: "center" },
   letGoAsk: { borderRadius: 14, borderWidth: 1, gap: 4, padding: 14 },
-  link: {
-    fontSize: 14,
-    fontFamily: "Jost_600SemiBold",
-    marginTop: 4,
-    minHeight: 32,
-    textAlignVertical: "center",
+  link: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_500Medium" },
+  // The diary: the date, then the page, with nothing drawn around it.
+  date: { fontSize: 16, lineHeight: 23, fontFamily: "Jost_400Regular" },
+  page: {
+    fontSize: 23,
+    lineHeight: 33,
+    fontFamily: "Jost_400Regular",
+    minHeight: 150,
+    paddingHorizontal: 0,
+    paddingTop: 10,
+    paddingBottom: 14,
   },
+  pageText: { fontSize: 23, lineHeight: 33, fontFamily: "Jost_400Regular" },
+  far: {
+    fontSize: 18,
+    lineHeight: 27,
+    fontFamily: "Jost_400Regular",
+    fontVariant: ["tabular-nums"],
+    marginTop: 8,
+  },
+  small: { fontSize: 15, lineHeight: 22, fontFamily: "Jost_400Regular" },
+  about: { gap: 2 },
+  underlined: { textDecorationLine: "underline" },
+  choice: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    columnGap: 22,
+    rowGap: 4,
+    marginTop: 8,
+  },
+  textButton: { minHeight: 44, justifyContent: "center" },
+  textButtonWords: { fontSize: 17, fontFamily: "Jost_500Medium" },
+  day: { gap: 14, marginTop: 14 },
+  written: { gap: 10, marginBottom: 14 },
+  entry: { fontSize: 18, lineHeight: 27, fontFamily: "Jost_400Regular" },
 });

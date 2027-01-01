@@ -28,10 +28,10 @@ export function personalJourneyLines(birthday: Date, now: Date): string[] {
   return [
     `This is your ${ordinalWords(days + 1)} day on Earth, and your ${ordinal(currentLap(birthday, now).number)} trip around the Sun.`,
     // Neptune is never more than about 4.3 light hours from Earth.
-    "On the day you were born, light left Earth. In under five hours it was past the farthest planet.",
-    `That light is still travelling. It is ${light} away now, in a galaxy about 100,000 light years across.`,
-    "Our nearest galaxies. The light we see from Andromeda set out about 2.5 million years before you were born.",
-    "Hundreds of billions of galaxies, perhaps more. The oldest light reaching you set out about 13.8 billion years ago.",
+    "The day you were born, light left Earth. In under five hours it was past the farthest planet.",
+    `It is still travelling. By now it is ${light} away, and our galaxy is about 100,000 light years across.`,
+    "Light comes the other way too. What we see of Andromeda set out about 2.5 million years before you were born.",
+    "Now everything we can see: hundreds of billions of galaxies, perhaps more. The oldest light here set out about 13.8 billion years ago.",
     "",
   ];
 }

@@ -143,11 +143,7 @@ export function PaleDotHero({ days, reduceMotion, onSetBirthday }: Props) {
         </Text>
         {days !== null ? (
           <Text style={[styles.line, { color: colors.foreground }]}>
-            {"You have been part of it\nfor "}
-            <Text style={{ color: colors.primaryStrong }}>
-              {days.toLocaleString("en-GB")} days
-            </Text>
-            .
+            {`You have been part of it\nfor ${days.toLocaleString("en-GB")} days.`}
           </Text>
         ) : (
           <TouchableOpacity

@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 import { useColors } from "@/hooks/useColors";
 
@@ -17,18 +17,14 @@ export function IllustrationDisclosure({ explanation }: Props) {
       accessibilityLabel={`Illustrative, not to scale. ${explanation}`}
       style={styles.container}
     >
-      <View style={[styles.rule, { backgroundColor: colors.primary }]} />
+      <Text style={[styles.words, { color: colors.mutedForeground }]}>
+        Illustration, not to scale
+      </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 8,
-    justifyContent: "center",
-    minHeight: 24,
-  },
-  rule: { width: 16, height: 1, opacity: 0.55 },
+  container: { alignItems: "center" },
+  words: { fontSize: 12, lineHeight: 16, fontFamily: "Jost_400Regular" },
 });

@@ -1,5 +1,4 @@
 import React, { useMemo } from "react";
-import { Feather } from "@expo/vector-icons";
 import {
   Platform,
   StyleSheet,
@@ -57,12 +56,11 @@ export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
         disabled={busy}
         accessibilityRole="button"
         accessibilityHint="Makes a picture of your numbers to share"
-        style={[styles.button, { borderColor: colors.border }]}
+        style={styles.button}
       >
         <Text style={[styles.buttonText, { color: colors.foreground }]}>
           {busy ? "Making your picture" : "Share how far you have come"}
         </Text>
-        <Feather name="share" size={17} color={colors.mutedForeground} />
       </TouchableOpacity>
       {problem ? (
         <Text style={[styles.problem, { color: colors.mutedForeground }]}>
@@ -132,14 +130,8 @@ export function ShareYourNumbers({ sunKm, galaxyKm, trips }: Props) {
 }
 
 const styles = StyleSheet.create({
-  button: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    minHeight: 56,
-    borderTopWidth: 1,
-  },
-  buttonText: { fontSize: 18, lineHeight: 25, fontFamily: "Jost_500Medium" },
+  button: { minHeight: 50, justifyContent: "center", paddingVertical: 8 },
+  buttonText: { fontSize: 20, lineHeight: 28, fontFamily: "Jost_400Regular" },
   problem: {
     fontSize: 14,
     fontFamily: "Jost_400Regular",

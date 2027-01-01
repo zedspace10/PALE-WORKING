@@ -18,8 +18,8 @@ describe("The journey, told about you", () => {
     expect(lines[0]).toBe(
       "This is your 11,433rd day on Earth, and your 32nd trip around the Sun.",
     );
-    expect(lines[1]).toContain("On the day you were born, light left Earth.");
-    expect(lines[2]).toContain("about 31 light years away now");
+    expect(lines[1]).toContain("The day you were born, light left Earth.");
+    expect(lines[2]).toContain("about 31 light years away");
   });
 
   it("reads properly for a baby and a one year old", () => {
@@ -28,9 +28,9 @@ describe("The journey, told about you", () => {
       "This is your 1st day on Earth, and your 1st trip around the Sun.",
     );
     const baby = personalJourneyLines(new Date(2026, 9, 1), now);
-    expect(baby[2]).toContain("less than one light year away now");
+    expect(baby[2]).toContain("less than one light year away");
     const one = personalJourneyLines(new Date(2025, 11, 20), now);
-    expect(one[2]).toContain("about 1 light year away now");
+    expect(one[2]).toContain("about 1 light year away");
   });
 
   it("is short enough to read before the camera moves on", () => {

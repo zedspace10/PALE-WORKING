@@ -19,9 +19,9 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { CalmPressable } from "@/components/CalmPressable";
 import { IllustrationDisclosure } from "@/components/IllustrationDisclosure";
 import { ShiftZoomScene } from "@/components/ShiftZoomScene";
+import { SolidButton } from "@/components/SolidButton";
 import { StarField } from "@/components/StarField";
 import { SHIFT_STAGES } from "@/constants/cosmicData";
 import { personalJourneyLines } from "@/constants/personalJourney";
@@ -44,7 +44,7 @@ import {
   shortestTurn,
 } from "@/constants/shiftZoom";
 import { getTonightsEvent } from "@/constants/skyEvents";
-import { calmSpace, calmTypography } from "@/constants/ui";
+import { calmSpace } from "@/constants/ui";
 import { useBirthday, useShiftCount } from "@/hooks/useBirthday";
 import {
   travelledWhileAway,
@@ -406,7 +406,9 @@ export default function JourneyScreen() {
   };
 
   const currentStage = SHIFT_STAGES[stage];
-  const stageLine = ownLines?.[stage] ?? currentStage?.subtitle;
+  // One thing to read at each stop. The last has only its title.
+  const stageLine =
+    ownLines?.[stage] || currentStage?.subtitle || currentStage?.title;
   const lastStage = stage === SHIFT_STAGES.length - 1;
 
   return (
@@ -500,22 +502,17 @@ export default function JourneyScreen() {
               { opacity: stageOpacity, top: stageTextTop },
             ]}
           >
-            <Text style={[styles.stageTitle, { color: colors.foreground }]}>
-              {currentStage.title}
+            <Text style={[styles.stageWords, { color: colors.foreground }]}>
+              {stageLine}
             </Text>
-            {stageLine ? (
-              <Text
-                style={[
-                  styles.stageSubtitle,
-                  { color: colors.mutedForeground },
-                ]}
-              >
-                {stageLine}
-              </Text>
-            ) : null}
-            <IllustrationDisclosure explanation="Sizes and distances are squeezed so each step fits on screen, not one physical scale." />
           </Animated.View>
         )}
+
+        {!completed && arrived ? (
+          <View style={[styles.disclosure, { bottom: bottomPad + 34 }]}>
+            <IllustrationDisclosure explanation="Sizes and distances are squeezed so each step fits on screen, not one physical scale." />
+          </View>
+        ) : null}
 
         {completed && (
           <View style={[styles.completeWrap, { top: stageTextTop + 24 }]}>
@@ -568,23 +565,16 @@ export default function JourneyScreen() {
               </Text>
             )}
 
-            <CalmPressable
-              onPress={() => endJourney()}
-              style={styles.returnBtn}
-              accessibilityRole="button"
-              accessibilityLabel="Return"
-            >
-              <Text style={styles.returnText}>Return</Text>
-            </CalmPressable>
-
-            <CalmPressable
+            <SolidButton label="Return" onPress={() => endJourney()} />
+            <TouchableOpacity
               onPress={() => endJourney(true)}
-              style={styles.universeLink}
+              style={styles.lookUp}
               accessibilityRole="button"
-              accessibilityLabel="Go and look up"
             >
-              <Text style={styles.universeLinkText}>Go and look up</Text>
-            </CalmPressable>
+              <Text style={[styles.lookUpText, { color: colors.foreground }]}>
+                Go and look up
+              </Text>
+            </TouchableOpacity>
           </Animated.View>
         )}
       </Animated.View>
@@ -607,51 +597,23 @@ const styles = StyleSheet.create({
   },
   stageTextWrap: {
     position: "absolute",
-    alignItems: "center",
-    paddingHorizontal: 36,
-    gap: 10,
+    paddingHorizontal: 28,
     maxWidth: 620,
     width: "100%",
     zIndex: 2,
   },
-  stageTitle: {
-    fontSize: 28,
-    fontFamily: "Jost_600SemiBold",
-    textAlign: "center",
-    lineHeight: 34,
-  },
-  stageSubtitle: {
-    fontSize: 16,
-    fontFamily: "Jost_400Regular",
-    textAlign: "center",
-    lineHeight: 26,
-  },
+  stageWords: { fontSize: 23, lineHeight: 32, fontFamily: "Jost_400Regular" },
+  disclosure: { position: "absolute", left: 28 },
   completeWrap: {
     position: "absolute",
     left: 0,
     right: 0,
-    alignItems: "center",
-    gap: 14,
-    paddingHorizontal: 40,
+    gap: 12,
+    paddingHorizontal: 28,
   },
-  welcomeBack: {
-    fontSize: 36,
-    fontFamily: "Jost_600SemiBold",
-    textAlign: "center",
-  },
-  welcomeSub: {
-    fontSize: 18,
-    fontFamily: "Jost_400Regular",
-    textAlign: "center",
-    lineHeight: 28,
-  },
-  welcomeAway: {
-    fontSize: 16,
-    fontFamily: "Jost_400Regular",
-    textAlign: "center",
-    lineHeight: 25,
-    marginTop: 10,
-  },
+  welcomeBack: { fontSize: 32, lineHeight: 42, fontFamily: "Jost_500Medium" },
+  welcomeSub: { fontSize: 20, lineHeight: 29, fontFamily: "Jost_400Regular" },
+  welcomeAway: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
   skipBtn: {
     position: "absolute",
     right: 28,
@@ -660,46 +622,12 @@ const styles = StyleSheet.create({
     zIndex: 200,
   },
   skipText: {
-    color: "rgba(169,149,255,0.7)",
-    fontSize: 14,
+    color: "rgba(245,250,255,0.75)",
+    fontSize: 16,
     fontFamily: "Jost_400Regular",
   },
-  tonightLine: {
-    fontSize: 14,
-    fontFamily: "Jost_400Regular",
-    lineHeight: 23,
-    textAlign: "center",
-    paddingHorizontal: 12,
-    marginBottom: 4,
-  },
-  endActions: {
-    position: "absolute",
-    maxWidth: 340,
-    alignSelf: "center",
-    alignItems: "center",
-    gap: 22,
-  },
-  returnBtn: {
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: calmSpace.touchTarget,
-    paddingVertical: 12,
-    paddingHorizontal: 36,
-    borderWidth: 1,
-    borderColor: "rgba(169,149,255,0.55)",
-    borderRadius: 24,
-  },
-  returnText: {
-    color: "#C4B8FF",
-    ...calmTypography.button,
-  },
-  universeLink: {
-    alignSelf: "center",
-    minHeight: calmSpace.touchTarget,
-    justifyContent: "center",
-  },
-  universeLinkText: {
-    color: "#A995FF",
-    ...calmTypography.button,
-  },
+  tonightLine: { fontSize: 16, lineHeight: 24, fontFamily: "Jost_400Regular" },
+  endActions: { position: "absolute", left: 28, right: 28, gap: 12 },
+  lookUp: { minHeight: calmSpace.touchTarget, justifyContent: "center" },
+  lookUpText: { fontSize: 17, fontFamily: "Jost_500Medium" },
 });

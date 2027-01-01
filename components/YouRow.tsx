@@ -1,6 +1,5 @@
-import { Feather } from "@expo/vector-icons";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
 import { useColors } from "@/hooks/useColors";
 
@@ -21,43 +20,20 @@ export function YouRow({ label, detail, onPress, open }: Props) {
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={open === undefined ? undefined : { expanded: open }}
-      style={[styles.row, { borderColor: colors.border }]}
+      style={styles.row}
     >
-      <View style={styles.words}>
-        <Text style={[styles.label, { color: colors.foreground }]}>
-          {label}
+      <Text style={[styles.label, { color: colors.foreground }]}>{label}</Text>
+      {detail ? (
+        <Text style={[styles.detail, { color: colors.mutedForeground }]}>
+          {detail}
         </Text>
-        {detail ? (
-          <Text style={[styles.detail, { color: colors.mutedForeground }]}>
-            {detail}
-          </Text>
-        ) : null}
-      </View>
-      <Feather
-        name={
-          open === undefined
-            ? "chevron-right"
-            : open
-              ? "chevron-up"
-              : "chevron-down"
-        }
-        size={18}
-        color={colors.mutedForeground}
-      />
+      ) : null}
     </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    minHeight: 56,
-    paddingVertical: 12,
-    borderTopWidth: 1,
-  },
-  words: { flex: 1, paddingRight: 12 },
+  row: { minHeight: 50, justifyContent: "center", paddingVertical: 8 },
   detail: { fontSize: 16, lineHeight: 22, fontFamily: "Jost_400Regular" },
-  label: { fontSize: 18, lineHeight: 25, fontFamily: "Jost_500Medium" },
+  label: { fontSize: 20, lineHeight: 28, fontFamily: "Jost_400Regular" },
 });
