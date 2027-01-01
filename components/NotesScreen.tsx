@@ -68,6 +68,7 @@ import {
   type Aim,
   type Note,
 } from "@/constants/notes";
+import { notesChanged } from "@/constants/notesChanged";
 import {
   areNoteMilestonesOn,
   refreshNoteMilestones,
@@ -232,7 +233,10 @@ export function NotesScreen() {
   const saveNotes = (next: Note[]) => {
     setNotes(next);
     AsyncStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(next))
-      .then(() => refreshNoteMilestones())
+      .then(() => {
+        notesChanged();
+        return refreshNoteMilestones();
+      })
       .catch(() => undefined);
   };
 

@@ -16,6 +16,8 @@ interface Props {
   bottom: number;
   onMessage: (message: string) => void;
   onFailed: () => void;
+  /** The phone took its memory back while it was out of sight; it has to be opened again. */
+  onLost: () => void;
 }
 
 /** The same universe in a browser, which is how it is checked without a phone. */
@@ -55,6 +57,9 @@ export function UniverseView({
       title="Universe"
       name={universeStart(notes, follow, seen)}
       onLoad={() => {
+        const w = frame.current?.contentWindow as
+          (Window & { NOURI_PAUSED?: boolean }) | null;
+        if (w) w.NOURI_PAUSED = paused;
         const s = frame.current?.contentDocument?.documentElement.style;
         s?.setProperty("--nouri-top", `${top}px`);
         s?.setProperty("--nouri-bottom", `${bottom}px`);

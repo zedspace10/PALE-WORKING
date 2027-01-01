@@ -1,7 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Haptics from "expo-haptics";
-import { useFocusEffect, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -18,6 +18,7 @@ import { StarField } from "@/components/StarField";
 import { UniverseView } from "@/components/UniverseView";
 import { useColors } from "@/hooks/useColors";
 import { arrivalsSeen, markArrivalSeen } from "@/constants/arrivals";
+import { onNotesChanged } from "@/constants/notesChanged";
 import { NOTES_STORAGE_KEY, parseNotes, type Note } from "@/constants/notes";
 import { calmTypography, tabBarHeight } from "@/constants/ui";
 import { goBackOr } from "@/hooks/useGoBack";
@@ -26,11 +27,21 @@ import { useShiftMusic } from "@/hooks/useShiftMusic";
 /** If the universe has not appeared by now it is not going to. */
 const GIVE_UP_MS = 15000;
 
+/** How long after NOURI opens the universe starts getting ready behind Home. */
+const GET_READY_MS = 1500;
+
+interface Props {
+  /** A note to ride along with, when it is opened for one. */
+  follow?: string | null;
+  /** Whether it is what the person is looking at. Until then it gets ready, and rests. */
+  active: boolean;
+}
+
 /**
  * The whole universe in 3D, to fly around by hand, with your latest note on its way through it.
  * It is the Universe tab. Opened with a note to follow, it is a screen of its own instead.
  */
-export function UniverseScreen({ follow = null }: { follow?: string | null }) {
+export function UniverseScreen({ follow = null, active }: Props) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
@@ -43,26 +54,46 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
   // Which arrivals have been watched, as it was when this opened.
   const [seen, setSeen] = useState<string[] | null>(null);
   const [flat, setFlat] = useState(false);
-  const [paused, setPaused] = useState(false);
   const [ready, setReady] = useState(false);
+  const [open, setOpen] = useState(active);
+  const [times, setTimes] = useState(0);
   const cover = useRef(new Animated.Value(1)).current;
 
-  useFocusEffect(
-    useCallback(() => {
-      let live = true;
-      AsyncStorage.getItem(NOTES_STORAGE_KEY)
-        .then((raw) => live && setNotes(parseNotes(raw)))
-        .catch(() => live && setNotes((was) => was ?? []));
-      arrivalsSeen().then((ids) => live && setSeen((was) => was ?? ids));
-      setPaused(false);
-      startMusic();
-      return () => {
-        live = false;
-        setPaused(true);
-        stopMusic();
-      };
-    }, [startMusic, stopMusic]),
-  );
+  const readNotes = useCallback(() => {
+    AsyncStorage.getItem(NOTES_STORAGE_KEY)
+      .then((raw) => setNotes(parseNotes(raw)))
+      .catch(() => setNotes((was) => was ?? []));
+  }, []);
+  useEffect(() => {
+    readNotes();
+    arrivalsSeen().then(setSeen);
+    // Not while the person is watching their note leave.
+    let id: ReturnType<typeof setTimeout>;
+    const stop = onNotesChanged(() => {
+      clearTimeout(id);
+      id = setTimeout(readNotes, GET_READY_MS * 2);
+    });
+    return () => {
+      clearTimeout(id);
+      stop();
+    };
+  }, [readNotes]);
+  // Going straight there from sending one, it should be there already.
+  useEffect(() => {
+    if (active) readNotes();
+  }, [active, readNotes]);
+
+  useEffect(() => {
+    if (!active) return;
+    setOpen(true);
+    startMusic();
+    return stopMusic;
+  }, [active, startMusic, stopMusic]);
+
+  useEffect(() => {
+    const id = setTimeout(() => setOpen(true), GET_READY_MS);
+    return () => clearTimeout(id);
+  }, []);
 
   // A phone that cannot show it in 3D is offered the same journey as pictures. There
   // are no pictures of a note, so that goes back to Notes, where its distance is.
@@ -75,16 +106,28 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
     if (ready) {
       Animated.timing(cover, {
         toValue: 0,
-        duration: 900,
-        delay: 250,
+        duration: 600,
+        delay: 100,
         useNativeDriver: true,
       }).start();
       return;
     }
-    if (paused || flat) return;
+    if (!active || flat) return;
     const id = setTimeout(giveUp, GIVE_UP_MS);
     return () => clearTimeout(id);
-  }, [cover, flat, giveUp, paused, ready]);
+  }, [active, cover, flat, giveUp, ready]);
+
+  // A note sent or let go since it opened is only known to a fresh one.
+  const which = `${times} ${notes?.map((n) => n.id).join(" ") ?? ""}`;
+  useEffect(() => {
+    setReady(false);
+    cover.setValue(1);
+  }, [cover, which]);
+  // Out of sight, the phone may take its memory back. It opens again when it is next wanted.
+  const lost = useCallback(() => {
+    setTimes((n) => n + 1);
+    if (!active) setOpen(false);
+  }, [active]);
 
   const heard = useCallback(
     (message: string) => {
@@ -134,22 +177,20 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
     );
   }
 
-  // A note sent since it opened is only known to a fresh one.
-  const latest = notes?.reduce((max, n) => Math.max(max, n.sentAt), 0) ?? 0;
-
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      {notes && seen ? (
+      {open && notes && seen ? (
         <UniverseView
-          key={latest}
+          key={which}
           notes={notes}
           follow={follow ?? null}
           seen={seen}
-          paused={paused}
+          paused={!active}
           top={top}
           bottom={bottom}
           onMessage={heard}
           onFailed={giveUp}
+          onLost={lost}
         />
       ) : null}
       <Animated.View
@@ -159,7 +200,11 @@ export function UniverseScreen({ follow = null }: { follow?: string | null }) {
           { backgroundColor: colors.background, opacity: cover },
         ]}
       >
-        <StarField count={60} containerOpacity={0.55} paused={ready} />
+        <StarField
+          count={60}
+          containerOpacity={0.55}
+          paused={ready || !active}
+        />
       </Animated.View>
       {follow ? (
         <TouchableOpacity

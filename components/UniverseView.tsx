@@ -19,6 +19,8 @@ interface Props {
   bottom: number;
   onMessage: (message: string) => void;
   onFailed: () => void;
+  /** The phone took its memory back while it was out of sight; it has to be opened again. */
+  onLost: () => void;
 }
 
 /**
@@ -34,6 +36,7 @@ export function UniverseView({
   bottom,
   onMessage,
   onFailed,
+  onLost,
 }: Props) {
   const [assets, error] = useAssets([
     require("@/assets/universe/universe.html"),
@@ -50,7 +53,7 @@ export function UniverseView({
   }, [paused]);
 
   if (!uri) return null;
-  const setUp = `window.NOURI_START=${universeStart(notes, follow, seen)};(function(){function go(){var s=document.documentElement&&document.documentElement.style;if(!s){setTimeout(go,10);return;}s.setProperty('--nouri-top','${top}px');s.setProperty('--nouri-bottom','${bottom}px');}go();})();true;`;
+  const setUp = `window.NOURI_PAUSED=${paused};window.NOURI_START=${universeStart(notes, follow, seen)};(function(){function go(){var s=document.documentElement&&document.documentElement.style;if(!s){setTimeout(go,10);return;}s.setProperty('--nouri-top','${top}px');s.setProperty('--nouri-bottom','${bottom}px');}go();})();true;`;
   return (
     <WebView
       ref={view}
@@ -65,7 +68,7 @@ export function UniverseView({
       injectedJavaScript={setUp}
       onMessage={(e) => onMessage(e.nativeEvent.data)}
       onError={onFailed}
-      onContentProcessDidTerminate={() => view.current?.reload()}
+      onContentProcessDidTerminate={onLost}
       onRenderProcessGone={onFailed}
       contentInsetAdjustmentBehavior="never"
       automaticallyAdjustContentInsets={false}

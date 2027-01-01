@@ -1,10 +1,11 @@
 import { BlurView } from "expo-blur";
-import { Tabs } from "expo-router";
-import React from "react";
+import { Tabs, useFocusEffect, usePathname } from "expo-router";
+import React, { useCallback, useState } from "react";
 import { Platform, StyleSheet, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
 
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { UniverseBehindTabs } from "@/components/UniverseBehindTabs";
 import { tabBarHeight } from "@/constants/ui";
 import { useColors } from "@/hooks/useColors";
 
@@ -108,80 +109,101 @@ export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const isIOS = Platform.OS === "ios";
 
+  // Which tab is chosen, and whether anything has been opened on top of them all.
+  const [chosen, setChosen] = useState(usePathname() === "/universe");
+  const [inFront, setInFront] = useState(true);
+  useFocusEffect(
+    useCallback(() => {
+      setInFront(true);
+      return () => setInFront(false);
+    }, []),
+  );
+
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.mutedForeground + "88",
-        headerShown: false,
-        tabBarShowLabel: true,
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontFamily: "Marcellus_400Regular",
-          lineHeight: 15,
-          marginTop: 0,
-        },
-        tabBarIconStyle: { marginTop: 0 },
-        tabBarStyle: {
-          position: "absolute",
-          backgroundColor: isIOS ? "transparent" : colors.glass,
-          borderTopWidth: 1,
-          borderTopColor: colors.luminousBorder + "88",
-          elevation: 0,
-          height: tabBarHeight(insets.bottom),
-          paddingBottom: tabBarHeight(insets.bottom) - 58,
-          paddingTop: 0,
-        },
-        tabBarItemStyle: {
-          borderRadius: 0,
-          marginHorizontal: 0,
-          marginVertical: 0,
-        },
-        tabBarBackground: () =>
-          isIOS ? (
-            <BlurView
-              intensity={72}
-              tint="dark"
-              style={StyleSheet.absoluteFill}
-            />
-          ) : (
-            <View
-              style={[
-                StyleSheet.absoluteFill,
-                { backgroundColor: colors.glass },
-              ]}
-            />
-          ),
-      }}
-    >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "Home",
-          tabBarIcon: ({ color }) => <DotIcon color={color} />,
+    <View style={{ flex: 1 }}>
+      <Tabs
+        screenListeners={{
+          state: (e) => {
+            const { state } = e.data as {
+              state: { index: number; routes: { name: string }[] };
+            };
+            setChosen(state.routes[state.index]?.name === "universe");
+          },
         }}
-      />
-      <Tabs.Screen
-        name="universe"
-        options={{
-          title: "Universe",
-          tabBarIcon: ({ color }) => <ExpandCircleIcon color={color} />,
+        screenOptions={{
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.mutedForeground + "88",
+          headerShown: false,
+          tabBarShowLabel: true,
+          tabBarLabelStyle: {
+            fontSize: 12,
+            fontFamily: "Marcellus_400Regular",
+            lineHeight: 15,
+            marginTop: 0,
+          },
+          tabBarIconStyle: { marginTop: 0 },
+          tabBarStyle: {
+            position: "absolute",
+            backgroundColor: isIOS ? "transparent" : colors.glass,
+            borderTopWidth: 1,
+            borderTopColor: colors.luminousBorder + "88",
+            elevation: 0,
+            height: tabBarHeight(insets.bottom),
+            paddingBottom: tabBarHeight(insets.bottom) - 58,
+            paddingTop: 0,
+          },
+          tabBarItemStyle: {
+            borderRadius: 0,
+            marginHorizontal: 0,
+            marginVertical: 0,
+          },
+          tabBarBackground: () =>
+            isIOS ? (
+              <BlurView
+                intensity={72}
+                tint="dark"
+                style={StyleSheet.absoluteFill}
+              />
+            ) : (
+              <View
+                style={[
+                  StyleSheet.absoluteFill,
+                  { backgroundColor: colors.glass },
+                ]}
+              />
+            ),
         }}
-      />
-      <Tabs.Screen
-        name="you"
-        options={{
-          title: "You",
-          tabBarIcon: ({ color }) => <PersonStarsIcon color={color} />,
-        }}
-      />
-      <Tabs.Screen
-        name="notes"
-        options={{
-          title: "Notes",
-          tabBarIcon: ({ color }) => <NoteIcon color={color} />,
-        }}
-      />
-    </Tabs>
+      >
+        <Tabs.Screen
+          name="index"
+          options={{
+            title: "Home",
+            tabBarIcon: ({ color }) => <DotIcon color={color} />,
+          }}
+        />
+        <Tabs.Screen
+          name="universe"
+          options={{
+            title: "Universe",
+            tabBarIcon: ({ color }) => <ExpandCircleIcon color={color} />,
+          }}
+        />
+        <Tabs.Screen
+          name="you"
+          options={{
+            title: "You",
+            tabBarIcon: ({ color }) => <PersonStarsIcon color={color} />,
+          }}
+        />
+        <Tabs.Screen
+          name="notes"
+          options={{
+            title: "Notes",
+            tabBarIcon: ({ color }) => <NoteIcon color={color} />,
+          }}
+        />
+      </Tabs>
+      <UniverseBehindTabs chosen={chosen} inFront={inFront} />
+    </View>
   );
 }

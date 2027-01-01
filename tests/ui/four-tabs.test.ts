@@ -78,6 +78,26 @@ describe("The Observatory", () => {
   });
 });
 
+describe("the universe being ready before it is opened", () => {
+  const screen = read("components/UniverseScreen.tsx");
+  const behind = read("components/UniverseBehindTabs.tsx");
+
+  it("lives beside the tabs, out of sight and out of the way until it is chosen", () => {
+    expect(read("app/(tabs)/_layout.tsx")).toContain("<UniverseBehindTabs");
+    expect(behind).toContain('pointerEvents={chosen ? "box-none" : "none"}');
+    expect(behind).toContain("accessibilityElementsHidden={!chosen}");
+    expect(behind).toContain("active={chosen && inFront}");
+  });
+
+  it("only plays music and only gives up while someone is looking at it", () => {
+    expect(screen).toMatch(
+      /if \(!active\) return;\s+setOpen\(true\);\s+startMusic/,
+    );
+    expect(screen).toContain("if (!active || flat) return;");
+    expect(screen).toContain("paused={!active}");
+  });
+});
+
 describe("following a note inside the app", () => {
   it("opens the universe rather than the website", () => {
     const notes = read("components/NotesScreen.tsx");
