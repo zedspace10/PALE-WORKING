@@ -4,6 +4,7 @@ import {
   aimAt,
   arrivalWords,
   CATEGORIES,
+  journeyWords,
   compassWords,
   DESTINATIONS,
   destinationOf,
@@ -231,5 +232,12 @@ describe("letting a note go", () => {
     for (const line of [LET_GO_ASK, LET_GO_DONE]) {
       expect(line).not.toMatch(/[\u2013\u2014]| - /);
     }
+  });
+
+  it("says plainly how long each journey takes", () => {
+    const time = (id: string) =>
+      journeyWords(DESTINATIONS.find((d) => d.id === id)!);
+    expect(time("sirius")).toBe("8 years 7 months");
+    expect(time("andromeda")).toBe("2.5 million years");
   });
 });

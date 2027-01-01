@@ -464,8 +464,9 @@ export function arrivalWords(dest: Destination): string {
   return `arrives in ${years} years${months ? ` ${months} ${months === 1 ? "month" : "months"}` : ""}`;
 }
 
-/** "8 years 7 months", "12 minutes": how long the light takes to get there. */
+/** "8 years 7 months", "12 minutes", "2.5 million years": how long the light takes to get there. */
 export function journeyWords(dest: Destination): string {
+  if (dest.ly >= 1e6) return `${+(dest.ly / 1e6).toFixed(2)} million years`;
   return arrivalWords(dest).replace(/^arrives in (about )?/, "");
 }
 
